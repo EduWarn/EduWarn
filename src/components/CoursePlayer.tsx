@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import DOMPurify from 'dompurify';
 import { supabase } from '@/integrations/supabase/client';
 import { Skeleton } from '@/components/ui/skeleton';
 import { ArrowRight, BookOpen, ExternalLink, FileText, PlayCircle } from 'lucide-react';
@@ -7,7 +8,7 @@ type Module = { id: string; title: string; sort_order?: number };
 type Lesson = { id: string; module_id: string; title: string; sort_order?: number; duration_minutes?: number | null };
 type LessonContent = { lesson_id: string; video_url?: string; content?: string; attachment_url?: string };
 
-const CoursePlayer: React.FC<{ courseId: string; hasAccess?: boolean }> = ({ courseId, hasAccess = true }) => {
+const CoursePlayer: React.FC<{ courseId: string }> = ({ courseId }) => {
   const [modules, setModules] = useState<Module[]>([]);
   const [lessonsByModule, setLessonsByModule] = useState<Record<string, Lesson[]>>({});
   const [contents, setContents] = useState<Record<string, LessonContent>>({});
@@ -122,7 +123,15 @@ const CoursePlayer: React.FC<{ courseId: string; hasAccess?: boolean }> = ({ cou
 
   const activeContent = activeLessonId ? contents[activeLessonId] : null;
   const totalLessons = allLessons.length;
-  const lessonStatusLabel = hasAccess ? 'Free to explore' : 'Open learning path';
+  const safeVideoUrl = activeContent?.video_url ? convertToEmbed(activeContent.video_url) : null;
+  const directVideoUrl = activeContent?.video_url ? getDirectVideoUrl(activeContent.video_url) : null;
+  const safeAttachment = activeContent?.attachment_url ? getSafeHttpUrl(activeContent.attachment_url) : null;
+  const safeLessonHtml = DOMPurify.sanitize(activeContent?.content || '', {
+    ALLOWED_TAGS: ['p', 'br', 'strong', 'b', 'em', 'i', 'u', 'h2', 'h3', 'h4', 'ul', 'ol', 'li', 'a', 'img', 'blockquote', 'code', 'pre', 'mark', 'span', 'hr', 'sub', 'sup', 'table', 'thead', 'tbody', 'tr', 'th', 'td'],
+    ALLOWED_ATTR: ['href', 'src', 'alt', 'title', 'width', 'height', 'colspan', 'rowspan'],
+    FORBID_ATTR: ['style'],
+    ALLOW_DATA_ATTR: false,
+  });
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-[1.2fr_0.8fr] gap-6">
@@ -133,7 +142,7 @@ const CoursePlayer: React.FC<{ courseId: string; hasAccess?: boolean }> = ({ cou
               Learning path
             </span>
             <span className="rounded-full bg-muted px-3 py-1 text-[11px] font-medium text-muted-foreground">
-              {lessonStatusLabel}
+              Course material
             </span>
           </div>
           <div className="flex items-start justify-between gap-4">
@@ -155,22 +164,29 @@ const CoursePlayer: React.FC<{ courseId: string; hasAccess?: boolean }> = ({ cou
         <div className="rounded-2xl border border-border/60 bg-card p-6 shadow-sm">
           {activeLessonId && activeContent ? (
             <>
-              {activeContent.video_url ? (
-                <div className="w-full aspect-video overflow-hidden rounded-2xl border border-border/60 bg-black/5">
+              {safeVideoUrl ? (
+                <div className="aspect-video w-full overflow-hidden rounded-2xl border border-border/60 bg-black">
                   <iframe
-                    title="lesson-video"
-                    src={convertToEmbed(activeContent.video_url)}
-                    frameBorder="0"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    title={activeLesson?.title ? activeLesson.title + ' video' : 'Lesson video'}
+                    src={safeVideoUrl}
+                    sandbox="allow-scripts allow-same-origin allow-presentation"
+                    referrerPolicy="strict-origin-when-cross-origin"
+                    allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen"
                     allowFullScreen
                     className="h-full w-full"
                   />
                 </div>
+              ) : directVideoUrl ? (
+                <video controls playsInline preload="metadata" className="aspect-video w-full rounded-2xl border border-border/60 bg-black">
+                  <source src={directVideoUrl} type="video/mp4" />
+                  Your browser does not support embedded video.
+                </video>
               ) : (
                 <div className="flex h-56 items-center justify-center rounded-2xl border border-dashed border-border/60 bg-muted/30 px-6 text-center text-muted-foreground">
                   <div>
                     <PlayCircle size={28} className="mx-auto mb-2 text-primary" />
-                    <p className="font-medium">No video has been added for this lesson yet.</p>
+                    <p className="font-medium">{activeContent.video_url ? 'This video link is not supported.' : 'No video has been added for this lesson yet.'}</p>
+                    <p className="mt-1 text-xs">Lesson notes and other learning materials are available below when provided.</p>
                   </div>
                 </div>
               )}
@@ -190,10 +206,10 @@ const CoursePlayer: React.FC<{ courseId: string; hasAccess?: boolean }> = ({ cou
 
                 <div
                   className="prose prose-sm max-w-none text-sm leading-7 text-muted-foreground"
-                  dangerouslySetInnerHTML={{ __html: activeContent.content || '<p>No lesson notes were added yet.</p>' }}
+                  dangerouslySetInnerHTML={{ __html: safeLessonHtml || '<p>No lesson notes were added yet.</p>' }}
                 />
 
-                {activeContent.attachment_url && (
+                {safeAttachment && (
                   <div className="rounded-2xl border border-primary/20 bg-primary/5 p-4">
                     <div className="flex items-center gap-2 text-primary">
                       <FileText size={18} />
@@ -204,7 +220,7 @@ const CoursePlayer: React.FC<{ courseId: string; hasAccess?: boolean }> = ({ cou
                     </p>
                     <div className="mt-4 flex flex-wrap gap-3">
                       <a
-                        href={activeContent.attachment_url}
+                        href={safeAttachment}
                         target="_blank"
                         rel="noreferrer"
                         className="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition hover:bg-primary/90"
@@ -213,11 +229,11 @@ const CoursePlayer: React.FC<{ courseId: string; hasAccess?: boolean }> = ({ cou
                         Open resource
                       </a>
                     </div>
-                    {isPdfUrl(activeContent.attachment_url) && (
+                    {isPdfUrl(safeAttachment) && (
                       <div className="mt-4 overflow-hidden rounded-xl border border-border/60 bg-background">
                         <iframe
                           title={`${activeLesson?.title} resource preview`}
-                          src={activeContent.attachment_url}
+                          src={safeAttachment}
                           className="h-[520px] w-full"
                         />
                       </div>
@@ -294,28 +310,63 @@ const CoursePlayer: React.FC<{ courseId: string; hasAccess?: boolean }> = ({ cou
   );
 };
 
-function convertToEmbed(url: string) {
-  if (!url) return '';
+function getSafeHttpUrl(value: string): string | null {
   try {
-    const parsed = new URL(url);
-    if (parsed.hostname.includes('youtu.be')) {
-      const id = parsed.pathname.slice(1);
-      return `https://www.youtube.com/embed/${id}`;
-    }
-    if (parsed.hostname.includes('youtube.com')) {
-      const videoId = parsed.searchParams.get('v');
-      if (videoId) return `https://www.youtube.com/embed/${videoId}`;
-      if (parsed.pathname.includes('/embed/')) return url;
-    }
+    const url = new URL(value);
+    if (url.protocol !== 'https:' && url.protocol !== 'http:') return null;
+    return url.toString();
   } catch {
-    // fall back to original url
+    return null;
   }
-  return url;
 }
 
-function isPdfUrl(url?: string) {
-  if (!url) return false;
-  return url.toLowerCase().endsWith('.pdf');
+function getDirectVideoUrl(value: string): string | null {
+  const safeUrl = getSafeHttpUrl(value);
+  if (!safeUrl) return null;
+  try {
+    const url = new URL(safeUrl);
+    return /\\.mp4$/i.test(url.pathname) ? safeUrl : null;
+  } catch {
+    return null;
+  }
+}
+
+function convertToEmbed(value: string): string | null {
+  const safeUrl = getSafeHttpUrl(value);
+  if (!safeUrl) return null;
+
+  try {
+    const url = new URL(safeUrl);
+    const host = url.hostname.toLowerCase();
+
+    if (host === 'youtu.be') {
+      const id = url.pathname.split('/').filter(Boolean)[0] ?? '';
+      return /^[a-zA-Z0-9_-]{11}$/.test(id) ? 'https://www.youtube-nocookie.com/embed/' + id : null;
+    }
+
+    if (host === 'youtube.com' || host === 'www.youtube.com' || host === 'm.youtube.com' || host === 'www.youtube-nocookie.com' || host === 'youtube-nocookie.com') {
+      const id = url.searchParams.get('v') ?? url.pathname.split('/').filter(Boolean).at(-1) ?? '';
+      return /^[a-zA-Z0-9_-]{11}$/.test(id) ? 'https://www.youtube-nocookie.com/embed/' + id : null;
+    }
+
+    if (host === 'vimeo.com' || host === 'www.vimeo.com' || host === 'player.vimeo.com') {
+      const id = url.pathname.split('/').filter(Boolean).find((part) => /^\\d+$/.test(part));
+      return id ? 'https://player.vimeo.com/video/' + id : null;
+    }
+  } catch {
+    return null;
+  }
+
+  return null;
+}
+
+function isPdfUrl(value?: string) {
+  if (!value) return false;
+  try {
+    return /\\.pdf$/i.test(new URL(value).pathname);
+  } catch {
+    return false;
+  }
 }
 
 export default CoursePlayer;
