@@ -83,7 +83,7 @@ const Hero: React.FC = () => {
             Built in Nepal. Open to the world.
           </div>
           <h1 className="max-w-[720px] font-heading text-[clamp(3.35rem,7vw,6.6rem)] font-extrabold leading-[.96] tracking-[-.065em] text-white">
-            Learn beyond<br/>the <span className="text-[#F0C66C]">limits.</span>
+            Understand more.<br/><span className="text-[#F4C95D]">Go further.</span>
           </h1>
           <p className="mt-7 max-w-[520px] text-lg leading-8 text-[#E3E8F4] md:text-xl">
             Explore ideas. Make connections. Put knowledge to work.
