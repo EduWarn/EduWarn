@@ -9,7 +9,7 @@ import LibraryItemCard from '@/components/LibraryItemCard';
 import { fetchLibraryItems } from '@/lib/library';
 import {
   ArrowUpRight, Atom, BookOpen, Brain, Calculator, Compass, FlaskConical,
-  Globe2, Lightbulb, Microscope, Palette, Shapes, Sparkles, Users, PenTool,
+  Globe2, Lightbulb, Microscope, Palette, Shapes, Sparkles, Users,
 } from 'lucide-react';
 
 const subjectArt = [
