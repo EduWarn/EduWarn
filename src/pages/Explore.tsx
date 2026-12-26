@@ -31,22 +31,22 @@ const Explore: React.FC = () => {
       />
       <Navbar />
       <main className="flex-1">
-        <section className="relative isolate overflow-hidden bg-[#101E3C] py-16 text-white md:py-24">
-          <div className="absolute -right-20 -top-24 -z-0 h-80 w-80 rounded-full border-[55px] border-[#536FE0]/15"/>
-          <div className="absolute bottom-[-120px] right-[18%] -z-0 h-72 w-72 rounded-full bg-[#3E8969]/20 blur-3xl"/>
+        <section className="relative isolate overflow-hidden bg-[#142F70] py-16 text-white md:py-24">
+          <div className="absolute -right-20 -top-24 -z-0 h-80 w-80 rounded-full border-[55px] border-[#2454B8]/15"/>
+          <div className="absolute bottom-[-120px] right-[18%] -z-0 h-72 w-72 rounded-full bg-[#148A45]/20 blur-3xl"/>
           <div className="container relative z-10 mx-auto grid max-w-7xl items-center gap-8 px-5 sm:px-8 md:grid-cols-[1fr_auto]">
             <div>
-              <p className="text-[11px] font-bold uppercase tracking-[.2em] text-[#9EAFD5]">Explore EduWarn</p>
-              <h1 className="mt-4 max-w-3xl font-heading text-4xl font-extrabold leading-[1.04] tracking-[-.05em] md:text-6xl">Follow the question.<br/><span className="text-[#E9B85D]">Find the connection.</span></h1>
-              <p className="mt-5 max-w-xl text-base leading-7 text-[#C4CEE1]">Start with a subject, a problem or something you have always wanted to understand.</p>
-              <Link to="/search" className="mt-8 inline-flex min-h-12 items-center gap-2 rounded-full bg-[#E14D62] px-6 py-3 text-sm font-bold text-white hover:bg-[#F05C70]"><Search className="h-4 w-4" aria-hidden="true"/> Search all resources</Link>
+              <p className="text-[11px] font-bold uppercase tracking-[.2em] text-[#D4DDF3]">Explore EduWarn</p>
+              <h1 className="mt-4 max-w-3xl font-heading text-4xl font-extrabold leading-[1.04] tracking-[-.05em] md:text-6xl">Follow the question.<br/><span className="text-[#F4C95D]">Find the connection.</span></h1>
+              <p className="mt-5 max-w-xl text-base leading-7 text-[#E3E8F4]">Start with a subject, a problem or something you have always wanted to understand.</p>
+              <Link to="/search" className="mt-8 inline-flex min-h-12 items-center gap-2 rounded-full bg-[#C8102E] px-6 py-3 text-sm font-bold text-white hover:bg-[#A80D26]"><Search className="h-4 w-4" aria-hidden="true"/> Search all resources</Link>
             </div>
             <div className="relative hidden h-56 w-56 items-center justify-center md:flex">
               <div className="absolute inset-2 rounded-full border border-white/15"/>
-              <div className="absolute inset-8 rounded-full border border-dashed border-[#E9B85D]/45"/>
-              <Compass className="h-24 w-24 text-[#E9B85D]"/>
-              <span className="absolute right-1 top-5 rounded-xl bg-[#E14D62] px-3 py-2 text-xs font-bold">ASK WHY</span>
-              <span className="absolute bottom-2 left-0 rounded-xl bg-[#3E8969] px-3 py-2 text-xs font-bold">GO DEEPER</span>
+              <div className="absolute inset-8 rounded-full border border-dashed border-[#F4C95D]/45"/>
+              <Compass className="h-24 w-24 text-[#F4C95D]"/>
+              <span className="absolute right-1 top-5 rounded-xl bg-[#C8102E] px-3 py-2 text-xs font-bold">ASK WHY</span>
+              <span className="absolute bottom-2 left-0 rounded-xl bg-[#148A45] px-3 py-2 text-xs font-bold">GO DEEPER</span>
             </div>
           </div>
         </section>
