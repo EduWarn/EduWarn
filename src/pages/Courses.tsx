@@ -64,11 +64,11 @@ const Courses: React.FC = () => {
       />
       <Navbar />
 
-      <div className="bg-primary text-primary-foreground py-12">
+      <div className="relative isolate overflow-hidden bg-[#101E3C] py-14 text-white md:py-20"><div className="absolute -right-16 -top-20 -z-0 h-72 w-72 rounded-full border-[48px] border-[#536FE0]/15"/>
         <div className="container mx-auto px-4">
-          <h1 className="text-3xl md:text-4xl font-bold mb-4">Our Courses</h1>
+          <p className="text-[11px] font-bold uppercase tracking-[.2em] text-[#9EAFD5]">Courses</p><h1 className="mt-4 max-w-3xl font-heading text-4xl font-extrabold leading-tight tracking-[-.05em] text-white md:text-6xl">A path through the subject.<br/><span className="text-[#E9B85D]">Not just another playlist.</span></h1>
           <p className="text-lg max-w-2xl">
-            Discover a polished learning path with every course fully accessible and structured lesson by lesson.
+            Explore structured learning when you want a guided route through a subject. Start with the foundations and build from there.
           </p>
         </div>
       </div>
