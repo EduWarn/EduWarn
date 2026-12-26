@@ -4,22 +4,70 @@
   "description": "A learning and knowledge initiative from Nepal, helping people understand ideas, build skills and apply knowledge throughout life.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#F7F6F0",
-  "theme_color": "#193653",
+  "background_color": "#F8F8F4",
+  "theme_color": "#142F70",
   "orientation": "portrait-primary",
   "scope": "/",
-  "categories": ["education", "productivity"],
+  "categories": [
+    "education",
+    "productivity"
+  ],
   "lang": "en",
   "dir": "ltr",
   "icons": [
-    { "src": "/team-members/eduwarn-logo.jpeg", "sizes": "72x72", "type": "image/jpeg", "purpose": "any" },
-    { "src": "/team-members/eduwarn-logo.jpeg", "sizes": "96x96", "type": "image/jpeg", "purpose": "any" },
-    { "src": "/team-members/eduwarn-logo.jpeg", "sizes": "128x128", "type": "image/jpeg", "purpose": "any" },
-    { "src": "/team-members/eduwarn-logo.jpeg", "sizes": "144x144", "type": "image/jpeg", "purpose": "any" },
-    { "src": "/team-members/eduwarn-logo.jpeg", "sizes": "152x152", "type": "image/jpeg", "purpose": "any" },
-    { "src": "/team-members/eduwarn-logo.jpeg", "sizes": "192x192", "type": "image/jpeg", "purpose": "any" },
-    { "src": "/team-members/eduwarn-logo.jpeg", "sizes": "384x384", "type": "image/jpeg", "purpose": "any" },
-    { "src": "/team-members/eduwarn-logo.jpeg", "sizes": "512x512", "type": "image/jpeg", "purpose": "any" },
-    { "src": "/team-members/eduwarn-logo.jpeg", "sizes": "512x512", "type": "image/jpeg", "purpose": "maskable" }
+    {
+      "src": "/team-members/eduwarn-logo.jpeg",
+      "sizes": "72x72",
+      "type": "image/jpeg",
+      "purpose": "any"
+    },
+    {
+      "src": "/team-members/eduwarn-logo.jpeg",
+      "sizes": "96x96",
+      "type": "image/jpeg",
+      "purpose": "any"
+    },
+    {
+      "src": "/team-members/eduwarn-logo.jpeg",
+      "sizes": "128x128",
+      "type": "image/jpeg",
+      "purpose": "any"
+    },
+    {
+      "src": "/team-members/eduwarn-logo.jpeg",
+      "sizes": "144x144",
+      "type": "image/jpeg",
+      "purpose": "any"
+    },
+    {
+      "src": "/team-members/eduwarn-logo.jpeg",
+      "sizes": "152x152",
+      "type": "image/jpeg",
+      "purpose": "any"
+    },
+    {
+      "src": "/team-members/eduwarn-logo.jpeg",
+      "sizes": "192x192",
+      "type": "image/jpeg",
+      "purpose": "any"
+    },
+    {
+      "src": "/team-members/eduwarn-logo.jpeg",
+      "sizes": "384x384",
+      "type": "image/jpeg",
+      "purpose": "any"
+    },
+    {
+      "src": "/team-members/eduwarn-logo.jpeg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any"
+    },
+    {
+      "src": "/team-members/eduwarn-logo.jpeg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "maskable"
+    }
   ]
 }
