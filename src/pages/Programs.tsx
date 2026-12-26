@@ -13,10 +13,10 @@ const Programs: React.FC = () => {
   return (
     <div className="min-h-screen flex flex-col">
       <Helmet>
-        <title>Educational Programs & Workshops in Nepal | SEE & Grade 11-12 Learning Paths</title>
+        <title>Programs & Learning Systems | EduWarn Nepal</title>
         <meta
           name="description"
-          content="Explore structured educational programs and workshops at EduWarn Nepal for SEE, Grade 11-12, IELTS, and LokSewa exam preparation with expert tutors."
+          content="Explore EduWarn Nepal’s concept-first learning programs, learning systems, and exam preparation frameworks for students who want clarity and direction."
         />
         <link rel="canonical" href="https://eduwarnnepal.com/programs" />
       </Helmet>

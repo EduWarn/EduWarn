@@ -17,12 +17,10 @@ const Blog = lazy(() => import('./pages/Blog'));
 const BlogPost = lazy(() => import('./pages/BlogPost'));
 const Career = lazy(() => import('./pages/Career'));
 const Profile = lazy(() => import('./pages/Profile'));
-const Tutors = lazy(() => import('./pages/Tutors'));
 const Courses = lazy(() => import('./pages/Courses'));
 const Programs = lazy(() => import('./pages/Programs'));
 const CourseDetail = lazy(() => import('./pages/CourseDetail'));
 const Contact = lazy(() => import('./pages/Contact'));
-const TutorApplication = lazy(() => import('./pages/TutorApplication'));
 const PartnershipForm = lazy(() => import('./pages/PartnershipForm'));
 const Donation = lazy(() => import('./pages/Donation'));
 const Login = lazy(() => import('./pages/Login'));
@@ -73,19 +71,20 @@ const App: React.FC = () => {
                     <Route path="/blog/:slug" element={<BlogPost />} />
                     <Route path="/career" element={<Career />} />
                     <Route path="/profile" element={<Profile />} />
-                    <Route path="/tutors" element={<Tutors />} />
                     <Route path="/courses" element={<Courses />} />
                     <Route path="/programs" element={<Programs />} />
                     <Route path="/course/:courseId" element={<CourseDetail />} />
                     <Route path="/contact" element={<Contact />} />
-                    <Route path="/tutor-application" element={<TutorApplication />} />
                     <Route path="/partnership" element={<PartnershipForm />} />
                     <Route path="/donate" element={<Donation />} />
                     <Route path="/login" element={<Login />} />
                     <Route path="/signup" element={<Signup />} />
                     <Route path="/privacy" element={<PrivacyPolicy />} />
+                    <Route path="/privacy-policy" element={<PrivacyPolicy />} />
                     <Route path="/terms" element={<TermsOfService />} />
+                    <Route path="/terms-of-service" element={<TermsOfService />} />
                     <Route path="/cookies" element={<CookiePolicy />} />
+                    <Route path="/cookie-policy" element={<CookiePolicy />} />
                     <Route path="/unauthorized" element={<Unauthorized />} />
                     <Route path="/admin/setup" element={<AddAdmin />} />
                     <Route path="/admin" element={<AdminLayout><AdminDashboard /></AdminLayout>} />

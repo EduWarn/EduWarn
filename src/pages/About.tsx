@@ -10,20 +10,42 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { useSectionContent } from '@/hooks/useSectionContent';
 import { Helmet } from 'react-helmet-async';
 
+const fallbackTeamMembers = [
+  {
+    id: 'fallback-team-1',
+    name: 'Academic Director',
+    role: 'Learning Strategy',
+    image_url: 'https://placehold.co/400x400/1E2A78/FFFFFF?text=AD',
+    education: 'Educational leadership',
+    about: 'Shapes the learning system around clarity, concept strength, and long-term student growth.',
+    whatsapp: null,
+  },
+  {
+    id: 'fallback-team-2',
+    name: 'Mentor Lead',
+    role: 'Student Support',
+    image_url: 'https://placehold.co/400x400/1E2A78/FFFFFF?text=ML',
+    education: 'Academic guidance',
+    about: 'Helps students translate difficult concepts into confident action and better decisions.',
+    whatsapp: null,
+  },
+];
+
 const About = () => {
-  const { data: teamMembers = [], isLoading } = useQuery({
+  const { data: teamMembers = [], isLoading, error } = useQuery({
     queryKey: ['team-members'],
     queryFn: async () => {
       const { data, error } = await supabase
         .from('team_members')
         .select('*')
         .eq('published', true)
-        .eq('role', 'team_member')
         .order('display_order', { ascending: true });
       if (error) throw error;
-      return data;
+      return data || [];
     },
   });
+
+  const displayTeamMembers = (error || !teamMembers.length ? fallbackTeamMembers : teamMembers) as any[];
 
   const { data: storyContent } = useSectionContent('about_story_content');
   const { data: partnerContent } = useSectionContent('about_partner_content');
@@ -36,8 +58,8 @@ const About = () => {
   return (
     <div className="min-h-screen flex flex-col">
       <Helmet>
-        <title>About EduWarn Nepal | Free Home Tuition & Online Learning Platform</title>
-        <meta name="description" content="Learn about EduWarn Nepal's mission to provide free, practical home tuition and online courses for SEE, Grade 11-12, IELTS, and LokSewa exam preparation in Nepal." />
+        <title>About EduWarn Nepal | Concept-First Learning Platform</title>
+        <meta name="description" content="Learn how EduWarn Nepal helps students understand concepts deeply, build confidence for exams, and make better academic and career decisions in Nepal." />
       </Helmet>
       <Navbar />
 
@@ -91,7 +113,7 @@ const About = () => {
               </div>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {teamMembers.map((member) => (
+                {displayTeamMembers.map((member) => (
                   <Card key={member.id} className="overflow-hidden transition-all hover:shadow-lg">
                     <CardContent className="p-6">
                       <div className="flex items-center gap-4 mb-4">
@@ -107,7 +129,10 @@ const About = () => {
                       </div>
                       <p className="text-muted-foreground mb-4 text-sm">{member.about}</p>
                       <div className="space-y-1 text-sm">
-                        {member.whatsapp && (<div className="flex items-center"><PhoneCall size={14} className="text-primary mr-2" /><a href={`https://wa.me/${String(member.whatsapp).replace(/[^0-9]/g,'')}`} target="_blank" rel="noreferrer" className="text-secondary hover:underline">WhatsApp</a></div>)}
+                        <div className="flex items-center text-muted-foreground">
+                          <Mail size={14} className="text-primary mr-2" />
+                          <span>Student guidance available through our contact form</span>
+                        </div>
                       </div>
                     </CardContent>
                   </Card>

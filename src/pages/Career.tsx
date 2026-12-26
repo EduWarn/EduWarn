@@ -1,290 +1,364 @@
 
 import React, { useState } from 'react';
+import { Helmet } from 'react-helmet-async';
+import { ArrowRight, BookOpen, BrainCircuit, Briefcase, Loader2, Sparkles, Target, TrendingUp } from 'lucide-react';
+import { useToast } from '@/hooks/use-toast';
+import { supabase } from '@/integrations/supabase/client';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '../components/ui/card';
 import { Button } from '../components/ui/button';
-import { Textarea } from '../components/ui/textarea';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../components/ui/select';
-import { Loader2, GraduationCap, BriefcaseIcon, BookOpen, Lightbulb, Target, TrendingUp, ArrowRight, Sparkles } from 'lucide-react';
-import { useToast } from '@/hooks/use-toast';
-import { Helmet } from 'react-helmet-async';
 
-const careerPaths = {
-  SEE: {
-    science: [
-      { title: 'Science Stream (Grade 11-12)', desc: 'Physics, Chemistry, Biology/Math — gateway to medicine, engineering, research', icon: BookOpen, color: 'text-blue-600 bg-blue-50' },
-      { title: 'Computer Science', desc: 'Programming, software dev, IT fundamentals — high demand career path', icon: Lightbulb, color: 'text-purple-600 bg-purple-50' },
-      { title: 'Technical Education', desc: 'Diploma programs for faster entry into technical job market', icon: BriefcaseIcon, color: 'text-green-600 bg-green-50' },
-    ],
-    management: [
-      { title: 'Management Stream (Grade 11-12)', desc: 'Business Studies, Accounting, Economics — business & finance careers', icon: TrendingUp, color: 'text-amber-600 bg-amber-50' },
-      { title: 'Hotel Management', desc: 'Hospitality, customer service — tourism & restaurant industry', icon: BriefcaseIcon, color: 'text-green-600 bg-green-50' },
-      { title: 'Media & Communication', desc: 'Journalism, digital media — content creation & PR careers', icon: Lightbulb, color: 'text-purple-600 bg-purple-50' },
-    ],
-    arts: [
-      { title: 'Humanities Stream', desc: 'Language, Social Studies, Psychology — writing, social work, education', icon: BookOpen, color: 'text-blue-600 bg-blue-50' },
-      { title: 'Fine Arts', desc: 'Painting, sculpture, digital arts — graphic design, animation', icon: Sparkles, color: 'text-pink-600 bg-pink-50' },
-      { title: 'Performing Arts', desc: 'Music, dance, theater, film — performance, teaching, production', icon: Lightbulb, color: 'text-purple-600 bg-purple-50' },
-    ],
-  },
-  '11': {
-    science: [
-      { title: 'Medical Field', desc: 'Doctor, Dentist, Pharmacist, Nursing — requires dedication to lengthy education', icon: Target, color: 'text-red-600 bg-red-50' },
-      { title: 'Engineering', desc: 'Civil, Mechanical, Electrical, Computer — problem-solving & technical skills', icon: Lightbulb, color: 'text-purple-600 bg-purple-50' },
-      { title: 'Information Technology', desc: 'Software Dev, Data Science, AI/ML — programming & analytical skills', icon: TrendingUp, color: 'text-amber-600 bg-amber-50' },
-    ],
-    management: [
-      { title: 'Business Administration', desc: 'Management, Marketing, HR — leadership & strategic thinking', icon: BriefcaseIcon, color: 'text-green-600 bg-green-50' },
-      { title: 'Finance & Banking', desc: 'Accounting, Investment, Banking — analytical & quantitative skills', icon: TrendingUp, color: 'text-amber-600 bg-amber-50' },
-      { title: 'Entrepreneurship', desc: 'Start your own business — innovation & risk management', icon: Sparkles, color: 'text-pink-600 bg-pink-50' },
-    ],
-    arts: [
-      { title: 'Social Sciences', desc: 'Psychology, Sociology, Political Science — research & counseling', icon: BookOpen, color: 'text-blue-600 bg-blue-50' },
-      { title: 'Language & Communication', desc: 'Journalism, Content Writing, Translation — build a written portfolio', icon: Lightbulb, color: 'text-purple-600 bg-purple-50' },
-      { title: 'Education', desc: 'Teaching, Educational Administration — patience & communication skills', icon: GraduationCap, color: 'text-primary bg-primary/10' },
-    ],
-  },
-  '12': {
-    science: [
-      { title: 'University Education', desc: "Bachelor's in Science, Medicine, Engineering — scholarship opportunities", icon: GraduationCap, color: 'text-primary bg-primary/10' },
-      { title: 'Technical Diploma', desc: 'Faster entry to job market with practical skill development', icon: BriefcaseIcon, color: 'text-green-600 bg-green-50' },
-      { title: 'Research Opportunities', desc: 'Lab assistant, research projects — build specialized knowledge', icon: Target, color: 'text-red-600 bg-red-50' },
-    ],
-    management: [
-      { title: 'BBA / BBS Programs', desc: 'Business Administration, Finance, Marketing — build business acumen', icon: TrendingUp, color: 'text-amber-600 bg-amber-50' },
-      { title: 'Professional Certifications', desc: 'CA, ACCA, Digital Marketing — industry recognized credentials', icon: Target, color: 'text-red-600 bg-red-50' },
-      { title: 'Startup & Business', desc: 'Launch your venture — incubators & online business opportunities', icon: Sparkles, color: 'text-pink-600 bg-pink-50' },
-    ],
-    arts: [
-      { title: 'Liberal Arts Degree', desc: 'Bachelor in Arts, Fine Arts, Social Sciences — interdisciplinary options', icon: BookOpen, color: 'text-blue-600 bg-blue-50' },
-      { title: 'Creative Industry', desc: 'Content creation, design, media production — build your portfolio', icon: Sparkles, color: 'text-pink-600 bg-pink-50' },
-      { title: 'Public Service', desc: 'Government exams, NGO work, community development', icon: BriefcaseIcon, color: 'text-green-600 bg-green-50' },
-    ],
-  },
+type RoadmapItem = {
+  phase: string;
+  focus: string;
+  actions: string[];
+  outcome: string;
 };
 
-const scienceKeywords = ['science', 'math', 'physics', 'chemistry', 'biology', 'engineering', 'medicine', 'doctor', 'technology', 'computer', 'programming'];
-const managementKeywords = ['business', 'management', 'accounting', 'finance', 'economics', 'marketing', 'entrepreneur', 'hotel', 'tourism', 'banking'];
+type CareerPlan = {
+  headline: string;
+  fit: string;
+  objective: string;
+  roadmap: RoadmapItem[];
+  nextSteps: string[];
+  recommendedPath: string[];
+};
 
-function detectCategory(interests: string): 'science' | 'management' | 'arts' {
-  const lower = interests.toLowerCase();
-  if (scienceKeywords.some(k => lower.includes(k))) return 'science';
-  if (managementKeywords.some(k => lower.includes(k))) return 'management';
-  return 'arts';
-}
+type ProfileState = {
+  fullName: string;
+  focusArea: string;
+  interests: string;
+  strengths: string;
+  financialSituation: string;
+  goal: string;
+};
+
+const initialProfile: ProfileState = {
+  fullName: '',
+  focusArea: '',
+  interests: '',
+  strengths: '',
+  financialSituation: 'Balanced',
+  goal: '',
+};
+
+const buildFallbackPlan = (profile: ProfileState): CareerPlan => {
+  const focusArea = profile.focusArea || 'your area of interest';
+  const focus = profile.interests || 'problem solving and growth';
+  const goal = profile.goal || 'build clarity and momentum';
+
+  return {
+    headline: `${profile.fullName || 'Learner'} should build a path connecting ${focusArea.toLowerCase()}, ${focus}, and long-term goals in Nepal.`,
+    fit: 'Your interests and strengths provide a starting point for a practical plan that can adapt as you learn and grow.',
+    objective: `Aim to build useful knowledge, consistent habits, and decision-making skills while keeping ${goal.toLowerCase()} realistic for your financial situation.`,
+    roadmap: [
+      {
+        phase: 'Year 1',
+        focus: 'Foundation and confidence',
+        actions: [
+          'Build foundational knowledge in your area of interest and notice which topics feel most engaging.',
+          'Create a weekly learning routine with regular practice and a short reflection on what is working.',
+          'Try practical activities related to your interests, such as coding, presentations, business simulations, or creative projects.'
+        ],
+        outcome: 'You will have a clearer view of your interests, strengths, and areas to develop.'
+      },
+      {
+        phase: 'Year 2',
+        focus: 'Specialization and proof',
+        actions: [
+          'Choose one or two themes to deepen through focused practice and project-based learning.',
+          'Document progress through projects, portfolio samples, and concrete milestones.',
+          'Explore possible career paths through workshops, online courses, short placements, or conversations with professionals.'
+        ],
+        outcome: 'You will have evidence to support informed learning and career choices.'
+      },
+      {
+        phase: 'Year 3',
+        focus: 'Decision and execution',
+        actions: [
+          'Choose a next learning or work path based on your strengths, interests, and available opportunities.',
+          'Build a realistic plan for further learning, applications, or work that fits your circumstances and goals.',
+          'Maintain a portfolio of projects, experience, and reflections to support your next steps.'
+        ],
+        outcome: 'You will have a concrete, realistic plan that balances ambition with financial practicality.'
+      }
+    ],
+    nextSteps: [
+      'Pick three skills or themes where your clarity is strongest and make them a priority.',
+      'Choose one practical skill that connects to your goals and practice it every week.',
+      'Align your study plan with your budget and family support rather than chasing every expensive option.'
+    ],
+    recommendedPath: [
+      'Study consistency over random hustle',
+      'Understanding before shortcuts',
+      'Career choices based on evidence and fit, not only rankings'
+    ]
+  };
+};
+
+const parseGeminiResponse = (rawText: string): CareerPlan | null => {
+  try {
+    const cleaned = rawText.replace(/```json|```/gi, '').trim();
+    const parsed = JSON.parse(cleaned);
+    if (parsed && parsed.headline && Array.isArray(parsed.roadmap)) return parsed as CareerPlan;
+  } catch {
+    return null;
+  }
+
+  return null;
+};
+
+const generateGeminiPlan = async (profile: ProfileState): Promise<CareerPlan> => {
+  const apiKey = import.meta.env.VITE_GEMINI_API_KEY;
+
+  if (!apiKey) {
+    return buildFallbackPlan(profile);
+  }
+
+  const prompt = `You are an expert career and learning advisor in Nepal. Provide a clear, realistic three-year career roadmap in valid JSON only. The learner profile: ${JSON.stringify(profile)}. Requirements:
+  - Use Nepal context and realistic learning and career pathway logic.
+  - Output JSON with keys: headline, fit, objective, roadmap, nextSteps, recommendedPath.
+  - roadmap is an array of 3 objects with keys: phase, focus, actions, outcome.
+  - Each action must be a string.
+  - Keep tone practical and optimistic.
+  - Avoid fake guarantees or marketing language.
+  - No markdown fences.`;
+
+  try {
+    const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${apiKey}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        contents: [
+          {
+            parts: [{ text: prompt }],
+          },
+        ],
+      }),
+    });
+
+    if (!response.ok) {
+      return buildFallbackPlan(profile);
+    }
+
+    const data = await response.json();
+    const text = data?.candidates?.[0]?.content?.parts?.map((part: any) => part.text || '').join('') || '';
+    const plan = parseGeminiResponse(text);
+    return plan || buildFallbackPlan(profile);
+  } catch {
+    return buildFallbackPlan(profile);
+  }
+};
 
 const Career = () => {
-  const [interests, setInterests] = useState('');
-  const [academicLevel, setAcademicLevel] = useState('');
-  const [skills, setSkills] = useState('');
-  const [results, setResults] = useState<typeof careerPaths['SEE']['science'] | null>(null);
-  const [category, setCategory] = useState('');
+  const [profile, setProfile] = useState<ProfileState>(initialProfile);
+  const [plan, setPlan] = useState<CareerPlan | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
 
-  const handleSubmit = () => {
-    if (!interests || !academicLevel) {
-      toast({ title: "Missing information", description: "Please fill in all required fields.", variant: "destructive" });
+  const handleChange = (field: keyof ProfileState, value: string) => {
+    setProfile((prev) => ({ ...prev, [field]: value }));
+  };
+
+  const handleSubmit = async () => {
+    if (!profile.interests.trim() || !profile.goal.trim()) {
+      toast({ title: 'Missing details', description: 'Tell us your interests and goal before generating your roadmap.', variant: 'destructive' });
       return;
     }
-    
+
     setIsLoading(true);
-    setTimeout(() => {
-      const cat = detectCategory(interests);
-      setCategory(cat);
-      const level = academicLevel as keyof typeof careerPaths;
-      setResults(careerPaths[level]?.[cat] || careerPaths['SEE']['arts']);
+
+    try {
+      const generatedPlan = await generateGeminiPlan(profile);
+      setPlan(generatedPlan);
+
+      try {
+        await supabase.from('career_roadmaps').insert([
+          {
+            full_name: profile.fullName || 'Anonymous student',
+            grade: 'Not specified',
+            stream: profile.focusArea || 'Not specified',
+            interests: profile.interests,
+            strengths: profile.strengths,
+            financial_situation: profile.financialSituation,
+            goal: profile.goal,
+            roadmap_json: generatedPlan,
+            created_at: new Date().toISOString(),
+          },
+        ]);
+      } catch {
+        // Ignore DB storage failures and keep the experience self-service.
+      }
+    } catch {
+      toast({ title: 'Roadmap unavailable', description: 'The advisor could not generate a roadmap right now. Please try again.', variant: 'destructive' });
+    } finally {
       setIsLoading(false);
-    }, 1200);
+    }
   };
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen flex flex-col bg-slate-950 text-slate-100">
       <Helmet>
-        <title>Career Guidance Nepal | Free Learning & Future Paths | EduWarn Nepal</title>
-        <meta name="description" content="Get personalized career guidance and explore practical learning paths for SEE, Grade 11, and Grade 12 students in Nepal." />
+        <title>Career Advisor | EduWarn Nepal</title>
+        <meta name="description" content="Use EduWarn Nepal’s self-service AI career advisor to get a 3-year academic and career roadmap tailored to your stream, interests, strengths, and financial reality." />
         <link rel="canonical" href="https://eduwarnnepal.com/career" />
       </Helmet>
+
       <Navbar />
-      
-      {/* Hero */}
-      <div className="bg-gradient-to-br from-primary via-primary/95 to-primary/80 text-white py-16 relative overflow-hidden">
-        <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmZmZmYiIGZpbGwtb3BhY2l0eT0iMC4wNSI+PHBhdGggZD0iTTM2IDE4YzAtOS45NC04LjA2LTE4LTE4LTE4UzAgOC4wNiAwIDE4czguMDYgMTggMTggMTggMTgtOC4wNiAxOC0xOCIvPjwvZz48L2c+PC9zdmc+')] opacity-30"></div>
-        <div className="container mx-auto px-4 relative z-10">
-          <div className="flex items-center gap-3 mb-4">
-            <div className="bg-white/15 p-3 rounded-xl backdrop-blur-sm">
-              <GraduationCap className="h-8 w-8" />
-            </div>
-            <div>
-              <h1 className="text-3xl md:text-4xl font-bold">Career Guidance</h1>
-              <p className="text-white/80">Explore your future with practical, free learning support</p>
+
+      <main className="flex-1 bg-slate-950">
+        <section className="border-b border-white/10 bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950">
+          <div className="container mx-auto px-4 py-16 md:py-20">
+            <div className="mx-auto max-w-3xl text-center">
+              <div className="inline-flex items-center gap-2 rounded-full border border-amber-400/40 bg-amber-400/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.22em] text-amber-300">
+                Self-service AI advisor
+              </div>
+              <h1 className="mt-6 text-4xl font-black tracking-tight text-white md:text-6xl">
+                Build your 3-year roadmap with clarity.
+              </h1>
+              <p className="mt-5 text-lg text-slate-300 md:text-xl">
+                Get a practical learning and career path shaped by your interests, strengths, goals, and circumstances.
+              </p>
             </div>
           </div>
-          <p className="text-lg text-white/90 max-w-2xl mt-2">
-            Get personalized career recommendations and learn how free, practical resources can support your growth as a Nepali student.
-          </p>
-        </div>
-      </div>
-      
-      <div className="flex-grow py-12 bg-background">
-        <div className="container mx-auto px-4">
-          <div className="grid grid-cols-1 lg:grid-cols-5 gap-8">
-            {/* Form - 2 columns */}
-            <div className="lg:col-span-2">
-              <Card className="sticky top-24 border-2 border-primary/10">
-                <CardHeader className="pb-4">
-                  <div className="flex items-center gap-2">
-                    <Sparkles className="h-5 w-5 text-primary" />
-                    <CardTitle className="text-lg">Career Advisor</CardTitle>
-                  </div>
-                  <CardDescription>Tell us about yourself</CardDescription>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                  <div>
-                    <label className="block text-sm font-medium text-foreground mb-1.5">Current Academic Level *</label>
-                    <Select value={academicLevel} onValueChange={setAcademicLevel}>
-                      <SelectTrigger><SelectValue placeholder="Select your level" /></SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="SEE">SEE / Grade 10</SelectItem>
-                        <SelectItem value="11">Grade 11</SelectItem>
-                        <SelectItem value="12">Grade 12</SelectItem>
-                      </SelectContent>
-                    </Select>
-                  </div>
-                  
-                  <div>
-                    <label className="block text-sm font-medium text-foreground mb-1.5">Your Interests *</label>
-                    <Textarea
-                      placeholder="E.g., Mathematics, programming, writing, arts, business..."
-                      rows={3}
-                      value={interests}
-                      onChange={(e) => setInterests(e.target.value)}
-                    />
-                  </div>
-                  
-                  <div>
-                    <label className="block text-sm font-medium text-foreground mb-1.5">Your Skills (optional)</label>
-                    <Textarea
-                      placeholder="E.g., problem solving, communication, creativity..."
-                      rows={2}
-                      value={skills}
-                      onChange={(e) => setSkills(e.target.value)}
-                    />
-                  </div>
-                </CardContent>
-                <CardFooter>
-                  <Button onClick={handleSubmit} className="w-full" disabled={isLoading}>
-                    {isLoading ? <><Loader2 className="mr-2 h-4 w-4 animate-spin" />Analyzing...</> : <>Get Career Advice <ArrowRight className="ml-2 h-4 w-4" /></>}
-                  </Button>
-                </CardFooter>
-              </Card>
+        </section>
+
+        <section className="container mx-auto px-4 py-12">
+          <div className="grid gap-8 lg:grid-cols-[0.96fr_1.24fr]">
+            <div className="rounded-3xl border border-white/10 bg-white/5 p-6 shadow-2xl shadow-amber-500/5 backdrop-blur-sm">
+              <div className="mb-6 flex items-center gap-3">
+                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-amber-400/10 text-amber-300">
+                  <BrainCircuit className="h-5 w-5" />
+                </div>
+                <div>
+                  <h2 className="text-xl font-bold text-white">Your profile</h2>
+                  <p className="text-sm text-slate-400">Answer a few honest questions</p>
+                </div>
+              </div>
+
+              <div className="space-y-4">
+                <div>
+                  <label className="mb-1 block text-sm font-medium text-slate-200">Full name</label>
+                  <input value={profile.fullName} onChange={(e) => handleChange('fullName', e.target.value)} className="w-full rounded-xl border border-white/10 bg-slate-900 px-4 py-3 text-white outline-none ring-0 placeholder:text-slate-500 focus:border-amber-400" placeholder="Your name" />
+                </div>
+
+                <div>
+                  <label className="mb-1 block text-sm font-medium text-slate-200">Current area of study or work</label>
+                  <input value={profile.focusArea} onChange={(e) => handleChange('focusArea', e.target.value)} className="w-full rounded-xl border border-white/10 bg-slate-900 px-4 py-3 text-white outline-none placeholder:text-slate-500 focus:border-amber-400" placeholder="Example: design, business, technology, or healthcare" />
+                </div>
+
+                <div>
+                  <label className="mb-1 block text-sm font-medium text-slate-200">What genuinely interests you?</label>
+                  <textarea value={profile.interests} onChange={(e) => handleChange('interests', e.target.value)} rows={3} className="w-full rounded-xl border border-white/10 bg-slate-900 px-4 py-3 text-white outline-none placeholder:text-slate-500 focus:border-amber-400" placeholder="Example: coding, design, business, medicine, writing, leadership..." />
+                </div>
+
+                <div>
+                  <label className="mb-1 block text-sm font-medium text-slate-200">Your strongest strengths</label>
+                  <textarea value={profile.strengths} onChange={(e) => handleChange('strengths', e.target.value)} rows={3} className="w-full rounded-xl border border-white/10 bg-slate-900 px-4 py-3 text-white outline-none placeholder:text-slate-500 focus:border-amber-400" placeholder="Example: problem solving, communication, teamwork, creativity..." />
+                </div>
+
+                <div>
+                  <label className="mb-1 block text-sm font-medium text-slate-200">Financial situation</label>
+                  <select value={profile.financialSituation} onChange={(e) => handleChange('financialSituation', e.target.value)} className="w-full rounded-xl border border-white/10 bg-slate-900 px-4 py-3 text-white outline-none focus:border-amber-400">
+                    <option>Balanced</option>
+                    <option>Budget-conscious</option>
+                    <option>Needs strong scholarship support</option>
+                    <option>Family support is available</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label className="mb-1 block text-sm font-medium text-slate-200">What are you trying to achieve?</label>
+                  <textarea value={profile.goal} onChange={(e) => handleChange('goal', e.target.value)} rows={3} className="w-full rounded-xl border border-white/10 bg-slate-900 px-4 py-3 text-white outline-none placeholder:text-slate-500 focus:border-amber-400" placeholder="Example: become financially independent, join a good university, build a practical career, stay close to home..." />
+                </div>
+
+                <Button onClick={handleSubmit} disabled={isLoading} className="w-full bg-amber-400 text-slate-950 hover:bg-amber-300 font-bold py-6">
+                  {isLoading ? (<><Loader2 className="mr-2 h-4 w-4 animate-spin" />Generating roadmap...</>) : ('Generate my roadmap')}
+                </Button>
+              </div>
             </div>
-            
-            {/* Results - 3 columns */}
-            <div className="lg:col-span-3">
-              {results ? (
+
+            <div className="rounded-3xl border border-white/10 bg-slate-900/80 p-6 shadow-2xl shadow-emerald-500/5">
+              {plan ? (
                 <div className="space-y-6">
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <h2 className="text-2xl font-bold text-foreground">Recommended Career Paths</h2>
-                      <p className="text-muted-foreground mt-1">
-                        Based on your {category === 'science' ? 'science' : category === 'management' ? 'management' : 'arts & humanities'} interests
-                      </p>
+                  <div className="rounded-2xl border border-amber-400/40 bg-amber-400/10 p-4">
+                    <p className="text-xs font-semibold uppercase tracking-[0.18em] text-amber-300">AI insight</p>
+                    <h3 className="mt-3 text-2xl font-bold text-white">{plan.headline}</h3>
+                  </div>
+
+                  <div className="space-y-4">
+                    <div className="flex items-start gap-3 rounded-2xl border border-white/10 bg-white/5 p-4">
+                      <Target className="mt-0.5 h-5 w-5 text-emerald-300" />
+                      <div>
+                        <p className="font-semibold text-white">Best fit</p>
+                        <p className="mt-1 text-sm text-slate-300">{plan.fit}</p>
+                      </div>
                     </div>
-                    <Button variant="outline" size="sm" onClick={() => { setResults(null); setInterests(''); setSkills(''); }}>
-                      Start Over
-                    </Button>
+
+                    <div className="flex items-start gap-3 rounded-2xl border border-white/10 bg-white/5 p-4">
+                      <BookOpen className="mt-0.5 h-5 w-5 text-sky-300" />
+                      <div>
+                        <p className="font-semibold text-white">Objective</p>
+                        <p className="mt-1 text-sm text-slate-300">{plan.objective}</p>
+                      </div>
+                    </div>
                   </div>
 
-                  <div className="grid gap-4">
-                    {results.map((path, idx) => {
-                      const Icon = path.icon;
-                      return (
-                        <Card key={idx} className="group hover:shadow-lg transition-all duration-300 hover:border-primary/30">
-                          <CardContent className="p-6">
-                            <div className="flex items-start gap-4">
-                              <div className={`p-3 rounded-xl ${path.color} flex-shrink-0`}>
-                                <Icon className="h-6 w-6" />
-                              </div>
-                              <div className="flex-1">
-                                <h3 className="text-lg font-semibold text-foreground mb-1">{path.title}</h3>
-                                <p className="text-muted-foreground text-sm">{path.desc}</p>
-                              </div>
-                              <div className="text-muted-foreground/30 group-hover:text-primary transition-colors">
-                                <ArrowRight className="h-5 w-5" />
-                              </div>
-                            </div>
-                          </CardContent>
-                        </Card>
-                      );
-                    })}
+                  <div>
+                    <h4 className="mb-4 flex items-center gap-2 text-xl font-bold text-white"><TrendingUp className="h-5 w-5 text-amber-300" /> 3-year roadmap</h4>
+                    <div className="space-y-4">
+                      {plan.roadmap.map((item) => (
+                        <div key={item.phase} className="rounded-2xl border border-white/10 bg-slate-950/80 p-4">
+                          <div className="mb-2 flex items-center justify-between gap-3">
+                            <span className="rounded-full border border-amber-400/40 bg-amber-400/10 px-2 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-amber-300">{item.phase}</span>
+                            <span className="text-sm text-slate-300">{item.focus}</span>
+                          </div>
+                          <ul className="ml-4 list-disc space-y-1 text-sm text-slate-300">
+                            {item.actions.map((action) => <li key={action}>{action}</li>)}
+                          </ul>
+                          <p className="mt-3 text-sm text-emerald-300">Outcome: {item.outcome}</p>
+                        </div>
+                      ))}
+                    </div>
                   </div>
 
-                  <Card className="bg-primary/5 border-primary/20">
-                    <CardContent className="p-6">
-                      <h3 className="font-semibold text-foreground mb-3 flex items-center gap-2">
-                        <Target className="h-5 w-5 text-primary" /> Next Steps
-                      </h3>
-                      <ul className="space-y-2 text-sm text-muted-foreground">
-                        <li className="flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full bg-primary flex-shrink-0"></span>Research these fields further with online resources</li>
-                        <li className="flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full bg-primary flex-shrink-0"></span>Speak with teachers or professionals in these areas</li>
-                        <li className="flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full bg-primary flex-shrink-0"></span>Consider internship or shadowing opportunities</li>
-                        <li className="flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full bg-primary flex-shrink-0"></span>Visit our center for one-on-one career counseling</li>
-                      </ul>
-                    </CardContent>
-                  </Card>
+                  <div>
+                    <h4 className="mb-3 flex items-center gap-2 text-xl font-bold text-white"><Briefcase className="h-5 w-5 text-amber-300" /> Next commitments</h4>
+                    <ul className="space-y-2 text-sm text-slate-300">
+                      {plan.nextSteps.map((step) => (
+                        <li key={step} className="flex items-start gap-2"><span className="mt-2 h-1.5 w-1.5 rounded-full bg-amber-300" />{step}</li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="rounded-2xl border border-emerald-400/30 bg-emerald-400/10 p-4">
+                    <p className="text-sm font-semibold uppercase tracking-[0.18em] text-emerald-300">Recommended direction</p>
+                    <div className="mt-3 flex flex-wrap gap-2">
+                      {plan.recommendedPath.map((path) => (
+                        <span key={path} className="rounded-full border border-emerald-400/30 bg-slate-900 px-3 py-1 text-xs text-emerald-200">{path}</span>
+                      ))}
+                    </div>
+                  </div>
                 </div>
               ) : (
-                <div className="h-full flex items-center justify-center">
-                  <div className="text-center max-w-md p-10">
-                    <div className="mx-auto w-20 h-20 bg-primary/10 rounded-2xl flex items-center justify-center mb-6">
-                      <GraduationCap className="h-10 w-10 text-primary" />
+                <div className="flex h-full min-h-[500px] items-center justify-center rounded-3xl border border-dashed border-white/10 bg-slate-950/60 p-6 text-center">
+                  <div className="max-w-md">
+                    <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-amber-400/10 text-amber-300">
+                      <Sparkles className="h-8 w-8" />
                     </div>
-                    <h3 className="text-2xl font-bold text-foreground mb-3">Find Your Path</h3>
-                    <p className="text-muted-foreground mb-8">
-                      Fill out the form to receive personalized career guidance designed for Nepali students.
-                    </p>
-                    <div className="grid grid-cols-3 gap-4 text-center">
-                      <div className="bg-card border rounded-xl p-4">
-                        <BookOpen className="h-6 w-6 text-primary mx-auto mb-2" />
-                        <p className="text-xs font-medium text-foreground">Education Paths</p>
-                      </div>
-                      <div className="bg-card border rounded-xl p-4">
-                        <BriefcaseIcon className="h-6 w-6 text-primary mx-auto mb-2" />
-                        <p className="text-xs font-medium text-foreground">Career Options</p>
-                      </div>
-                      <div className="bg-card border rounded-xl p-4">
-                        <Target className="h-6 w-6 text-primary mx-auto mb-2" />
-                        <p className="text-xs font-medium text-foreground">Action Steps</p>
-                      </div>
+                    <h3 className="text-2xl font-bold text-white">Your roadmap will appear here</h3>
+                    <p className="mt-3 text-sm text-slate-300">Fill in your profile and let the advisor estimate a realistic, evidence-based plan built around your strengths and goals.</p>
+                    <div className="mt-6 inline-flex items-center gap-2 text-sm text-amber-300">
+                      Built for Nepal’s realities <ArrowRight className="h-4 w-4" />
                     </div>
                   </div>
                 </div>
               )}
             </div>
           </div>
-          
-          {/* FAQ */}
-          <div className="mt-16">
-            <h2 className="text-2xl font-bold mb-8 text-center text-foreground">Frequently Asked Questions</h2>
-            <div className="grid md:grid-cols-2 gap-4 max-w-4xl mx-auto">
-              {[
-                { q: 'How accurate is this career guidance?', a: 'This tool provides general suggestions based on your input. For more personalized advice, schedule a session with our career counselors for in-depth guidance.' },
-                { q: "What if I'm unsure about my interests?", a: "It's completely normal! Try exploring different subjects and activities. You can also book a counseling session where we help you discover your strengths." },
-                { q: 'Can I change my career path later?', a: 'Absolutely! Many successful professionals change paths multiple times. This guidance is a starting point — your journey can evolve as you grow.' },
-                { q: 'How can I get more detailed guidance?', a: 'Visit our center for a one-on-one session with our career counselors who provide detailed assessments based on your specific situation and goals.' },
-              ].map((faq, i) => (
-                <Card key={i} className="hover:shadow-md transition-shadow">
-                  <CardHeader className="pb-2"><CardTitle className="text-base">{faq.q}</CardTitle></CardHeader>
-                  <CardContent><p className="text-sm text-muted-foreground">{faq.a}</p></CardContent>
-                </Card>
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
-      
+        </section>
+      </main>
+
       <Footer />
     </div>
   );

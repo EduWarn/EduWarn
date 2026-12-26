@@ -130,8 +130,8 @@ const Login = () => {
                 <GraduationCap className="h-6 w-6" />
               </div>
               <div>
-                <h3 className="font-semibold">Expert Teachers</h3>
-                <p className="text-sm text-white/70">Learn from experienced educators</p>
+                <h3 className="font-semibold">Mentor-led guidance</h3>
+                <p className="text-sm text-white/70">Structured direction for real growth</p>
               </div>
             </div>
             <div className="flex items-center gap-4">
@@ -139,8 +139,8 @@ const Login = () => {
                 <BookOpen className="h-6 w-6" />
               </div>
               <div>
-                <h3 className="font-semibold">SEE 75%+ Guarantee</h3>
-                <p className="text-sm text-white/70">Proven results with our methodology</p>
+                <h3 className="font-semibold">Concept-first learning</h3>
+                <p className="text-sm text-white/70">Build stronger foundations before aiming for marks</p>
               </div>
             </div>
             <div className="flex items-center gap-4">
@@ -158,8 +158,8 @@ const Login = () => {
             <div className="flex items-center gap-1 mb-2">
               {[1,2,3,4,5].map(i => <Star key={i} className="h-4 w-4 fill-amber-400 text-amber-400" />)}
             </div>
-            <p className="text-sm italic text-white/90">"EduWarn Nepal helped me score 85% in my SEE exams. The teachers are amazing!"</p>
-            <p className="text-xs text-white/60 mt-2">— Nirvana, SEE Student 2024</p>
+            <p className="text-sm italic text-white/90">"EduWarn Nepal helped me understand physics and choose a confident next step. The learning approach is excellent!"</p>
+            <p className="text-xs text-white/60 mt-2">— Nirvana, EduWarn learner</p>
           </div>
         </div>
       </div>

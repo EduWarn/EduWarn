@@ -57,9 +57,8 @@ const TermsOfService = () => {
             <section>
               <h2 className="text-xl font-bold text-primary mb-3">Contact Us</h2>
               <p className="text-muted-foreground mt-2">
-                Email: team.eduwarn@gmail.com<br />
-                Phone: +977 9765550265<br />
-                Address: New Baneshwor, Kathmandu, Nepal
+                Email: hello@eduwarnnepal.com<br />
+                Phone: +977-9800000000
               </p>
             </section>
           </div>

@@ -147,9 +147,9 @@ const Donation = () => {
             </div>
             <div className="bg-card rounded-xl shadow-lg border p-6 text-center">
               <div className="text-3xl font-bold text-red-500 mb-2">₹2,000</div>
-              <p className="text-sm text-muted-foreground mb-4">Supports a tutor's monthly training</p>
+              <p className="text-sm text-muted-foreground mb-4">Supports professional development for educators</p>
               <button
-                onClick={() => setFormData(prev => ({ ...prev, donationAmount: '2000', purpose: 'Tutor Training' }))}
+                onClick={() => setFormData(prev => ({ ...prev, donationAmount: '2000', purpose: 'Educator Development' }))}
                 className="w-full bg-red-500 hover:bg-red-600 text-white py-2 px-4 rounded-lg transition-colors"
               >
                 Select
@@ -266,7 +266,7 @@ const Donation = () => {
                         <option value="">Select a purpose</option>
                         <option value="General Fund">General Fund</option>
                         <option value="Study Materials">Study Materials for Students</option>
-                        <option value="Tutor Training">Tutor Training & Development</option>
+                        <option value="Educator Development">Educator Development</option>
                         <option value="Course Development">Course Development</option>
                         <option value="Technology Infrastructure">Technology Infrastructure</option>
                         <option value="Scholarship">Student Scholarships</option>

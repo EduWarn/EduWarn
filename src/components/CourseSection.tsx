@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowRight, Star, Clock, Users } from 'lucide-react';
 import { Button } from './ui/button';
@@ -14,14 +14,12 @@ type CourseItem = {
   duration?: string;
   students_count?: number;
   rating?: number;
-  level?: string;
   subject?: string;
   published?: boolean;
   seats_left?: number;
 };
 
 const CourseSection = () => {
-  const [filter, setFilter] = useState('all');
   const navigate = useNavigate();
 
   const { data: courses = [], isLoading } = useQuery<CourseItem[]>({
@@ -38,37 +36,16 @@ const CourseSection = () => {
     },
   });
 
-  const filteredCourses =
-    filter === 'all'
-      ? courses
-      : courses.filter((course: CourseItem) => course.level === filter || course.subject === filter);
-
   return (
     <div className="py-16 bg-background">
       <div className="container mx-auto px-4">
         <div className="text-center mb-12">
           <h2 className="text-3xl md:text-4xl font-bold text-primary mb-4">
-            Free Courses & Learning Paths
+            Concept-first learning paths
           </h2>
           <p className="text-muted-foreground max-w-2xl mx-auto">
-            Discover practical, engaging lessons designed to help students learn with confidence—at no cost.
+            Explore structured learning systems built around understanding, momentum, and better academic decisions.
           </p>
-        </div>
-
-        <div className="flex flex-wrap justify-center gap-3 mb-10">
-          {['all', 'SEE', '11', '12'].map((f) => (
-            <button
-              key={f}
-              onClick={() => setFilter(f)}
-              className={`px-4 py-2 rounded-full ${
-                filter === f
-                  ? 'bg-primary text-primary-foreground'
-                  : 'bg-muted text-muted-foreground hover:bg-muted/80'
-              }`}
-            >
-              {f === 'all' ? 'All Courses' : f === 'SEE' ? 'SEE/Grade 10' : `Grade ${f}`}
-            </button>
-          ))}
         </div>
 
         {isLoading ? (
@@ -85,13 +62,13 @@ const CourseSection = () => {
               </div>
             ))}
           </div>
-        ) : filteredCourses.length === 0 ? (
+        ) : courses.length === 0 ? (
           <p className="text-center text-muted-foreground py-8">
             No courses available yet. Check back soon!
           </p>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-            {filteredCourses.map((course: CourseItem) => (
+            {courses.map((course: CourseItem) => (
               <div
                 key={course.id}
                 role="button"

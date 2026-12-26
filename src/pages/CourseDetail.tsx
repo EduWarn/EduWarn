@@ -165,12 +165,6 @@ const CourseDetail: React.FC = () => {
               <h3 className="text-lg font-bold mb-4">Course Details</h3>
               <div className="space-y-3 text-sm">
                 <div className="flex justify-between">
-                  <span className="text-muted-foreground">Level</span>
-                  <span className="font-medium">
-                    {course.level === 'SEE' ? 'SEE/Grade 10' : course.level ? `Grade ${course.level}` : 'All Levels'}
-                  </span>
-                </div>
-                <div className="flex justify-between">
                   <span className="text-muted-foreground">Subject</span>
                   <span className="font-medium">{course.subject || 'General'}</span>
                 </div>

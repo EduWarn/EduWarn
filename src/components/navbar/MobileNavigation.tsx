@@ -25,7 +25,7 @@ const MobileNavigation: React.FC<MobileNavigationProps> = ({ isMenuOpen, onNavig
           variant="ghost" 
           onClick={() => onNavigate('/courses')}
           className="justify-start text-gray-700 hover:text-primary font-medium"
-          aria-label="Browse SEE preparation and other courses"
+          aria-label="Browse courses and learning resources"
         >
           Courses
         </Button>
@@ -36,14 +36,6 @@ const MobileNavigation: React.FC<MobileNavigationProps> = ({ isMenuOpen, onNavig
           aria-label="View our programs and events"
         >
           Programs
-        </Button>
-        <Button 
-          variant="ghost" 
-          onClick={() => onNavigate('/tutors')}
-          className="justify-start text-gray-700 hover:text-primary font-medium"
-          aria-label="Meet our expert tutors"
-        >
-          Tutors
         </Button>
         <Button 
           variant="ghost" 

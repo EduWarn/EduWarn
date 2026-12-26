@@ -17,7 +17,7 @@ const ProgramsShowcase: React.FC = () => {
               What We Conduct For Our Students
             </h2>
             <p className="text-muted-foreground mt-3 max-w-2xl">
-              From SEE bootcamps to career seminars and scholarship tests — explore the programs and events we run throughout the year.
+              From skills workshops to career seminars and community events — explore the programs we run throughout the year.
             </p>
           </div>
           <Button asChild variant="outline">

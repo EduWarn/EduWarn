@@ -47,7 +47,6 @@ const InsightsManager = () => {
     { name: 'Blog Posts', count: totalBlogs },
     { name: 'Contacts', count: totalContacts },
     { name: 'Registrations', count: totalRegistrations },
-    { name: 'Purchases', count: totalPurchases },
   ];
 
   return (
@@ -82,12 +81,6 @@ const InsightsManager = () => {
           value={totalBlogs}
           icon={<FileText className="h-4 w-4" />}
           description="Total articles published"
-        />
-        <StatCard 
-          title="Purchases"
-          value={totalPurchases}
-          icon={<ShoppingCart className="h-4 w-4" />}
-          description="Completed course purchases"
         />
       </div>
 

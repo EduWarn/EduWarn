@@ -243,7 +243,6 @@ const PartnershipForm = () => {
                       <option value="">Select partnership type</option>
                       <option value="school">School / College</option>
                       <option value="educational-institution">Educational Institution</option>
-                      <option value="coaching-center">Coaching Center / Tuition</option>
                       <option value="corporate">Corporate / CSR</option>
                       <option value="ngo">NGO / Non-Profit</option>
                       <option value="tech-platform">Technology Platform</option>

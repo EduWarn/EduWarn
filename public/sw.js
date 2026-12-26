@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sajilo-tuition-v3';
+const CACHE_NAME = 'eduwarn-nepal-v1';
 
 // Essential resources to cache for offline functionality
 const STATIC_ASSETS = [
@@ -88,7 +88,7 @@ self.addEventListener('push', (event) => {
     badge: '/team-members/eduwarn-logo.jpeg',
     vibrate: [200, 100, 200],
     data: { url: data.url || '/' },
-    tag: 'sajilo-tuition-notification'
+    tag: 'eduwarn-nepal-notification'
   };
 
   event.waitUntil(

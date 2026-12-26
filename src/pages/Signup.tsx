@@ -129,15 +129,15 @@ const Signup = () => {
           <div className="space-y-6 mb-8">
             <div className="flex items-center gap-4">
               <div className="bg-white/15 p-3 rounded-xl"><GraduationCap className="h-6 w-6" /></div>
-              <div><h3 className="font-semibold">Expert Teachers</h3><p className="text-sm text-white/70">Learn from the best educators in Nepal</p></div>
+              <div><h3 className="font-semibold">Mentor-led guidance</h3><p className="text-sm text-white/70">Focused support for stronger decisions</p></div>
             </div>
             <div className="flex items-center gap-4">
               <div className="bg-white/15 p-3 rounded-xl"><BookOpen className="h-6 w-6" /></div>
-              <div><h3 className="font-semibold">Comprehensive Study Materials</h3><p className="text-sm text-white/70">Notes, question banks & practice tests</p></div>
+              <div><h3 className="font-semibold">Concept-based learning</h3><p className="text-sm text-white/70">Build strong foundations before chasing marks</p></div>
             </div>
             <div className="flex items-center gap-4">
               <div className="bg-white/15 p-3 rounded-xl"><Users className="h-6 w-6" /></div>
-              <div><h3 className="font-semibold">Small Batch Sizes</h3><p className="text-sm text-white/70">Personalized attention for every student</p></div>
+              <div><h3 className="font-semibold">Student-first system</h3><p className="text-sm text-white/70">A calmer path to stronger choices</p></div>
             </div>
           </div>
 
@@ -146,7 +146,7 @@ const Signup = () => {
               {[1,2,3,4,5].map(i => <Star key={i} className="h-4 w-4 fill-amber-400 text-amber-400" />)}
             </div>
             <p className="text-sm italic text-white/90">"The physics course made a huge difference in my understanding. Their methodology is excellent!"</p>
-            <p className="text-xs text-white/60 mt-2">— Srishti Poudel, Grade 11 Student</p>
+            <p className="text-xs text-white/60 mt-2">— Srishti Poudel, EduWarn learner</p>
           </div>
         </div>
       </div>

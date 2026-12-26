@@ -2,7 +2,7 @@
 {
   "name": "EduWarn Nepal - Nepal's Premier Education Platform",
   "short_name": "EduWarn Nepal",
-  "description": "Expert home tutoring in Kathmandu with SEE preparation, Class 10 notes, and NEB Class 12 notes. Achieve 75%+ marks guaranteed with personalized coaching.",
+  "description": "Explore learning resources, online courses, and practical career guidance with EduWarn Nepal.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#1E2A78",
@@ -40,18 +40,6 @@
     }
   ],
   "shortcuts": [
-    {
-      "name": "Find Tutors",
-      "short_name": "Tutors",
-      "description": "Browse expert tutors in Kathmandu",
-      "url": "/tutors",
-      "icons": [
-        {
-          "src": "/team-members/eduwarn-logo.jpeg",
-          "sizes": "96x96"
-        }
-      ]
-    },
     {
       "name": "View Courses",
       "short_name": "Courses",

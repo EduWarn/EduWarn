@@ -9,9 +9,8 @@ interface DesktopNavigationProps {
 
 const links = [
   { path: '/', label: 'Home', aria: 'Navigate to Home page' },
-  { path: '/courses', label: 'Courses', aria: 'Browse SEE preparation and other courses' },
+  { path: '/courses', label: 'Courses', aria: 'Browse courses and learning resources' },
   { path: '/programs', label: 'Programs', aria: 'View our programs and events' },
-  { path: '/tutors', label: 'Tutors', aria: 'Meet our expert tutors' },
   { path: '/career', label: 'Career', aria: 'Explore career guidance' },
   { path: '/about', label: 'About Us', aria: 'Learn about EduWarn Nepal' },
   { path: '/blog', label: 'Blog', aria: 'Read our educational blog posts' },

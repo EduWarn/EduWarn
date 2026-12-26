@@ -64,8 +64,8 @@ const Blog = () => {
   return (
     <div className="min-h-screen flex flex-col">
       <SEO
-        title="Blog & Resources — EduWarn Nepal"
-        description="Study guides, exam tips, and educational articles for SEE, Grade 11–12, IELTS, and LokSewa students in Nepal."
+        title="Insights & Learning Strategy — EduWarn Nepal"
+        description="Educational insights, concept-first study approaches, and practical guidance for students building a stronger academic future in Nepal."
         path="/blog"
       />
       <Navbar />

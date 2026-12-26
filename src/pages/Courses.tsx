@@ -14,7 +14,6 @@ type CourseItem = {
   title?: string;
   description?: string;
   subject?: string;
-  level?: string;
   image_url?: string;
   duration?: string;
   students_count?: number;
@@ -49,7 +48,7 @@ const Courses: React.FC = () => {
   const filteredCourses = (courses || [])
     .filter((course: CourseItem) => {
       if (filter === 'all') return true;
-      return course.level === filter || course.subject === filter;
+      return course.subject === filter;
     })
     .filter((course: CourseItem) => {
       if (!searchTerm) return true;
@@ -62,13 +61,11 @@ const Courses: React.FC = () => {
     });
 
   const subjects = Array.from(new Set((courses || []).map((course: CourseItem) => course.subject).filter(Boolean)));
-  const levels = Array.from(new Set((courses || []).map((course: CourseItem) => course.level).filter(Boolean)));
-
   return (
     <div className="min-h-screen flex flex-col">
       <SEO
-        title="Online Courses in Nepal | SEE, Grade 11-12, IELTS, LokSewa Free Learning"
-        description="Free online courses in Nepal for SEE board, Grade 11-12 NEB, IELTS preparation, and LokSewa exams. Learn from expert tutors at EduWarn Nepal."
+        title="Learning Paths | EduWarn Nepal"
+        description="Explore concept-first learning paths and academic support systems built to help students understand deeply and prepare with clarity."
         path="/courses"
       />
       <Navbar />
@@ -104,36 +101,6 @@ const Courses: React.FC = () => {
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
                   />
-                </div>
-
-                <div className="mb-6">
-                  <h3 className="font-semibold text-lg mb-3">Filter by Level</h3>
-                  <div className="space-y-2">
-                    <div className="flex items-center">
-                      <input
-                        type="radio"
-                        id="all-levels"
-                        name="level"
-                        checked={filter === 'all'}
-                        onChange={() => setFilter('all')}
-                        className="mr-2"
-                      />
-                      <label htmlFor="all-levels">All Levels</label>
-                    </div>
-                    {levels.map((level: string) => (
-                      <div key={level} className="flex items-center">
-                        <input
-                          type="radio"
-                          id={`level-${level}`}
-                          name="level"
-                          checked={filter === level}
-                          onChange={() => setFilter(level)}
-                          className="mr-2"
-                        />
-                        <label htmlFor={`level-${level}`}>{level === 'SEE' ? 'SEE/Grade 10' : `Grade ${level}`}</label>
-                      </div>
-                    ))}
-                  </div>
                 </div>
 
                 <div>

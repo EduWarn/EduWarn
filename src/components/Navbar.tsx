@@ -7,7 +7,6 @@ import { useToast } from '@/hooks/use-toast';
 import DesktopNavigation from './navbar/DesktopNavigation';
 import MobileNavigation from './navbar/MobileNavigation';
 import AuthButtons from './navbar/AuthButtons';
-import WhatsAppButton from './navbar/WhatsAppButton';
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -113,8 +112,6 @@ const Navbar = () => {
         </div>
       )}
 
-      {/* WhatsApp Floating Button */}
-      <WhatsAppButton />
     </nav>
   );
 };
