@@ -10,7 +10,7 @@ interface SEOProps {
   path: string;
   image?: string;
   type?: 'website' | 'article';
-  jsonLd?: Record<string, any> | Record<string, any>[];
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
 
 const SEO: React.FC<SEOProps> = ({
