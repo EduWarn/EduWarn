@@ -120,7 +120,10 @@ const AdminPrograms: React.FC = () => {
   };
 
   const toggle = async (p: Program, field: 'featured' | 'is_active') => {
-    const { error } = await supabase.from('programs').update({ [field]: !p[field] }).eq('id', p.id);
+    const patch: Partial<Program> = field === 'featured'
+      ? { featured: !p.featured }
+      : { is_active: !p.is_active };
+    const { error } = await supabase.from('programs').update(patch).eq('id', p.id);
     if (error) return toast.error(error.message);
     refresh();
   };
