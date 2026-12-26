@@ -24,9 +24,9 @@ const Programs: React.FC = () => {
       <Navbar />
 
       <main className="flex-1">
-        <section className="relative isolate overflow-hidden bg-[#101E3C] py-16 text-white md:py-20">
+        <section className="relative isolate overflow-hidden bg-[#142F70] py-16 text-white md:py-20">
           <div className="container mx-auto px-4 text-center">
-            <p className="text-[11px] font-bold uppercase tracking-[.2em] text-[#9EAFD5]">Programs & Events</p><h1 className="mt-4 font-heading text-4xl font-extrabold tracking-[-.05em] text-white md:text-6xl">Learning, out in<br/><span className="text-[#55A27B]">the real world.</span></h1>
+            <p className="text-[11px] font-bold uppercase tracking-[.2em] text-[#D4DDF3]">Programs & Events</p><h1 className="mt-4 font-heading text-4xl font-extrabold tracking-[-.05em] text-white md:text-6xl">Learning, out in<br/><span className="text-[#148A45]">the real world.</span></h1>
             <p className="max-w-2xl mx-auto text-primary-foreground/90">
               Workshops, learning events and community experiences that bring ideas into practice.
             </p>
