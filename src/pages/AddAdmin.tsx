@@ -17,15 +17,15 @@ import { AdminRole } from '@/types/database';
 const AddAdmin = () => {
   const { user } = useAuth();
   const navigate = useNavigate();
-  const { isAdmin, isLoading: adminCheckLoading } = useAdminCheck();
+  const { role, isLoading: adminCheckLoading } = useAdminCheck();
   const [loading, setLoading] = useState<boolean>(false);
   const [formData, setFormData] = useState({
     email: '',
     role: 'content_editor' as AdminRole
   });
 
-  // Only super admins can add other admins
-  const canManageAdmins = isAdmin;
+  // Administrative privileges are granted only to super administrators.
+  const canManageAdmins = role === 'super_admin';
 
   const handleAddAdmin = async (e: React.FormEvent) => {
     e.preventDefault();
