@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import SEO from '../components/SEO';
@@ -25,7 +25,6 @@ const Courses: React.FC = () => {
   const [filter, setFilter] = useState<string>('all');
   const [searchTerm, setSearchTerm] = useState<string>(searchParams.get('search') || '');
   const [showFilters, setShowFilters] = useState<boolean>(false);
-  const navigate = useNavigate();
 
   const { data: courses = [], isLoading } = useQuery<CourseItem[]>({
     queryKey: ['all-courses'],
@@ -39,10 +38,6 @@ const Courses: React.FC = () => {
       return (data || []) as CourseItem[];
     },
   });
-
-  const handleCourseAccess = (courseId: string) => {
-    navigate(`/course/${courseId}`);
-  };
 
   const filteredCourses = (courses || [])
     .filter((course: CourseItem) => {
@@ -150,7 +145,7 @@ const Courses: React.FC = () => {
                         <Skeleton className="h-3 w-full" />
                         <Skeleton className="h-8 w-full" />
                       </div>
-                    </div>
+                    </Link>
                   ))}
                 </div>
               ) : filteredCourses.length === 0 ? (
@@ -171,18 +166,10 @@ const Courses: React.FC = () => {
               ) : (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   {filteredCourses.map((course: CourseItem) => (
-                    <div
+                    <Link
                       key={course.id}
-                      role="button"
-                      tabIndex={0}
-                      onClick={() => handleCourseAccess(course.id)}
-                      onKeyDown={(event) => {
-                        if (event.key === 'Enter' || event.key === ' ') {
-                          event.preventDefault();
-                          handleCourseAccess(course.id);
-                        }
-                      }}
-                      className="group course-card flex flex-col h-full relative bg-card rounded-2xl overflow-hidden shadow-sm border border-border/60 hover:shadow-lg hover:-translate-y-1 transition-all duration-200 cursor-pointer"
+                      to={'/course/' + course.id}
+                      className="group course-card flex flex-col h-full relative bg-card rounded-2xl overflow-hidden shadow-sm border border-border/60 hover:shadow-lg hover:-translate-y-1 transition-all duration-200"
                     >
                       <div className="relative">
                         <img
