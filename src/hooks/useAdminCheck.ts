@@ -1,49 +1,55 @@
-
-import { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { supabase } from '@/integrations/supabase/client';
-import { useToast } from '@/hooks/use-toast';
+import type { AdminRole } from '@/types/database';
+
+const VALID_ROLES: AdminRole[] = ['super_admin', 'content_editor', 'analytics_viewer'];
 
 export const useAdminCheck = () => {
   const { user } = useAuth();
-  const [isAdmin, setIsAdmin] = useState<boolean>(false);
-  const [isLoading, setIsLoading] = useState<boolean>(true);
-  const { toast } = useToast();
-  
+  const [role, setRole] = useState<AdminRole | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
+
   useEffect(() => {
+    let active = true;
+
     const checkAdminStatus = async () => {
+      setIsLoading(true);
+      setRole(null);
+
       if (!user) {
-        setIsAdmin(false);
         setIsLoading(false);
         return;
       }
 
       try {
-        // Check admin status from the database only
         const { data, error } = await supabase
           .from('admins')
           .select('role')
           .eq('id', user.id)
           .maybeSingle();
-        
-        if (error) {
-          setIsAdmin(false);
-        } else {
-          setIsAdmin(!!data);
-        }
-        
-        setIsLoading(false);
+
+        if (error) throw error;
+        if (!active) return;
+
+        const nextRole = data?.role as AdminRole | undefined;
+        setRole(nextRole && VALID_ROLES.includes(nextRole) ? nextRole : null);
       } catch (error) {
-        if (import.meta.env.DEV) {
-          console.error('Admin check error:', error);
-        }
-        setIsAdmin(false);
-        setIsLoading(false);
+        if (import.meta.env.DEV) console.error('Admin role check failed:', error);
+        if (active) setRole(null);
+      } finally {
+        if (active) setIsLoading(false);
       }
     };
 
-    checkAdminStatus();
-  }, [user, toast]);
+    void checkAdminStatus();
+    return () => { active = false; };
+  }, [user?.id]);
 
-  return { isAdmin, isLoading };
+  return {
+    role,
+    isAdmin: role !== null,
+    isSuperAdmin: role === 'super_admin',
+    isLoading,
+  };
 };
