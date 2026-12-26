@@ -18,7 +18,6 @@ type CourseItem = {
   duration?: string;
   students_count?: number;
   rating?: number;
-  seats_left?: number;
 };
 
 const Courses: React.FC = () => {
@@ -194,11 +193,6 @@ const Courses: React.FC = () => {
                           alt={course.title || 'Course'}
                           className="w-full h-48 object-cover"
                         />
-                        {(course.seats_left ?? 10) <= 5 && (
-                          <div className="absolute top-3 right-3 bg-red-700 text-white text-xs font-medium px-2 py-1 rounded-full">
-                            Only {course.seats_left} seats left!
-                          </div>
-                        )}
                       </div>
 
                       <div className="p-5 flex flex-col flex-grow">
@@ -208,26 +202,23 @@ const Courses: React.FC = () => {
 
                         <p className="text-muted-foreground text-sm mb-4 line-clamp-2">{course.description}</p>
 
-                        <div className="flex items-center text-sm text-muted-foreground mb-3">
-                          <Clock size={16} className="mr-1" />
-                          <span className="mr-3">{course.duration || 'Self-paced'}</span>
-                          <Users size={16} className="mr-1" />
-                          <span>{course.students_count || 0} students</span>
+                        <div className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted-foreground">
+                          {course.duration && <span className="inline-flex items-center gap-1.5"><Clock size={16} />{course.duration}</span>}
+                          {typeof course.students_count === 'number' && course.students_count > 0 && (
+                            <span className="inline-flex items-center gap-1.5"><Users size={16} />{course.students_count} learners</span>
+                          )}
                         </div>
 
-                        <div className="flex items-center mb-4">
-                          <div className="flex text-accent">
-                            {[...Array(5)].map((_, i) => (
-                              <Star
-                                key={i}
-                                size={16}
-                                fill={i < Math.floor(course.rating || 0) ? '#FFC107' : 'none'}
-                                stroke="#FFC107"
-                              />
-                            ))}
+                        {typeof course.rating === 'number' && course.rating > 0 && (
+                          <div className="mb-4 flex items-center">
+                            <div className="flex text-accent">
+                              {[...Array(5)].map((_, i) => (
+                                <Star key={i} size={16} fill={i < Math.floor(course.rating || 0) ? '#D4AA62' : 'none'} stroke="#D4AA62" />
+                              ))}
+                            </div>
+                            <span className="ml-2 text-sm text-muted-foreground">{course.rating.toFixed(1)}</span>
                           </div>
-                          <span className="text-sm ml-1">{course.rating || 0}</span>
-                        </div>
+                        )}
 
                         <div className="mt-auto flex items-center justify-between pt-3 border-t border-border/60">
                           <div>
