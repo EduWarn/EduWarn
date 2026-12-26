@@ -8,7 +8,7 @@ import SEO from '@/components/SEO';
 import LibraryItemCard from '@/components/LibraryItemCard';
 import { fetchLibraryItems } from '@/lib/library';
 import {
-  ArrowUpRight, Atom, BookOpen, Brain, Calculator, Compass, FlaskConical,
+  ArrowUpRight, Atom, BookOpen, Brain, Calculator, Compass,
   Globe2, Lightbulb, Microscope, Palette, Shapes, Sparkles, Users,
 } from 'lucide-react';
 
