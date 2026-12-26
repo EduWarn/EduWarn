@@ -34,12 +34,12 @@ const Navbar: React.FC = () => {
           <span className="font-heading text-[25px] font-extrabold tracking-[-.05em] text-white">EduWarn</span>
         </Link>
         <DesktopNavigation onNavigate={handleNavigation}/>
-        <div className="hidden items-center gap-2 md:flex"><AuthButtons user={user} onNavigate={handleNavigation} onLogout={handleLogout}/></div>
-        <button type="button" className="inline-flex h-11 w-11 items-center justify-center rounded-xl text-white hover:bg-white/10 md:hidden" onClick={()=>setIsMenuOpen(v=>!v)} aria-label={isMenuOpen?'Close navigation menu':'Open navigation menu'} aria-expanded={isMenuOpen} aria-controls="mobile-navigation">
+        <div className="hidden items-center gap-2 lg:flex"><AuthButtons user={user} onNavigate={handleNavigation} onLogout={handleLogout}/></div>
+        <button type="button" className="inline-flex h-11 w-11 items-center justify-center rounded-xl text-white hover:bg-white/10 lg:hidden" onClick={()=>setIsMenuOpen(v=>!v)} aria-label={isMenuOpen?'Close navigation menu':'Open navigation menu'} aria-expanded={isMenuOpen} aria-controls="mobile-navigation">
           {isMenuOpen?<X size={22}/>:<Menu size={22}/>}
         </button>
       </nav>
-      {isMenuOpen&&<div id="mobile-navigation" className="border-t border-white/10 bg-[#142F70] px-4 pb-5 pt-3 md:hidden">
+      {isMenuOpen&&<div id="mobile-navigation" className="border-t border-white/10 bg-[#142F70] px-4 pb-5 pt-3 lg:hidden">
         <MobileNavigation isMenuOpen={isMenuOpen} onNavigate={handleNavigation}/>
         <div className="mt-3 border-t border-white/10 pt-4"><AuthButtons user={user} onNavigate={handleNavigation} onLogout={handleLogout} mobile/></div>
       </div>}
