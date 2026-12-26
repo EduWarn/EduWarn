@@ -5,104 +5,72 @@ import { usePWA } from '@/hooks/usePWA';
 import { toast } from 'sonner';
 
 const PWA_DISMISS_KEY = 'pwa-prompt-dismissed-at';
-const PWA_SHOW_INTERVAL = 3 * 24 * 60 * 60 * 1000; // 3 days
+const PWA_SHOW_INTERVAL = 30 * 24 * 60 * 60 * 1000;
 
-const PWAInstallPrompt = () => {
+const PWAInstallPrompt: React.FC = () => {
   const { isInstallable, isInstalled, installApp } = usePWA();
   const [isVisible, setIsVisible] = useState(false);
+  const isIOS = typeof navigator !== 'undefined' && /iPad|iPhone|iPod/.test(navigator.userAgent);
 
   useEffect(() => {
-    if (isInstalled) return;
+    if (isInstalled || (!isInstallable && !isIOS)) return;
 
-    const dismissedAt = localStorage.getItem(PWA_DISMISS_KEY);
-    if (dismissedAt) {
-      const elapsed = Date.now() - parseInt(dismissedAt, 10);
-      if (elapsed < PWA_SHOW_INTERVAL) return;
-    }
+    const dismissedAt = Number(localStorage.getItem(PWA_DISMISS_KEY) || 0);
+    if (dismissedAt && Date.now() - dismissedAt < PWA_SHOW_INTERVAL) return;
 
-    const timer = setTimeout(() => setIsVisible(true), 2500);
-    return () => clearTimeout(timer);
-  }, [isInstalled]);
-
-  const isIOS = typeof navigator !== 'undefined' && /iPad|iPhone|iPod/.test(navigator.userAgent);
+    const timer = window.setTimeout(() => setIsVisible(true), 12000);
+    return () => window.clearTimeout(timer);
+  }, [isInstalled, isInstallable, isIOS]);
 
   const handleInstall = useCallback(async () => {
     if (!isInstallable) {
-      toast.info(
-        isIOS
-          ? 'On iPhone: tap the Share icon, then "Add to Home Screen".'
-          : 'Open your browser menu (⋮) and tap "Install app" or "Add to Home Screen".',
-        { duration: 6000 }
-      );
+      toast.info('On iPhone or iPad, open the Share menu and choose “Add to Home Screen”.', {
+        duration: 7000,
+      });
       return;
     }
+
     try {
       await installApp();
-      toast.success('App installed successfully!');
       setIsVisible(false);
     } catch {
-      toast.error('Failed to install app');
+      toast.error('The app could not be installed. Please try again from your browser menu.');
     }
-  }, [installApp, isInstallable, isIOS]);
+  }, [installApp, isInstallable]);
 
   const handleClose = useCallback(() => {
     setIsVisible(false);
-    localStorage.setItem(PWA_DISMISS_KEY, Date.now().toString());
+    localStorage.setItem(PWA_DISMISS_KEY, String(Date.now()));
   }, []);
 
   if (isInstalled || !isVisible) return null;
 
   return (
-    <div className="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-4 sm:max-w-sm z-50 animate-in slide-in-from-bottom-5 duration-500">
-      <div className="bg-card border border-border rounded-2xl shadow-2xl overflow-hidden">
-        {/* Header with gradient */}
-        <div className="bg-gradient-to-r from-primary to-primary/85 p-4 flex items-center gap-3">
-          <div className="bg-white rounded-xl p-2 shadow-md flex-shrink-0">
-            <img
-              src="/team-members/eduwarn-logo.jpeg"
-              alt="EduWarn Nepal"
-              className="w-8 h-8"
-            />
+    <aside className="fixed bottom-4 left-4 right-4 z-50 sm:left-auto sm:right-4 sm:max-w-sm" aria-label="Install EduWarn">
+      <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-xl">
+        <div className="flex items-center gap-3 border-b border-border bg-subtle p-4">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary text-white">
+            <Smartphone className="h-5 w-5" aria-hidden="true" />
           </div>
-          <div className="flex-1 min-w-0">
-            <h3 className="font-bold text-white text-sm">EduWarn Nepal App</h3>
-            <p className="text-white/80 text-xs">Install for the best experience</p>
+          <div className="min-w-0 flex-1">
+            <h2 className="text-sm font-semibold text-foreground">Use EduWarn like an app</h2>
+            <p className="text-xs text-muted-foreground">Add a shortcut to your home screen.</p>
           </div>
-          <Button
-            onClick={handleClose}
-            size="icon"
-            variant="ghost"
-            className="text-white hover:bg-white/15 h-8 w-8 flex-shrink-0"
-          >
-            <X className="w-4 h-4" />
+          <Button onClick={handleClose} size="icon" variant="ghost" className="h-8 w-8 shrink-0" aria-label="Dismiss install prompt">
+            <X className="h-4 w-4" />
           </Button>
         </div>
-
-        {/* Body */}
-        <div className="p-4">
-          <div className="flex items-center gap-3 text-xs text-muted-foreground mb-4">
-            <div className="flex items-center gap-1.5">
-              <Smartphone className="w-3.5 h-3.5" />
-              <span>Works offline</span>
-            </div>
-            <span>•</span>
-            <span>Fast & lightweight</span>
-            <span>•</span>
-            <span>Free</span>
-          </div>
-
-          <div className="flex gap-2">
-            <Button onClick={handleInstall} className="flex-1 h-10 font-semibold" size="sm">
-              <Download className="w-4 h-4 mr-1.5" />
-              {isInstallable ? 'Install Now' : 'How to Install'}
-            </Button>
-            <Button onClick={handleClose} variant="ghost" className="h-10 text-sm text-muted-foreground" size="sm">
-              Later
-            </Button>
-          </div>
+        <div className="flex items-center gap-2 p-4">
+          <Button onClick={handleInstall} className="h-10 flex-1" size="sm">
+            <Download className="mr-1.5 h-4 w-4" />
+            {isInstallable ? 'Install app' : 'How to add'}
+          </Button>
+          <Button onClick={handleClose} variant="ghost" className="h-10 text-sm text-muted-foreground" size="sm">
+            Not now
+          </Button>
         </div>
       </div>
-    </div>
+    </aside>
   );
 };
 
