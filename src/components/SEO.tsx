@@ -2,12 +2,12 @@ import React from 'react';
 import { Helmet } from 'react-helmet-async';
 
 const SITE_URL = 'https://www.eduwarnnepal.com';
-const DEFAULT_IMAGE = `${SITE_URL}/team-members/eduwarn-logo.jpeg.jpeg`;
+const DEFAULT_IMAGE = SITE_URL + '/team-members/eduwarn-logo.jpeg';
 
 interface SEOProps {
   title: string;
   description: string;
-  path: string; // route path, must start with '/'
+  path: string;
   image?: string;
   type?: 'website' | 'article';
   jsonLd?: Record<string, any> | Record<string, any>[];
@@ -21,8 +21,10 @@ const SEO: React.FC<SEOProps> = ({
   type = 'website',
   jsonLd,
 }) => {
-  const url = `${SITE_URL}${path}`;
+  const canonicalPath = path.startsWith('/') ? path : '/' + path;
+  const url = SITE_URL + canonicalPath;
   const schemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+
   return (
     <Helmet>
       <title>{title}</title>
@@ -37,8 +39,8 @@ const SEO: React.FC<SEOProps> = ({
       <meta name="twitter:title" content={title} />
       <meta name="twitter:description" content={description} />
       <meta name="twitter:image" content={image} />
-      {schemas.map((s, i) => (
-        <script key={i} type="application/ld+json">{JSON.stringify(s)}</script>
+      {schemas.map((schema, index) => (
+        <script key={index} type="application/ld+json">{JSON.stringify(schema)}</script>
       ))}
     </Helmet>
   );
