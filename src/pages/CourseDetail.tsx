@@ -4,7 +4,7 @@ import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import SEO from '../components/SEO';
 import { Button } from '../components/ui/button';
-import { Star, Clock, Users, ArrowLeft, BookOpen, Sparkles } from 'lucide-react';
+import { Star, Clock, Users, ArrowLeft, BookOpen } from 'lucide-react';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -80,7 +80,7 @@ const CourseDetail: React.FC = () => {
           provider: {
             '@type': 'EducationalOrganization',
             name: 'EduWarn Nepal',
-            sameAs: 'https://wwww.eduwarnnepal.com',
+            sameAs: 'https://www.eduwarnnepal.com',
           },
           ...(course.instructor && {
             instructor: { '@type': 'Person', name: course.instructor },
@@ -101,26 +101,29 @@ const CourseDetail: React.FC = () => {
           </Button>
 
           <div className="inline-flex items-center gap-2 rounded-full border border-primary-foreground/20 bg-primary-foreground/10 px-3 py-1.5 text-sm font-medium mb-5">
-            <Sparkles size={16} />
-            Fully free course access
+            {course.price === 0 ? 'Free course' : 'Course fee: NPR ' + Number(course.discount_price > 0 ? course.discount_price : course.price).toLocaleString('en-IN')}
           </div>
 
           <h1 className="text-3xl md:text-4xl font-bold mb-4">{course.title}</h1>
           <p className="text-lg max-w-3xl mb-6 opacity-90">{course.description}</p>
 
-          <div className="flex flex-wrap items-center gap-4 mb-6">
-            <div className="flex items-center bg-primary-foreground/10 rounded-full px-4 py-1.5">
-              <Clock size={16} className="mr-2" />
-              <span>{course.duration || 'Self-paced'}</span>
-            </div>
-            <div className="flex items-center bg-primary-foreground/10 rounded-full px-4 py-1.5">
-              <Users size={16} className="mr-2" />
-              <span>{course.students_count || 0} Students</span>
-            </div>
-            <div className="flex items-center bg-primary-foreground/10 rounded-full px-4 py-1.5">
-              <Star size={16} fill="#FFC107" stroke="#FFC107" className="mr-2" />
-              <span>{course.rating || 0} Rating</span>
-            </div>
+          <div className="flex flex-wrap items-center gap-3 mb-6">
+            {course.duration && (
+              <div className="flex items-center bg-primary-foreground/10 rounded-full px-4 py-1.5">
+                <Clock size={16} className="mr-2" /><span>{course.duration}</span>
+              </div>
+            )}
+            {typeof course.students_count === 'number' && course.students_count > 0 && (
+              <div className="flex items-center bg-primary-foreground/10 rounded-full px-4 py-1.5">
+                <Users size={16} className="mr-2" /><span>{course.students_count} learners</span>
+              </div>
+            )}
+            {typeof course.rating === 'number' && course.rating > 0 && (
+              <div className="flex items-center bg-primary-foreground/10 rounded-full px-4 py-1.5">
+                <Star size={16} fill="#D4AA62" stroke="#D4AA62" className="mr-2" />
+                <span>{course.rating.toFixed(1)} rating</span>
+              </div>
+            )}
           </div>
         </div>
       </div>
@@ -154,7 +157,7 @@ const CourseDetail: React.FC = () => {
                     </div>
                     <div>
                       <p className="font-semibold">{course.instructor}</p>
-                      <p className="text-sm text-muted-foreground">Senior Instructor</p>
+                      <p className="text-sm text-muted-foreground">Course instructor</p>
                     </div>
                   </div>
                 </div>
@@ -172,12 +175,10 @@ const CourseDetail: React.FC = () => {
                   <span className="text-muted-foreground">Duration</span>
                   <span className="font-medium">{course.duration || 'Self-paced'}</span>
                 </div>
-                {(course.seats_left ?? 10) <= 10 && (
-                  <div className="flex justify-between">
-                    <span className="text-muted-foreground">Seats Left</span>
-                    <span className="font-medium text-destructive">{course.seats_left}</span>
-                  </div>
-                )}
+                <div className="flex justify-between">
+                  <span className="text-muted-foreground">Fee</span>
+                  <span className="font-medium">{course.price === 0 ? 'Free' : 'NPR ' + Number(course.discount_price > 0 ? course.discount_price : course.price).toLocaleString('en-IN')}</span>
+                </div>
               </div>
             </div>
           </div>
