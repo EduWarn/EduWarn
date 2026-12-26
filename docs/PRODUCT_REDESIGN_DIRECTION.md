@@ -1,7 +1,7 @@
 # EduWarn Nepal — Product Redesign Direction
 
 Status: Audit and direction document
-Target branch: redesign/learning-platform-direction
+Target branch: main
 Baseline: main
 Scope: Product, information architecture, content model, UX, technical migration and release plan
 
@@ -50,13 +50,13 @@ The product should be content-first, not course-first; discovery-led, not sales-
 
 ### Change
 - Replace the course-business homepage with a concise learning discovery homepage.
-- Replace primary navigation with Explore, Library, Search and My Learning, with About/Help/Contact in secondary navigation.
+- Preserve the established public page names and routes. Primary navigation currently surfaces Explore, Library, Courses and About; Search remains available from the hero and Library. Account access remains in the header.
 - Replace the courses-only content model with a unified content system.
 - Convert blog posts into one content type within the library, preserving legacy URLs.
 - Reframe courses as optional structured learning pathways composed of existing lessons and library resources.
 - Rework profiles into a small persistent learning space.
 - Rework administration around content lifecycle, taxonomy, translations, relationships and editorial review.
-- Replace red-first tokens with the approved EduWarn palette and Manrope/Inter/Noto Sans Devanagari/JetBrains Mono typography.
+- Replace the previous muted palette with the visual identity defined in docs/EDUWARN_VISUAL_IDENTITY.md. Retain Manrope/Inter/Noto Sans Devanagari/JetBrains Mono typography.
 - Improve SEO, metadata, canonical URL policy, sitemap generation and structured data.
 - Make all visible actions truthful and functional.
 
@@ -133,9 +133,9 @@ Legacy URL compatibility:
 
 ## 6. Homepage direction
 
-Keep the homepage compact and editorial.
+Keep the homepage concise but visually expressive. The hero should use a strong dark visual stage, distinctive illustration, large typography and short copy. The following sections should vary their composition: subject discovery, selected library content, Learn/Grow/Decide, and educator collaboration. Avoid repetitive grids and text-heavy explanations.
 
-1. Compact header with wordmark, Explore, Library, Search, My Learning and language/theme controls.
+1. Header with wordmark, Explore, Library, Courses, About and account access; Search is available as a prominent action.
 2. A restrained introduction: “Understand more. Discover more.” Supporting copy: “Explore ideas, learn useful skills, and make sense of the world—one question at a time.”
 3. A prominent, usable search field with examples such as “Why does the Moon have phases?”, “Quadratic equations” and “How does the internet work?”
 4. A small curated selection of genuinely strong learning resources.
@@ -286,15 +286,15 @@ Do not build an enterprise CMS. Reuse TipTap and current admin layout where prac
 ## 12. Visual design system
 
 Approved palette:
-- Navy #193653
-- Forest teal #34745A
-- Warm amber #D4AA62
-- Ivory #F7F6F0
-- White #FFFFFF
-- Charcoal #25313D
-- Secondary text #667586
-- Border #DFE4E0
-- Subtle background #F0F2EE
+- Midnight navy #0B1530 (hero and brand stage)
+- Deep blue #101E3C (secondary dark surfaces)
+- Coral #E14D62 (primary action)
+- Jade #3E8969 / #55A27B (growth and secondary action)
+- Warm gold #E9B85D (selective emphasis)
+- Paper #F7F5EF (light editorial surfaces)
+- Ink #17233E (light-surface text)
+- Muted slate #667187 (secondary text)
+- Soft border #E5E2D9
 
 Typography:
 - Manrope headings.
