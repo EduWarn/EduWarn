@@ -91,10 +91,10 @@ const BlogPost = () => {
             name: 'EduWarn Nepal',
             logo: {
               '@type': 'ImageObject',
-              url: 'https://eduwarnnepal.com/team-members/eduwarn-logo.jpeg',
+              url: 'https://www.eduwarnnepal.com/team-members/eduwarn-logo.jpeg',
             },
           },
-          mainEntityOfPage: `https://eduwarnnepal.com/blog/${post.slug}`,
+          mainEntityOfPage: `https://www.eduwarnnepal.com/blog/${post.slug}`,
         }}
       />
       <Navbar />
