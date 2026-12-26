@@ -1,7 +1,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
-import { Lock, Mail, AlertCircle, Loader2, GraduationCap, BookOpen, Users, Star } from 'lucide-react';
+import { Lock, Mail, AlertCircle, Loader2, GraduationCap, BookOpen, Users } from 'lucide-react';
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { Button } from '@/components/ui/button';
@@ -74,7 +74,7 @@ const Login = () => {
 
   const handleGoogleLogin = async () => {
     try {
-      const correctDomain = 'https://eduwarnnepal.com';
+      const correctDomain = 'https://www.eduwarnnepal.com';
       const { error } = await supabase.auth.signInWithOAuth({
         provider: 'google',
         options: {
@@ -92,8 +92,7 @@ const Login = () => {
   return (
     <div className="min-h-screen flex">
       {/* Left side - Branding */}
-      <div className="hidden lg:flex lg:w-1/2 bg-gradient-to-br from-primary via-primary/95 to-primary/80 relative overflow-hidden">
-        <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmZmZmYiIGZpbGwtb3BhY2l0eT0iMC4wNSI+PHBhdGggZD0iTTM2IDE4YzAtOS45NC04LjA2LTE4LTE4LTE4UzAgOC4wNiAwIDE4czguMDYgMTggMTggMTggMTgtOC4wNiAxOC0xOCIvPjwvZz48L2c+PC9zdmc+')] opacity-30"></div>
+      <div className="hidden lg:flex lg:w-1/2 bg-primary relative overflow-hidden">
         
         <div className="relative z-10 flex flex-col justify-center p-12 text-white">
           <div className="mb-8">
@@ -103,7 +102,7 @@ const Login = () => {
               className="h-16 w-16 rounded-xl shadow-lg mb-6"
             />
             <h1 className="text-4xl font-bold mb-3">EduWarn Nepal</h1>
-            <p className="text-xl text-white/80">Nepal's Premier Education Platform</p>
+            <p className="text-xl text-white/80">Understand deeply. Learn continuously.</p>
           </div>
 
           <div className="space-y-6 mb-8">
@@ -112,8 +111,8 @@ const Login = () => {
                 <GraduationCap className="h-6 w-6" />
               </div>
               <div>
-                <h3 className="font-semibold">Mentor-led guidance</h3>
-                <p className="text-sm text-white/70">Structured direction for real growth</p>
+                <h3 className="font-semibold">Learn from clear foundations</h3>
+                <p className="text-sm text-white/70">Understand the idea before moving to the next step</p>
               </div>
             </div>
             <div className="flex items-center gap-4">
@@ -130,19 +129,12 @@ const Login = () => {
                 <Users className="h-6 w-6" />
               </div>
               <div>
-                <h3 className="font-semibold">1000+ Students</h3>
-                <p className="text-sm text-white/70">Join our growing community</p>
+                <h3 className="font-semibold">Learners and educators</h3>
+                <p className="text-sm text-white/70">Resources for learning at every stage of life</p>
               </div>
             </div>
           </div>
 
-          <div className="bg-white/10 backdrop-blur-sm rounded-xl p-5 border border-white/20">
-            <div className="flex items-center gap-1 mb-2">
-              {[1,2,3,4,5].map(i => <Star key={i} className="h-4 w-4 fill-amber-400 text-amber-400" />)}
-            </div>
-            <p className="text-sm italic text-white/90">"EduWarn Nepal helped me understand physics and choose a confident next step. The learning approach is excellent!"</p>
-            <p className="text-xs text-white/60 mt-2">— Nirvana, EduWarn learner</p>
-          </div>
         </div>
       </div>
 
