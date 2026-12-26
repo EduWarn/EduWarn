@@ -14,12 +14,20 @@ AS $$
     SELECT 1
     FROM public.admins
     WHERE id = auth.uid()
-      AND role = ANY (p_roles)
+      AND (
+        role = ANY (p_roles)
+        OR (role = 'admin' AND 'content_editor' = ANY (p_roles))
+      )
   );
 $$;
 
 REVOKE ALL ON FUNCTION public.has_admin_role(text[]) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.has_admin_role(text[]) TO authenticated;
+
+-- Legacy rows with role='admin' are kept as content editors; they are never
+-- upgraded to super_admin automatically. New administrator records default
+-- to the least-privileged useful role.
+ALTER TABLE public.admins ALTER COLUMN role SET DEFAULT 'content_editor';
 
 -- ---------------------------------------------------------------------
 -- Administrator records: only super administrators can create/change roles.
