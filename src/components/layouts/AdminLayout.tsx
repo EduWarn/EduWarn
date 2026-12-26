@@ -1,87 +1,55 @@
-
-import React, { useEffect } from 'react';
-import { Navigate, useLocation, useNavigate } from 'react-router-dom';
+import React from 'react';
+import { Navigate, useLocation } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
 import { useAdminCheck } from '@/hooks/useAdminCheck';
 import { Loader2 } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import AdminSidebar from '@/components/admin/AdminSidebar';
-import { useToast } from '@/hooks/use-toast';
 import { SidebarProvider } from '@/components/ui/sidebar';
+import type { AdminRole } from '@/types/database';
 
 interface AdminLayoutProps {
   children: React.ReactNode;
+  allowedRoles?: AdminRole[];
 }
 
-const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
+const ALL_ADMIN_ROLES: AdminRole[] = ['super_admin', 'content_editor', 'analytics_viewer'];
+
+const AdminLayout: React.FC<AdminLayoutProps> = ({
+  children,
+  allowedRoles = ALL_ADMIN_ROLES,
+}) => {
   const { user, loading: authLoading } = useAuth();
-  const { isAdmin, isLoading } = useAdminCheck();
+  const { role, isLoading: roleLoading } = useAdminCheck();
   const location = useLocation();
-  const navigate = useNavigate();
-  const { toast } = useToast();
 
-  useEffect(() => {
-    // Only proceed if both auth and admin checks are complete
-    if (authLoading || isLoading) {
-      return;
-    }
-
-    // If authentication check is complete and user is not logged in
-    if (!user) {
-      toast({
-        title: "Authentication Required",
-        description: "Please log in to access admin features.",
-        variant: "destructive",
-      });
-      navigate(`/login?redirect=${encodeURIComponent(location.pathname)}`, { replace: true });
-      return;
-    }
-    
-    // If user is logged in but not an admin
-    if (user && !isAdmin) {
-      toast({
-        title: "Access Denied",
-        description: "You don't have admin permissions to access this page.",
-        variant: "destructive",
-      });
-      navigate("/unauthorized", { replace: true });
-      return;
-    }
-  }, [user, authLoading, isAdmin, isLoading, navigate, location.pathname, toast]);
-
-  // Show loading state while checking authentication and admin status
-  if (authLoading || isLoading) {
+  if (authLoading || roleLoading) {
     return (
-      <div className="flex items-center justify-center h-screen bg-gradient-to-br from-blue-50 to-indigo-100">
+      <div className="flex min-h-screen items-center justify-center bg-background">
         <div className="text-center">
-          <Loader2 className="animate-spin h-12 w-12 text-primary mx-auto mb-4" />
-          <p className="text-lg font-medium text-gray-700">Checking admin permissions...</p>
+          <Loader2 className="mx-auto mb-4 h-9 w-9 animate-spin text-primary" aria-hidden="true" />
+          <p className="text-sm font-medium text-muted-foreground">Checking access…</p>
         </div>
       </div>
     );
   }
 
-  // Redirect to login if not authenticated
   if (!user) {
-    return <Navigate to={`/login?redirect=${encodeURIComponent(location.pathname)}`} replace />;
+    return <Navigate to={'/login?redirect=' + encodeURIComponent(location.pathname)} replace />;
   }
 
-  // Redirect to unauthorized page if not an admin
-  if (!isAdmin) {
+  if (!role || !allowedRoles.includes(role)) {
     return <Navigate to="/unauthorized" state={{ from: location }} replace />;
   }
 
-  // User is authenticated and has admin permissions
   return (
     <SidebarProvider>
-      <div className="min-h-screen flex flex-col w-full">
+      <div className="flex min-h-screen w-full flex-col">
         <Navbar />
-        <div className="flex flex-grow">
+        <div className="flex flex-1">
           <AdminSidebar />
-          <main className="flex-grow p-6 bg-gray-50">
-            {children}
-          </main>
+          <main className="min-w-0 flex-1 bg-subtle p-4 md:p-6">{children}</main>
         </div>
         <Footer />
       </div>
