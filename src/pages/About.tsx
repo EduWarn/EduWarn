@@ -66,15 +66,15 @@ const About: React.FC = () => {
       />
       <Navbar />
       <main className="flex-1">
-        <section className="border-b border-border bg-ivory py-14 md:py-20">
-          <div className="container mx-auto max-w-6xl px-4">
-            <p className="mb-3 text-sm font-semibold uppercase tracking-[0.16em] text-secondary">About EduWarn</p>
-            <h1 className="max-w-4xl font-heading text-4xl font-semibold leading-tight text-foreground md:text-5xl">
-              A learning initiative from Nepal, built around understanding.
-            </h1>
-            <p className="mt-6 max-w-3xl text-base leading-7 text-muted-foreground md:text-lg">
-              EduWarn exists to make high-quality learning easier to access, easier to understand and more useful in real life. We begin with the needs of learners and educators in Nepal, while building resources and systems that can serve people everywhere.
-            </p>
+        <section className="relative isolate overflow-hidden bg-[#101E3C] py-16 text-white md:py-24">
+          <div className="absolute -right-20 -top-24 -z-0 h-96 w-96 rounded-full border-[65px] border-[#3E8969]/15"/>
+          <div className="container relative z-10 mx-auto grid max-w-7xl items-center gap-10 px-5 sm:px-8 md:grid-cols-[1fr_auto]">
+            <div>
+              <p className="text-[11px] font-bold uppercase tracking-[.2em] text-[#9EAFD5]">About EduWarn</p>
+              <h1 className="mt-4 max-w-4xl font-heading text-4xl font-extrabold leading-[1.04] tracking-[-.05em] md:text-6xl">Born in Nepal.<br/><span className="text-[#E9B85D]">Built for curious minds.</span></h1>
+              <p className="mt-6 max-w-2xl text-base leading-7 text-[#C4CEE1] md:text-lg">We make knowledge easier to reach, understand and use—in classrooms, communities and everyday life.</p>
+            </div>
+            <div className="hidden h-48 w-48 items-center justify-center rounded-full border border-white/15 bg-white/[.04] md:flex"><span className="font-heading text-7xl font-extrabold tracking-[-.08em] text-white">EW<span className="text-[#E14D62]">.</span></span></div>
           </div>
         </section>
 
