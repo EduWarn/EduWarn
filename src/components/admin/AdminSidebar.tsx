@@ -66,7 +66,7 @@ const AdminSidebar = () => {
     const analyticsItems = [
       { name: 'Payments', href: '/admin/payments', icon: CreditCard, roles: ['super_admin'] },
       { name: 'Insights', href: '/admin/insights', icon: BarChart2, roles: ['super_admin', 'analytics_viewer'] },
-      { name: 'Contacts', href: '/admin/contacts', icon: MessageSquare, roles: ['super_admin', 'content_editor'] },
+      { name: 'Contacts', href: '/admin/contacts', icon: MessageSquare, roles: ['super_admin'] },
     ];
     
     // Admin management - super_admin only
