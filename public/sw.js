@@ -1,12 +1,10 @@
-const CACHE_NAME = 'eduwarn-nepal-v1';
+const CACHE_NAME = 'eduwarn-learning-v2';
 
-// Essential resources to cache for offline functionality
 const STATIC_ASSETS = [
   '/',
   '/manifest.json'
 ];
 
-// Install event - cache static assets
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
@@ -16,7 +14,6 @@ self.addEventListener('install', (event) => {
   self.skipWaiting();
 });
 
-// Activate event - clean up ALL old caches
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((cacheNames) =>
@@ -30,33 +27,33 @@ self.addEventListener('activate', (event) => {
   self.clients.claim();
 });
 
-// URLs that should NEVER be cached
 function shouldSkipCache(url) {
   return (
     url.includes('node_modules/.vite') ||
     url.includes('.vite/deps') ||
     url.includes('supabase.co') ||
     url.includes('googleapis.com') ||
+    url.includes('/admin') ||
+    url.includes('/profile') ||
+    url.includes('/login') ||
+    url.includes('/signup') ||
     url.includes('?v=')
   );
 }
 
-// Fetch event - network-first strategy for HTML, cache-first for safe assets only
 self.addEventListener('fetch', (event) => {
   const { request } = event;
-
   if (request.method !== 'GET' || !request.url.startsWith('http')) return;
-
-  // Never cache Vite deps, Supabase, or versioned chunks
   if (shouldSkipCache(request.url)) return;
 
-  // Network-first for navigation requests
   if (request.mode === 'navigate') {
     event.respondWith(
       fetch(request)
         .then((response) => {
-          const clone = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(request, clone));
+          if (response.ok) {
+            const clone = response.clone();
+            void caches.open(CACHE_NAME).then((cache) => cache.put(request, clone));
+          }
           return response;
         })
         .catch(() => caches.match('/'))
@@ -64,14 +61,13 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Cache-first for safe static assets only
   event.respondWith(
     caches.match(request).then((cached) => {
       if (cached) return cached;
       return fetch(request).then((response) => {
-        if (response && response.status === 200) {
+        if (response && response.ok && response.type === 'basic') {
           const clone = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(request, clone));
+          void caches.open(CACHE_NAME).then((cache) => cache.put(request, clone));
         }
         return response;
       }).catch(() => undefined);
@@ -79,26 +75,29 @@ self.addEventListener('fetch', (event) => {
   );
 });
 
-// Push notification event
 self.addEventListener('push', (event) => {
-  const data = event.data ? event.data.json() : {};
+  let data = {};
+  try {
+    data = event.data ? event.data.json() : {};
+  } catch {
+    data = {};
+  }
+
   const options = {
-    body: data.body || 'You have a new notification from EduWarn Nepal!',
+    body: data.body || 'You have a new notification from EduWarn.',
     icon: '/team-members/eduwarn-logo.jpeg',
     badge: '/team-members/eduwarn-logo.jpeg',
-    vibrate: [200, 100, 200],
     data: { url: data.url || '/' },
-    tag: 'eduwarn-nepal-notification'
+    tag: 'eduwarn-notification',
   };
 
   event.waitUntil(
-    self.registration.showNotification(data.title || 'EduWarn Nepal', options)
+    self.registration.showNotification(data.title || 'EduWarn', options)
   );
 });
 
-// Notification click event
 self.addEventListener('notificationclick', (event) => {
   event.notification.close();
-  const url = event.notification.data?.url || '/';
-  event.waitUntil(clients.openWindow(url));
+  const targetUrl = event.notification.data?.url || '/';
+  event.waitUntil(clients.openWindow(targetUrl));
 });
