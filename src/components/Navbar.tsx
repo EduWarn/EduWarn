@@ -31,7 +31,6 @@ const Navbar: React.FC = () => {
     <header className={'sticky top-0 z-50 border-b border-white/10 bg-[#0B1530] text-white transition-shadow '+(scrolled?'shadow-[0_8px_28px_rgba(5,12,30,.28)]':'')}>
       <nav aria-label="Main navigation" className="container mx-auto flex min-h-[76px] max-w-7xl items-center justify-between gap-5 px-4 sm:px-8">
         <Link to="/" className="flex shrink-0 items-center gap-3" aria-label="EduWarn home">
-          <img src="/team-members/eduwarn-logo.jpeg" alt="" className="h-10 w-10 rounded-xl object-cover ring-1 ring-white/15"/>
           <span className="font-heading text-[25px] font-extrabold tracking-[-.05em] text-white">EduWarn</span>
         </Link>
         <DesktopNavigation onNavigate={handleNavigation}/>
