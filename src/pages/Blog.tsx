@@ -15,7 +15,6 @@ import { format } from 'date-fns';
 const Blog = () => {
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('');
-  const [email, setEmail] = useState('');
   const navigate = useNavigate();
 
   const { data: blogPosts = [], isLoading } = useQuery({
@@ -37,6 +36,7 @@ const Blog = () => {
     const matchesSearch = searchTerm === '' ||
       post.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
       (post.excerpt || '').toLowerCase().includes(searchTerm.toLowerCase()) ||
+      (post.content || '').toLowerCase().includes(searchTerm.toLowerCase()) ||
       (post.tags || []).some((tag: string) => tag.toLowerCase().includes(searchTerm.toLowerCase()));
     const matchesCategory = selectedCategory === '' || (post.tags || []).includes(selectedCategory);
     return matchesSearch && matchesCategory;
@@ -51,30 +51,20 @@ const Blog = () => {
     setSelectedCategory(category === selectedCategory ? '' : category);
   };
 
-  const handleSubscribe = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!email || !email.includes('@')) {
-      toast.error("Please enter a valid email address");
-      return;
-    }
-    toast.success("Thank you for subscribing to our newsletter!");
-    setEmail('');
-  };
-
   return (
     <div className="min-h-screen flex flex-col">
       <SEO
-        title="Insights & Learning Strategy — EduWarn Nepal"
-        description="Educational insights, concept-first study approaches, and practical guidance for students building a stronger academic future in Nepal."
+        title="Articles and Insights | EduWarn"
+        description="Read educational articles and insights from EduWarn, with a focus on clear understanding, useful knowledge and lifelong learning."
         path="/blog"
       />
       <Navbar />
       
       <div className="bg-primary text-primary-foreground py-12">
         <div className="container mx-auto px-4">
-          <h1 className="text-3xl md:text-4xl font-bold mb-4">Blog & Resources</h1>
+          <h1 className="text-3xl md:text-4xl font-bold mb-4">Articles and ideas</h1>
           <p className="text-lg max-w-2xl">
-            Explore our collection of educational articles, study guides, and resources to support your academic journey
+            Explore perspectives, explanations and ideas that help connect knowledge to learning and everyday life.
           </p>
         </div>
       </div>
@@ -195,22 +185,12 @@ const Blog = () => {
                 </div>
               )}
               
-              <div className="bg-card rounded-xl shadow-md p-6 border">
-                <h3 className="text-lg font-bold mb-4">Subscribe to Newsletter</h3>
-                <p className="text-muted-foreground text-sm mb-4">
-                  Get the latest educational content delivered to your inbox.
+              <div className="rounded-xl border border-border bg-subtle p-6">
+                <h3 className="text-lg font-semibold text-foreground">Keep exploring</h3>
+                <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                  Articles are one part of the EduWarn library. Explore connected subjects, courses and other learning resources.
                 </p>
-                <form onSubmit={handleSubscribe}>
-                  <input
-                    type="email"
-                    placeholder="Your email address"
-                    className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary mb-3 bg-background"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    required
-                  />
-                  <Button className="w-full" type="submit">Subscribe Now</Button>
-                </form>
+                <Button className="mt-4 w-full" type="button" onClick={() => navigate('/library')}>Explore the library</Button>
               </div>
             </div>
           </div>
