@@ -325,7 +325,7 @@ function getDirectVideoUrl(value: string): string | null {
   if (!safeUrl) return null;
   try {
     const url = new URL(safeUrl);
-    return /\\.mp4$/i.test(url.pathname) ? safeUrl : null;
+    return /\.mp4$/i.test(url.pathname) ? safeUrl : null;
   } catch {
     return null;
   }
@@ -350,7 +350,7 @@ function convertToEmbed(value: string): string | null {
     }
 
     if (host === 'vimeo.com' || host === 'www.vimeo.com' || host === 'player.vimeo.com') {
-      const id = url.pathname.split('/').filter(Boolean).find((part) => /^\\d+$/.test(part));
+      const id = url.pathname.split('/').filter(Boolean).find((part) => /^\d+$/.test(part));
       return id ? 'https://player.vimeo.com/video/' + id : null;
     }
   } catch {
@@ -363,7 +363,7 @@ function convertToEmbed(value: string): string | null {
 function isPdfUrl(value?: string) {
   if (!value) return false;
   try {
-    return /\\.pdf$/i.test(new URL(value).pathname);
+    return /\.pdf$/i.test(new URL(value).pathname);
   } catch {
     return false;
   }
