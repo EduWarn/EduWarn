@@ -8,21 +8,19 @@ interface DesktopNavigationProps {
 }
 
 const links = [
-  { path: '/', label: 'Home', aria: 'Navigate to Home page' },
-  { path: '/courses', label: 'Courses', aria: 'Browse courses and learning resources' },
-  { path: '/programs', label: 'Programs', aria: 'View our programs and events' },
-  { path: '/career', label: 'Career', aria: 'Explore career guidance' },
-  { path: '/about', label: 'About Us', aria: 'Learn about EduWarn Nepal' },
-  { path: '/blog', label: 'Blog', aria: 'Read our educational blog posts' },
-  { path: '/contact', label: 'Contact', aria: 'Contact EduWarn Nepal' },
+  { path: '/explore', label: 'Explore', aria: 'Explore learning areas' },
+  { path: '/library', label: 'Library', aria: 'Browse the learning library' },
+  { path: '/search', label: 'Search', aria: 'Search EduWarn resources' },
+  { path: '/about', label: 'About', aria: 'Learn about EduWarn' },
 ];
 
 const DesktopNavigation: React.FC<DesktopNavigationProps> = ({ onNavigate }) => {
   const { pathname } = useLocation();
+
   return (
-    <div className="hidden md:flex items-center space-x-1">
+    <div className="hidden items-center gap-1 md:flex">
       {links.map(({ path, label, aria }) => {
-        const active = path === '/' ? pathname === '/' : pathname.startsWith(path);
+        const active = pathname === path || pathname.startsWith(path + '/');
         return (
           <Button
             key={path}
@@ -30,11 +28,7 @@ const DesktopNavigation: React.FC<DesktopNavigationProps> = ({ onNavigate }) => 
             onClick={() => onNavigate(path)}
             aria-label={aria}
             aria-current={active ? 'page' : undefined}
-            className={cn(
-              'relative text-gray-700 hover:text-primary font-medium transition-colors',
-              "after:content-[''] after:absolute after:left-3 after:right-3 after:-bottom-0.5 after:h-0.5 after:rounded-full after:bg-secondary after:origin-center after:transition-transform after:duration-300",
-              active ? 'text-primary after:scale-x-100' : 'after:scale-x-0 hover:after:scale-x-100'
-            )}
+            className={cn('h-10 rounded-lg px-3 text-sm font-medium text-muted-foreground hover:bg-subtle hover:text-primary', active && 'bg-subtle text-primary')}
           >
             {label}
           </Button>
