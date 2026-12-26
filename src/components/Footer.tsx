@@ -3,10 +3,10 @@ import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 
 const Footer:React.FC=()=>(
- <footer className="bg-[#0B1530] text-white">
+ <footer className="bg-[#142342] text-white">
   <div className="container mx-auto grid max-w-7xl gap-12 px-5 py-14 sm:px-8 md:grid-cols-[1.5fr_.8fr_.8fr] md:py-20">
    <div>
-    <Link to="/" className="font-heading text-3xl font-extrabold tracking-[-.06em]">EduWarn<span className="text-[#E14D62]">.</span></Link>
+    <Link to="/" className="font-heading text-3xl font-extrabold tracking-[-.06em]">EduWarn<span className="text-[#C8102E]">.</span></Link>
     <p className="mt-5 max-w-sm text-sm leading-7 text-[#B6C2DA]">A learning and knowledge initiative from Nepal. Built for curious minds, everywhere.</p>
     <p className="mt-7 font-heading text-sm font-extrabold tracking-[.12em]"><span className="text-[#E65B68]">LEARN</span><span className="px-2 text-white/40">|</span><span className="text-[#55A27B]">GROW</span><span className="px-2 text-white/40">|</span><span className="text-white">DECIDE</span></p>
    </div>
