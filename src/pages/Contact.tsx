@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import { MapPin, Phone, Mail, Clock, Send, MessageSquare } from 'lucide-react';
@@ -60,14 +61,14 @@ const Contact = () => {
   return (
     <div className="min-h-screen flex flex-col">
       <Helmet>
-        <title>Contact EduWarn Nepal | Academic Guidance & Student Support</title>
-        <meta name="description" content="Reach EduWarn Nepal for academic guidance, study roadmap support, and student questions about concept-first learning and exam preparation." />
+        <title>Contact EduWarn | Questions and collaboration</title>
+        <meta name="description" content="Contact EduWarn with questions about learning resources, educational collaboration or the work of the initiative." />
       </Helmet>
       <Navbar />
       <div className="bg-primary text-white py-12">
         <div className="container mx-auto px-4">
-          <h1 className="text-3xl md:text-4xl font-bold mb-4">Contact Us</h1>
-          <p className="text-lg max-w-2xl">Get in touch with our team for free learning support, course guidance, or questions about our practical study resources.</p>
+          <h1 className="text-3xl md:text-4xl font-bold mb-4">Contact EduWarn</h1>
+          <p className="text-lg max-w-2xl">Send a message about learning resources, corrections, contributions or institutional collaboration.</p>
         </div>
       </div>
 
@@ -81,16 +82,53 @@ const Contact = () => {
                   <div className="space-y-6">{[1,2,3,4].map(i => <Skeleton key={i} className="h-16 w-full bg-white/20" />)}</div>
                 ) : (
                   <div className="space-y-6">
-                    <div className="flex items-start"><Mail size={24} className="mr-4 flex-shrink-0" /><div><h3 className="font-semibold mb-1">Email</h3><p>{info?.email || 'hello@eduwarnnepal.com'}</p><p>{info?.support_email || 'support@eduwarnnepal.com'}</p></div></div>
-                    <div className="flex items-start"><Phone size={24} className="mr-4 flex-shrink-0" /><div><h3 className="font-semibold mb-1">Student Support</h3><p>{info?.phone || '+977-9800000000'}</p><p className="text-sm text-white/80">Academic guidance and roadmap support</p></div></div>
-                    <div className="flex items-start"><Clock size={24} className="mr-4 flex-shrink-0" /><div><h3 className="font-semibold mb-1">Support Hours</h3><p>{info?.office_hours_weekday || 'Sunday to Friday: 9:00 AM - 6:00 PM'}</p><p>{info?.office_hours_weekend || 'Saturday: 10:00 AM - 2:00 PM'}</p></div></div>
+                    {info?.email && (
+                      <div className="flex items-start">
+                        <Mail size={22} className="mr-4 mt-0.5 flex-shrink-0" />
+                        <div><h3 className="font-semibold mb-1">Email</h3><a href={'mailto:' + info.email} className="break-all text-white/90 underline-offset-4 hover:underline">{info.email}</a></div>
+                      </div>
+                    )}
+                    {info?.support_email && info.support_email !== info?.email && (
+                      <div className="flex items-start">
+                        <Mail size={22} className="mr-4 mt-0.5 flex-shrink-0" />
+                        <div><h3 className="font-semibold mb-1">Support email</h3><a href={'mailto:' + info.support_email} className="break-all text-white/90 underline-offset-4 hover:underline">{info.support_email}</a></div>
+                      </div>
+                    )}
+                    {(info?.phone || info?.whatsapp) && (
+                      <div className="flex items-start">
+                        <Phone size={22} className="mr-4 mt-0.5 flex-shrink-0" />
+                        <div>
+                          <h3 className="font-semibold mb-1">Telephone</h3>
+                          {info?.phone && <a href={'tel:' + info.phone} className="block text-white/90 underline-offset-4 hover:underline">{info.phone}</a>}
+                          {info?.whatsapp && <a href={'https://wa.me/' + info.whatsapp.replace(/[^0-9]/g, '')} target="_blank" rel="noreferrer" className="mt-1 block text-sm text-white/80 underline-offset-4 hover:underline">WhatsApp</a>}
+                        </div>
+                      </div>
+                    )}
+                    {(info?.address || info?.address_detail) && (
+                      <div className="flex items-start">
+                        <MapPin size={22} className="mr-4 mt-0.5 flex-shrink-0" />
+                        <div><h3 className="font-semibold mb-1">Location</h3><p className="text-white/90">{[info.address, info.address_detail].filter(Boolean).join(', ')}</p></div>
+                      </div>
+                    )}
+                    {(info?.office_hours_weekday || info?.office_hours_weekend) && (
+                      <div className="flex items-start">
+                        <Clock size={22} className="mr-4 mt-0.5 flex-shrink-0" />
+                        <div><h3 className="font-semibold mb-1">Contact hours</h3>{info?.office_hours_weekday && <p className="text-white/90">{info.office_hours_weekday}</p>}{info?.office_hours_weekend && <p className="text-white/90">{info.office_hours_weekend}</p>}</div>
+                      </div>
+                    )}
+                    {!info?.email && !info?.support_email && !info?.phone && !info?.whatsapp && !info?.address && !info?.address_detail && (
+                      <div className="rounded-xl border border-white/20 bg-white/5 p-4">
+                        <h3 className="font-semibold">Use the message form</h3>
+                        <p className="mt-2 text-sm leading-6 text-white/75">EduWarn is currently displaying only verified contact details. Send a message using the form and include the best way to reach you.</p>
+                      </div>
+                    )}
                   </div>
                 )}
               </div>
 
               <div className="p-8 md:p-12">
                 <h2 className="text-2xl font-bold text-foreground mb-6">Send Us a Message</h2>
-                <form className="space-y-4" onSubmit={handleSubmit}>
+                <form id="contact-message" className="space-y-4" onSubmit={handleSubmit}>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div><label htmlFor="fullName" className="block text-sm font-medium text-muted-foreground mb-1">Full Name</label><input type="text" id="fullName" name="fullName" value={formData.fullName} onChange={handleInputChange} placeholder="Your full name" className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary bg-background" required /></div>
                     <div><label htmlFor="email" className="block text-sm font-medium text-muted-foreground mb-1">Email Address</label><input type="email" id="email" name="email" value={formData.email} onChange={handleInputChange} placeholder="Your email address" className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary bg-background" required /></div>
@@ -107,9 +145,24 @@ const Contact = () => {
           </div>
 
           <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="bg-card rounded-xl shadow-md p-6 text-center border"><div className="bg-primary/10 w-16 h-16 flex items-center justify-center rounded-full mx-auto mb-4"><MessageSquare size={28} className="text-primary" /></div><h3 className="text-lg font-semibold mb-2">Student Support</h3><p className="text-muted-foreground mb-4">Get quick direction for study plans, exam prep, and learning priorities.</p><button onClick={() => window.location.href = 'mailto:hello@eduwarnnepal.com'} className="w-full btn-secondary text-sm py-2 flex items-center justify-center gap-2">Email Us</button></div>
-            <div className="bg-card rounded-xl shadow-md p-6 text-center border"><div className="bg-primary/10 w-16 h-16 flex items-center justify-center rounded-full mx-auto mb-4"><Phone size={28} className="text-primary" /></div><h3 className="text-lg font-semibold mb-2">Request Callback</h3><p className="text-muted-foreground mb-4">Share your goals and we’ll reach back with a guidance-focused response.</p><button className="w-full btn-secondary text-sm py-2">Request Call</button></div>
-            <div className="bg-card rounded-xl shadow-md p-6 text-center border"><div className="bg-primary/10 w-16 h-16 flex items-center justify-center rounded-full mx-auto mb-4"><MapPin size={28} className="text-primary" /></div><h3 className="text-lg font-semibold mb-2">Academic Guidance</h3><p className="text-muted-foreground mb-4">Work with a system built around concept clarity, not just short-term marks.</p><button className="w-full btn-secondary text-sm py-2">Explore Roadmap</button></div>
+            <div className="rounded-xl border border-border bg-card p-6 text-center">
+              <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-secondary/10"><MessageSquare size={25} className="text-secondary" /></div>
+              <h3 className="text-lg font-semibold mb-2">General questions</h3>
+              <p className="mb-4 text-sm leading-6 text-muted-foreground">Ask about the learning library, report an issue or suggest a topic.</p>
+              <a href="#contact-message" className="inline-flex min-h-10 items-center justify-center rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white hover:bg-primary/90">Send a message</a>
+            </div>
+            <div className="rounded-xl border border-border bg-card p-6 text-center">
+              <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-secondary/10"><Phone size={25} className="text-secondary" /></div>
+              <h3 className="text-lg font-semibold mb-2">Contribute or review</h3>
+              <p className="mb-4 text-sm leading-6 text-muted-foreground">Educators and subject specialists can discuss contributing or reviewing resources.</p>
+              <Link to="/partnership" className="inline-flex min-h-10 items-center justify-center rounded-lg border border-border px-4 py-2 text-sm font-semibold text-secondary hover:bg-subtle">Explore collaboration</Link>
+            </div>
+            <div className="rounded-xl border border-border bg-card p-6 text-center">
+              <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-secondary/10"><MessageSquare size={25} className="text-secondary" /></div>
+              <h3 className="text-lg font-semibold mb-2">Explore first</h3>
+              <p className="mb-4 text-sm leading-6 text-muted-foreground">Browse public learning resources before creating an account.</p>
+              <Link to="/library" className="inline-flex min-h-10 items-center justify-center rounded-lg border border-border px-4 py-2 text-sm font-semibold text-secondary hover:bg-subtle">Open the library</Link>
+            </div>
           </div>
         </div>
       </div>
