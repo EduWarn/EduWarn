@@ -120,7 +120,7 @@ const CourseDetail: React.FC = () => {
             )}
             {typeof course.rating === 'number' && course.rating > 0 && (
               <div className="flex items-center bg-primary-foreground/10 rounded-full px-4 py-1.5">
-                <Star size={16} fill="#D4AA62" stroke="#D4AA62" className="mr-2" />
+                <Star size={16} fill="#F4C95D" stroke="#F4C95D" className="mr-2" />
                 <span>{course.rating.toFixed(1)} rating</span>
               </div>
             )}
