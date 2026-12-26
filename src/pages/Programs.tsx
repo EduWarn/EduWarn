@@ -24,11 +24,11 @@ const Programs: React.FC = () => {
       <Navbar />
 
       <main className="flex-1">
-        <section className="bg-gradient-to-br from-primary to-primary/80 text-primary-foreground py-16">
+        <section className="relative isolate overflow-hidden bg-[#101E3C] py-16 text-white md:py-20">
           <div className="container mx-auto px-4 text-center">
-            <h1 className="text-4xl md:text-5xl font-bold mb-4">Programs & Events</h1>
+            <p className="text-[11px] font-bold uppercase tracking-[.2em] text-[#9EAFD5]">Programs & Events</p><h1 className="mt-4 font-heading text-4xl font-extrabold tracking-[-.05em] text-white md:text-6xl">Learning, out in<br/><span className="text-[#55A27B]">the real world.</span></h1>
             <p className="max-w-2xl mx-auto text-primary-foreground/90">
-              Hands-on bootcamps, free seminars, scholarship tests and community events — designed to help our students grow beyond the classroom.
+              Workshops, learning events and community experiences that bring ideas into practice.
             </p>
           </div>
         </section>
