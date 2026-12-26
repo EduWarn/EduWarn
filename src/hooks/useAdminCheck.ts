@@ -32,8 +32,14 @@ export const useAdminCheck = () => {
         if (error) throw error;
         if (!active) return;
 
-        const nextRole = data?.role as AdminRole | undefined;
-        setRole(nextRole && VALID_ROLES.includes(nextRole) ? nextRole : null);
+        const rawRole = typeof data?.role === 'string' ? data.role : null;
+        // Legacy admin rows are retained as content editors only. They must not gain super-admin powers.
+        const nextRole: AdminRole | null = rawRole === 'admin'
+          ? 'content_editor'
+          : rawRole && VALID_ROLES.includes(rawRole as AdminRole)
+            ? rawRole as AdminRole
+            : null;
+        setRole(nextRole);
       } catch (error) {
         if (import.meta.env.DEV) console.error('Admin role check failed:', error);
         if (active) setRole(null);
