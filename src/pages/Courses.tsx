@@ -145,7 +145,7 @@ const Courses: React.FC = () => {
                         <Skeleton className="h-3 w-full" />
                         <Skeleton className="h-8 w-full" />
                       </div>
-                    </Link>
+                    </div>
                   ))}
                 </div>
               ) : filteredCourses.length === 0 ? (
