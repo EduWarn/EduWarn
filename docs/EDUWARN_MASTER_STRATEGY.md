@@ -566,25 +566,29 @@ Avoid the visual language of discount coaching centres, generic SaaS dashboards,
 ### 13.2 Colour palette
 
 Core colours:
-- Navy: #193653
-- Forest teal: #34745A
-- Warm amber: #D4AA62
-- Ivory: #F7F6F0
+- Midnight navy: #0B1530
+- Deep blue: #101E3C
+- Coral: #E14D62
+- Jade: #3E8969
+- Bright jade: #55A27B
+- Warm gold: #E9B85D
+- Paper: #F7F5EF
 - White: #FFFFFF
-- Charcoal: #25313D
-- Secondary text: #667586
-- Border: #DFE4E0
-- Subtle surface: #F0F2EE
+- Ink: #17233E
+- Muted slate: #667187
+- Border: #E5E2D9
 
 Usage:
-- Navy is the primary institutional anchor.
-- Forest teal signals learning, progress and action.
-- Amber is a restrained highlight, never a dominant fill.
-- Ivory and white provide calm reading surfaces.
-- Charcoal is preferred for long-form body text.
-- Secondary text and borders must remain readable and accessible.
+- Midnight navy anchors the brand, navigation and major visual moments.
+- Deep blue supports secondary editorial sections.
+- Coral marks primary actions and the LEARN word.
+- Jade represents growth and the GROW word.
+- Gold highlights ideas and the DECIDE word on light surfaces.
+- Paper and white keep reading comfortable.
+- Ink and slate provide clear hierarchy on light surfaces.
+- Accent colours should be used intentionally, not as decoration on every component.
 
-Do not add new accent colours casually. Status colours should be semantic and restrained.
+The brand line remains LEARN | GROW | DECIDE. Follow docs/EDUWARN_VISUAL_IDENTITY.md for detailed page composition and visual rules. Status colours remain semantic and restrained.
 
 ### 13.3 Typography
 
