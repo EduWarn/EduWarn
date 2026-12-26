@@ -94,7 +94,7 @@ const App: React.FC = () => (
                   <Route path="/admin" element={<AdminLayout allowedRoles={['super_admin', 'content_editor', 'analytics_viewer']}><AdminDashboard /></AdminLayout>} />
                   <Route path="/admin/courses" element={<AdminLayout allowedRoles={['super_admin', 'content_editor']}><AdminCourses /></AdminLayout>} />
                   <Route path="/admin/blog" element={<AdminLayout allowedRoles={['super_admin', 'content_editor']}><AdminBlog /></AdminLayout>} />
-                  <Route path="/admin/contacts" element={<AdminLayout allowedRoles={['super_admin', 'content_editor']}><AdminContacts /></AdminLayout>} />
+                  <Route path="/admin/contacts" element={<AdminLayout allowedRoles={['super_admin']}><AdminContacts /></AdminLayout>} />
                   <Route path="/admin/insights" element={<AdminLayout allowedRoles={['super_admin', 'analytics_viewer']}><AdminInsights /></AdminLayout>} />
                   <Route path="/admin/users" element={<AdminLayout allowedRoles={['super_admin']}><AdminUsers /></AdminLayout>} />
                   <Route path="/admin/programs" element={<AdminLayout allowedRoles={['super_admin', 'content_editor']}><AdminPrograms /></AdminLayout>} />
