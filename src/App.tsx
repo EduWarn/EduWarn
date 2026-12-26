@@ -90,7 +90,7 @@ const App: React.FC = () => (
                   <Route path="/cookies" element={<CookiePolicy />} />
                   <Route path="/cookie-policy" element={<CookiePolicy />} />
                   <Route path="/unauthorized" element={<Unauthorized />} />
-                  <Route path="/admin/setup" element={<AddAdmin />} />
+                  <Route path="/admin/setup" element={<Navigate to="/admin/users" replace />} />
                   <Route path="/admin" element={<AdminLayout allowedRoles={['super_admin', 'content_editor', 'analytics_viewer']}><AdminDashboard /></AdminLayout>} />
                   <Route path="/admin/courses" element={<AdminLayout allowedRoles={['super_admin', 'content_editor']}><AdminCourses /></AdminLayout>} />
                   <Route path="/admin/blog" element={<AdminLayout allowedRoles={['super_admin', 'content_editor']}><AdminBlog /></AdminLayout>} />
