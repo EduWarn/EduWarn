@@ -9,16 +9,6 @@ import { Input } from '@/components/ui/input';
 import { Checkbox } from '@/components/ui/checkbox';
 import { sanitizeInput, validateEmail, validatePhone, validatePassword, rateLimit } from '@/utils/security';
 
-const cleanupAuthState = () => {
-  localStorage.removeItem('supabase.auth.token');
-  Object.keys(localStorage).forEach((key) => {
-    if (key.startsWith('supabase.auth.') || key.includes('sb-')) localStorage.removeItem(key);
-  });
-  Object.keys(sessionStorage || {}).forEach((key) => {
-    if (key.startsWith('supabase.auth.') || key.includes('sb-')) sessionStorage.removeItem(key);
-  });
-};
-
 const Signup = () => {
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
@@ -71,9 +61,6 @@ const Signup = () => {
 
     setLoading(true);
     try {
-      cleanupAuthState();
-      try { await supabase.auth.signOut({ scope: 'global' }); } catch {}
-
       const correctDomain = 'https://www.eduwarnnepal.com';
       const { error } = await supabase.auth.signUp({
         email: sanitizedEmail,
@@ -101,7 +88,6 @@ const Signup = () => {
 
   const handleGoogleSignup = async () => {
     try {
-      cleanupAuthState();
       const correctDomain = 'https://www.eduwarnnepal.com';
       const { error } = await supabase.auth.signInWithOAuth({
         provider: 'google',
