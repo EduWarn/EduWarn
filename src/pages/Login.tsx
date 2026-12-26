@@ -8,20 +8,6 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { sanitizeInput, validateEmail, rateLimit } from '@/utils/security';
 
-const cleanupAuthState = () => {
-  localStorage.removeItem('supabase.auth.token');
-  Object.keys(localStorage).forEach((key) => {
-    if (key.startsWith('supabase.auth.') || key.includes('sb-')) {
-      localStorage.removeItem(key);
-    }
-  });
-  Object.keys(sessionStorage || {}).forEach((key) => {
-    if (key.startsWith('supabase.auth.') || key.includes('sb-')) {
-      sessionStorage.removeItem(key);
-    }
-  });
-};
-
 const Login = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -66,9 +52,6 @@ const Login = () => {
     }
 
     try {
-      cleanupAuthState();
-      try { await supabase.auth.signOut({ scope: 'global' }); } catch {}
-
       const { error } = await supabase.auth.signInWithPassword({
         email: sanitizedEmail,
         password,
@@ -91,7 +74,6 @@ const Login = () => {
 
   const handleGoogleLogin = async () => {
     try {
-      cleanupAuthState();
       const correctDomain = 'https://eduwarnnepal.com';
       const { error } = await supabase.auth.signInWithOAuth({
         provider: 'google',
