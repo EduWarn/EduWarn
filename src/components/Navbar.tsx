@@ -1,5 +1,4 @@
-
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
@@ -8,7 +7,7 @@ import DesktopNavigation from './navbar/DesktopNavigation';
 import MobileNavigation from './navbar/MobileNavigation';
 import AuthButtons from './navbar/AuthButtons';
 
-const Navbar = () => {
+const Navbar: React.FC = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const navigate = useNavigate();
@@ -30,89 +29,50 @@ const Navbar = () => {
   const handleLogout = async () => {
     try {
       await signOut();
-      toast({
-        title: "Logged out",
-        description: "You have been logged out successfully.",
-      });
       navigate('/');
     } catch (error) {
       console.error('Logout error:', error);
-      toast({
-        title: "Error",
-        description: "Failed to log out. Please try again.",
-        variant: "destructive",
-      });
+      toast({ title: 'Could not sign out', description: 'Please try again.', variant: 'destructive' });
     }
   };
 
-  const redirectToZoomPortal = () => {
-    window.open('https://zoom.us/join', '_blank');
-    setIsMenuOpen(false);
-  };
-
-  useEffect(() => {
-    return () => setIsMenuOpen(false);
-  }, [navigate]);
-
   return (
-    <nav
-      className={`bg-white/95 backdrop-blur-md sticky top-0 z-50 transition-all duration-300 ${
-        scrolled ? 'shadow-md border-b border-border/60' : 'shadow-sm border-b border-transparent'
-      }`}
-    >
-      <div className="container mx-auto px-4 py-3 flex justify-between items-center">
-        {/* Logo */}
-        <Link to="/" className="flex items-center gap-3 group" aria-label="EduWarn Nepal Home">
-          <img
-            src="/team-members/eduwarn-logo.jpeg"
-            alt="EduWarn Nepal Logo"
-            className="w-12 h-12 rounded-full ring-1 ring-border/50 shadow-sm transition-transform duration-300 group-hover:scale-105"
-          />
-          <div className="flex flex-col leading-tight">
-            <span className="text-primary text-2xl font-bold tracking-tight">EduWarn Nepal</span>
-            <span className="text-muted-foreground text-sm nepali-text">Learn | Grow | Decide</span>
-          </div>
+    <header className={'sticky top-0 z-50 border-b border-border/80 bg-white/95 backdrop-blur-md transition-shadow ' + (scrolled ? 'shadow-sm' : '')}>
+      <nav aria-label="Main navigation" className="container mx-auto flex min-h-[76px] max-w-7xl items-center justify-between gap-5 px-4">
+        <Link to="/" className="flex shrink-0 items-center gap-3" aria-label="EduWarn home">
+          <img src="/team-members/eduwarn-logo.jpeg" alt="" className="h-10 w-10 rounded-xl object-cover" />
+          <span className="flex flex-col leading-tight">
+            <span className="font-heading text-xl font-bold tracking-tight text-primary">EduWarn</span>
+            <span className="mt-1 text-[10px] font-medium uppercase tracking-[0.14em] text-muted-foreground">Learn · Understand · Apply</span>
+          </span>
         </Link>
 
-        {/* Desktop Navigation */}
         <DesktopNavigation onNavigate={handleNavigation} />
+        <div className="hidden items-center gap-2 md:flex">
+          <AuthButtons user={user} onNavigate={handleNavigation} onLogout={handleLogout} />
+        </div>
 
-        {/* Auth Buttons - Desktop */}
-        <AuthButtons 
-          user={user} 
-          onNavigate={handleNavigation} 
-          onLogout={handleLogout} 
-          redirectToZoomPortal={redirectToZoomPortal} 
-        />
-
-        {/* Mobile Menu Button */}
-        <button 
-          className="md:hidden text-gray-700" 
-          onClick={() => setIsMenuOpen(!isMenuOpen)}
-          aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+        <button
+          type="button"
+          className="inline-flex h-11 w-11 items-center justify-center rounded-xl text-foreground hover:bg-subtle md:hidden"
+          onClick={() => setIsMenuOpen((open) => !open)}
+          aria-label={isMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          aria-expanded={isMenuOpen}
+          aria-controls="mobile-navigation"
         >
-          {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
+          {isMenuOpen ? <X size={22} /> : <Menu size={22} />}
         </button>
-      </div>
+      </nav>
 
-      {/* Mobile Menu */}
-      <MobileNavigation isMenuOpen={isMenuOpen} onNavigate={handleNavigation} />
-      
-      {/* Mobile Auth Buttons */}
       {isMenuOpen && (
-        <div className="md:hidden bg-white py-4 px-4 shadow-md">
-          <hr className="border-gray-200" />
-          <AuthButtons 
-            user={user} 
-            onNavigate={handleNavigation} 
-            onLogout={handleLogout} 
-            redirectToZoomPortal={redirectToZoomPortal} 
-            mobile 
-          />
+        <div id="mobile-navigation" className="border-t border-border bg-white px-4 pb-5 pt-3 md:hidden">
+          <MobileNavigation isMenuOpen={isMenuOpen} onNavigate={handleNavigation} />
+          <div className="mt-3 border-t border-border pt-4">
+            <AuthButtons user={user} onNavigate={handleNavigation} onLogout={handleLogout} mobile />
+          </div>
         </div>
       )}
-
-    </nav>
+    </header>
   );
 };
 
