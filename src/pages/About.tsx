@@ -1,168 +1,200 @@
 import React from 'react';
-import Navbar from '../components/Navbar';
-import Footer from '../components/Footer';
-import { Mail, PhoneCall, Globe, Award } from 'lucide-react';
-import { Card, CardContent } from '../components/ui/card';
-import { Avatar, AvatarFallback, AvatarImage } from '../components/ui/avatar';
+import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
-import { supabase } from '@/integrations/supabase/client';
+import { Award, ArrowRight, BookOpen, Globe2, ShieldCheck } from 'lucide-react';
+import { Card, CardContent } from '@/components/ui/card';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Skeleton } from '@/components/ui/skeleton';
+import Navbar from '@/components/Navbar';
+import Footer from '@/components/Footer';
+import SEO from '@/components/SEO';
+import { supabase } from '@/integrations/supabase/client';
 import { useSectionContent } from '@/hooks/useSectionContent';
-import { Helmet } from 'react-helmet-async';
 
-const fallbackTeamMembers = [
+type PublicTeamMember = {
+  id: string;
+  name: string;
+  role: string;
+  image_url: string | null;
+  education: string | null;
+  about: string | null;
+};
+
+const coreValues = [
   {
-    id: 'fallback-team-1',
-    name: 'Academic Director',
-    role: 'Learning Strategy',
-    image_url: 'https://placehold.co/400x400/1E2A78/FFFFFF?text=AD',
-    education: 'Educational leadership',
-    about: 'Shapes the learning system around clarity, concept strength, and long-term student growth.',
-    whatsapp: null,
+    title: 'Understanding before memorisation',
+    description: 'We explain the reasoning, foundations and connections behind ideas, not just the answers.',
   },
   {
-    id: 'fallback-team-2',
-    name: 'Mentor Lead',
-    role: 'Student Support',
-    image_url: 'https://placehold.co/400x400/1E2A78/FFFFFF?text=ML',
-    education: 'Academic guidance',
-    about: 'Helps students translate difficult concepts into confident action and better decisions.',
-    whatsapp: null,
+    title: 'Access with dignity',
+    description: 'Learning should not be blocked by a learner’s income, location, language or starting point.',
+  },
+  {
+    title: 'Academic honesty',
+    description: 'We value accuracy, source transparency, qualified review and visible correction when we get something wrong.',
+  },
+  {
+    title: 'Knowledge in action',
+    description: 'Learning should help people solve problems, ask better questions and participate more confidently in the world.',
   },
 ];
 
-const About = () => {
-  const { data: teamMembers = [], isLoading, error } = useQuery({
-    queryKey: ['team-members'],
-    queryFn: async () => {
+const About: React.FC = () => {
+  const { data: teamMembers = [], isLoading: teamLoading } = useQuery({
+    queryKey: ['public-team-members'],
+    queryFn: async (): Promise<PublicTeamMember[]> => {
       const { data, error } = await supabase
         .from('team_members')
-        .select('*')
+        .select('id, name, role, image_url, education, about')
         .eq('published', true)
         .order('display_order', { ascending: true });
       if (error) throw error;
-      return data || [];
+      return (data ?? []) as PublicTeamMember[];
     },
   });
 
-  const displayTeamMembers = (error || !teamMembers.length ? fallbackTeamMembers : teamMembers) as any[];
-
   const { data: storyContent } = useSectionContent('about_story_content');
-  const { data: partnerContent } = useSectionContent('about_partner_content');
-  const { data: valuesContent } = useSectionContent('about_values_content');
-
   const story = storyContent?.content as { paragraphs?: string[] } | undefined;
-  const partner = partnerContent?.content as { name?: string; description?: string; logo_url?: string; website_url?: string } | undefined;
-  const values = valuesContent?.content as { values?: { title: string; description: string }[] } | undefined;
+  const storyParagraphs = story?.paragraphs?.filter(Boolean) ?? [];
 
   return (
-    <div className="min-h-screen flex flex-col">
-      <Helmet>
-        <title>About EduWarn Nepal | Concept-First Learning Platform</title>
-        <meta name="description" content="Learn how EduWarn Nepal helps students understand concepts deeply, build confidence for exams, and make better academic and career decisions in Nepal." />
-      </Helmet>
+    <div className="flex min-h-screen flex-col bg-background">
+      <SEO
+        title="About EduWarn | A learning and knowledge initiative from Nepal"
+        description="Learn about EduWarn's mission to make high-quality learning accessible, understandable and useful, starting in Nepal and designed for lifelong learning."
+        path="/about"
+      />
       <Navbar />
+      <main className="flex-1">
+        <section className="border-b border-border bg-ivory py-14 md:py-20">
+          <div className="container mx-auto max-w-6xl px-4">
+            <p className="mb-3 text-sm font-semibold uppercase tracking-[0.16em] text-secondary">About EduWarn</p>
+            <h1 className="max-w-4xl font-heading text-4xl font-semibold leading-tight text-foreground md:text-5xl">
+              A learning initiative from Nepal, built around understanding.
+            </h1>
+            <p className="mt-6 max-w-3xl text-base leading-7 text-muted-foreground md:text-lg">
+              EduWarn exists to make high-quality learning easier to access, easier to understand and more useful in real life. We begin with the needs of learners and educators in Nepal, while building resources and systems that can serve people everywhere.
+            </p>
+          </div>
+        </section>
 
-      <div className="bg-primary text-primary-foreground py-12">
-        <div className="container mx-auto px-4">
-          <h1 className="text-3xl md:text-4xl font-bold mb-4">About EduWarn Nepal</h1>
-          <p className="text-lg max-w-3xl">Learn about our journey, mission, and the dedicated team building a free, practical, and engaging learning experience for Nepal.</p>
-        </div>
-      </div>
+        <section className="container mx-auto grid max-w-6xl gap-5 px-4 py-12 md:grid-cols-2 md:py-16">
+          <Card className="border-border shadow-none">
+            <CardContent className="p-7 md:p-8">
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                <BookOpen className="h-5 w-5" aria-hidden="true" />
+              </div>
+              <h2 className="mt-5 text-xl font-semibold text-foreground">Our mission</h2>
+              <p className="mt-3 text-sm leading-7 text-muted-foreground">
+                Make reliable, high-quality learning accessible and understandable, and help people turn knowledge into capability.
+              </p>
+            </CardContent>
+          </Card>
+          <Card className="border-border shadow-none">
+            <CardContent className="p-7 md:p-8">
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-secondary/10 text-secondary">
+                <Globe2 className="h-5 w-5" aria-hidden="true" />
+              </div>
+              <h2 className="mt-5 text-xl font-semibold text-foreground">Our vision</h2>
+              <p className="mt-3 text-sm leading-7 text-muted-foreground">
+                A world where geography, language, income or prior academic performance do not prevent people from developing the knowledge and skills they need.
+              </p>
+            </CardContent>
+          </Card>
+        </section>
 
-      <div className="flex-grow py-12 bg-background">
-        <div className="container mx-auto px-4">
-          {/* Our Story */}
-          <div className="mb-16">
-            <h2 className="text-2xl md:text-3xl font-bold text-primary mb-6">{storyContent?.title || 'Our Story'}</h2>
-            <div className="bg-card p-8 rounded-xl shadow-md border">
-              {story?.paragraphs?.map((p, i) => (
-                <p key={i} className={`text-muted-foreground ${i < (story.paragraphs?.length ?? 0) - 1 ? 'mb-4' : ''}`}>{p}</p>
-              )) || (
-                <><Skeleton className="h-4 w-full mb-2" /><Skeleton className="h-4 w-full mb-2" /><Skeleton className="h-4 w-3/4" /></>
+        <section className="border-y border-border bg-subtle py-12 md:py-16">
+          <div className="container mx-auto max-w-6xl px-4">
+            <div className="max-w-2xl">
+              <p className="text-sm font-semibold uppercase tracking-[0.16em] text-secondary">Why we exist</p>
+              <h2 className="mt-2 text-2xl font-semibold text-foreground md:text-3xl">{storyContent?.title || 'Learning should lead to understanding.'}</h2>
+            </div>
+            <div className="mt-7 max-w-3xl space-y-4 text-base leading-7 text-muted-foreground">
+              {storyParagraphs.length > 0 ? (
+                storyParagraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>)
+              ) : (
+                <>
+                  <p>Too often, learners are expected to memorise facts and procedures before they have been helped to understand the ideas behind them. Useful knowledge is also scattered across different websites, books, classrooms and languages.</p>
+                  <p>EduWarn is being built to connect that experience: clear explanations, practical examples, reviewed resources and pathways that help learners understand what they are studying and where they can go next.</p>
+                  <p>School learning and examinations matter, but education should not end at the edge of a syllabus. Curiosity, reasoning, creativity and the ability to apply knowledge matter throughout life.</p>
+                </>
               )}
             </div>
           </div>
+        </section>
 
-          {/* Partner */}
-          <div className="mb-16">
-            <h2 className="text-2xl md:text-3xl font-bold text-primary mb-6">{partnerContent?.title || 'Our Partner'}</h2>
-            <div className="bg-card p-8 rounded-xl shadow-md flex flex-col items-center border">
-              <a href={partner?.website_url || '#'} target="_blank" rel="noopener noreferrer" className="inline-block transition-transform hover:scale-105">
-                <img src={partner?.logo_url || '/team-members/235124e9-bd6a-4b9c-94cb-01a562ef1798.png'} alt={partner?.name || 'Partner'} className="max-w-full h-auto max-h-48 mb-4" />
-              </a>
-              <h3 className="text-xl font-bold text-primary mb-2">{partner?.name || 'EduWarn Nepal'}</h3>
-              <p className="text-muted-foreground text-center max-w-2xl mb-4">{partner?.description || ''}</p>
-              <a href={partner?.website_url || '#'} target="_blank" rel="noopener noreferrer" className="text-secondary hover:underline font-medium flex items-center gap-2">
-                <Globe size={16} />Visit {partner?.name || 'Partner'}
-              </a>
+        <section className="container mx-auto max-w-6xl px-4 py-12 md:py-16">
+          <div className="mb-8 max-w-2xl">
+            <div className="mb-3 inline-flex items-center gap-2 text-sm font-semibold text-secondary">
+              <ShieldCheck className="h-4 w-4" aria-hidden="true" /> Our commitments
             </div>
+            <h2 className="text-2xl font-semibold text-foreground md:text-3xl">What should define EduWarn.</h2>
           </div>
-
-          {/* Team */}
-          <div>
-            <h2 className="text-2xl md:text-3xl font-bold text-primary mb-6">Our Team</h2>
-            {isLoading ? (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {[1, 2, 3].map((i) => (
-                  <Card key={i}><CardContent className="p-6 space-y-3">
-                    <div className="flex items-center gap-4"><Skeleton className="h-16 w-16 rounded-full" /><div className="space-y-2"><Skeleton className="h-4 w-28" /><Skeleton className="h-3 w-20" /></div></div>
-                    <Skeleton className="h-12 w-full" />
-                  </CardContent></Card>
-                ))}
-              </div>
-            ) : (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {displayTeamMembers.map((member) => (
-                  <Card key={member.id} className="overflow-hidden transition-all hover:shadow-lg">
-                    <CardContent className="p-6">
-                      <div className="flex items-center gap-4 mb-4">
-                        <Avatar className="h-16 w-16">
-                          <AvatarImage src={member.image_url || undefined} alt={member.name} />
-                          <AvatarFallback className="bg-primary text-primary-foreground">{member.name.split(' ').map((n: string) => n[0]).join('')}</AvatarFallback>
-                        </Avatar>
-                        <div>
-                          <h3 className="text-lg font-bold text-primary">{member.name}</h3>
-                          <p className="text-secondary font-medium text-sm">{member.role}</p>
-                          <p className="text-muted-foreground text-sm mt-1">{member.education}</p>
-                        </div>
-                      </div>
-                      <p className="text-muted-foreground mb-4 text-sm">{member.about}</p>
-                      <div className="space-y-1 text-sm">
-                        <div className="flex items-center text-muted-foreground">
-                          <Mail size={14} className="text-primary mr-2" />
-                          <span>Student guidance available through our contact form</span>
-                        </div>
-                      </div>
-                    </CardContent>
-                  </Card>
-                ))}
-              </div>
-            )}
+          <div className="grid gap-4 sm:grid-cols-2">
+            {coreValues.map((value) => (
+              <Card key={value.title} className="border-border shadow-none">
+                <CardContent className="p-6">
+                  <h3 className="font-semibold text-foreground">{value.title}</h3>
+                  <p className="mt-2 text-sm leading-6 text-muted-foreground">{value.description}</p>
+                </CardContent>
+              </Card>
+            ))}
           </div>
+        </section>
 
-          {/* Values */}
-          <div className="mt-16 text-center">
-            <div className="inline-flex items-center justify-center bg-primary/10 px-4 py-2 rounded-full text-primary font-medium mb-4">
-              <Award size={18} className="mr-2" />{valuesContent?.title || 'Our Values'}
-            </div>
-            <h2 className="text-2xl md:text-3xl font-bold text-primary mb-6">What Makes EduWarn Nepal Special</h2>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-left max-w-4xl mx-auto">
-              {(values?.values || [
-                { title: 'Excellence', description: 'We strive for excellence in every aspect of our educational services.' },
-                { title: 'Accessibility', description: 'Quality education should be accessible to all students.' },
-                { title: 'Innovation', description: 'We continuously innovate and leverage technology to enhance learning.' },
-              ]).map((v, i) => (
-                <div key={i} className="bg-card p-6 rounded-lg shadow border">
-                  <h3 className="font-bold text-lg mb-2 text-primary">{v.title}</h3>
-                  <p className="text-muted-foreground">{v.description}</p>
+        {(teamLoading || teamMembers.length > 0) && (
+          <section className="border-t border-border bg-white py-12 md:py-16">
+            <div className="container mx-auto max-w-6xl px-4">
+              <div className="mb-8 max-w-2xl">
+                <p className="text-sm font-semibold uppercase tracking-[0.16em] text-secondary">People behind the work</p>
+                <h2 className="mt-2 text-2xl font-semibold text-foreground md:text-3xl">Built through thoughtful collaboration.</h2>
+                <p className="mt-3 text-sm leading-6 text-muted-foreground">We want EduWarn to grow through educators, subject specialists, reviewers and partners who take learning quality seriously.</p>
+              </div>
+              {teamLoading ? (
+                <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                  {[1, 2, 3].map((value) => <div key={value} className="h-48 animate-pulse rounded-2xl bg-subtle" />)}
                 </div>
-              ))}
+              ) : (
+                <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                  {teamMembers.map((member) => (
+                    <Card key={member.id} className="border-border shadow-none">
+                      <CardContent className="p-6">
+                        <div className="flex items-center gap-4">
+                          <Avatar className="h-14 w-14">
+                            <AvatarImage src={member.image_url ?? undefined} alt={member.name} />
+                            <AvatarFallback className="bg-primary text-sm font-semibold text-white">
+                              {member.name.split(' ').map((part) => part[0]).join('').slice(0, 2)}
+                            </AvatarFallback>
+                          </Avatar>
+                          <div className="min-w-0">
+                            <h3 className="truncate font-semibold text-foreground">{member.name}</h3>
+                            <p className="mt-1 text-sm text-secondary">{member.role}</p>
+                            {member.education && <p className="mt-1 text-xs text-muted-foreground">{member.education}</p>}
+                          </div>
+                        </div>
+                        {member.about && <p className="mt-4 text-sm leading-6 text-muted-foreground">{member.about}</p>}
+                      </CardContent>
+                    </Card>
+                  ))}
+                </div>
+              )}
             </div>
-          </div>
-        </div>
-      </div>
+          </section>
+        )}
 
+        <section className="bg-primary py-12 text-white md:py-16">
+          <div className="container mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-4 md:flex-row md:items-center">
+            <div className="max-w-2xl">
+              <div className="inline-flex items-center gap-2 text-sm font-semibold text-white/75"><Award className="h-4 w-4" aria-hidden="true" /> Be part of the work</div>
+              <h2 className="mt-2 text-2xl font-semibold md:text-3xl">Good learning is built together.</h2>
+              <p className="mt-3 text-sm leading-6 text-white/80">Connect with us about contributing, reviewing resources or building an educational partnership.</p>
+            </div>
+            <Link to="/contact" className="inline-flex min-h-12 shrink-0 items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-semibold text-primary hover:bg-ivory">
+              Contact EduWarn <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
+        </section>
+      </main>
       <Footer />
     </div>
   );
