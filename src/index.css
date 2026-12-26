@@ -4,25 +4,25 @@
 
 @layer base {
   :root {
-    --background: 42 27% 96%;
-    --foreground: 222 36% 16%;
-    --primary: 224 54% 17%;
+    --background: 60 20% 97%;
+    --foreground: 220 42% 17%;
+    --primary: 220 69% 27%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 151 34% 39%;
+    --secondary: 145 74% 29%;
     --secondary-foreground: 0 0% 100%;
-    --accent: 350 70% 58%;
+    --accent: 352 84% 42%;
     --accent-foreground: 0 0% 100%;
     --card: 0 0% 100%;
     --card-foreground: 222 36% 16%;
     --popover: 0 0% 100%;
     --popover-foreground: 222 36% 16%;
-    --muted: 40 18% 92%;
-    --muted-foreground: 218 13% 43%;
+    --muted: 220 22% 94%;
+    --muted-foreground: 218 16% 42%;
     --destructive: 0 68% 48%;
     --destructive-foreground: 0 0% 100%;
     --border: 220 15% 87%;
     --input: 220 15% 87%;
-    --ring: 224 78% 64%;
+    --ring: 220 72% 52%;
     --radius: 1rem;
   }
 
@@ -53,7 +53,7 @@
   * { @apply border-border; }
   html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
   body { @apply bg-background font-sans text-foreground antialiased; text-rendering: optimizeLegibility; }
-  ::selection { background: rgba(225,77,98,.22); color: #17233e; }
+  ::selection { background: rgba(200,16,46,.18); color: #17233e; }
   h1,h2,h3,h4,h5,h6 { @apply font-heading font-semibold tracking-tight text-foreground; }
   button,a,input,select,textarea { @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2; }
   img,video,canvas,svg { max-width: 100%; }
