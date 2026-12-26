@@ -217,7 +217,7 @@ const Courses: React.FC = () => {
                           </div>
                         </div>
                       </div>
-                    </div>
+                    </Link>
                   ))}
                 </div>
               )}
