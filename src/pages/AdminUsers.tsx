@@ -15,7 +15,7 @@ import {
   TableHeader, 
   TableRow 
 } from '@/components/ui/table';
-import { Loader2, Shield, Edit, Trash2 } from 'lucide-react';
+import { Loader2, Shield, Trash2 } from 'lucide-react';
 
 interface UserViewData {
   id: string;
@@ -227,14 +227,6 @@ const AdminUsers = () => {
                           </span>
                         </TableCell>
                         <TableCell className="text-right">
-                          <Button 
-                            variant="outline" 
-                            size="sm" 
-                            className="mr-2"
-                            onClick={() => toast.info('Edit functionality coming soon')}
-                          >
-                            <Edit className="h-4 w-4" />
-                          </Button>
                           <Button 
                             variant="outline" 
                             size="sm"
