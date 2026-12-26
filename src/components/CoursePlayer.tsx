@@ -345,7 +345,7 @@ function convertToEmbed(value: string): string | null {
     }
 
     if (host === 'youtube.com' || host === 'www.youtube.com' || host === 'm.youtube.com' || host === 'www.youtube-nocookie.com' || host === 'youtube-nocookie.com') {
-      const id = url.searchParams.get('v') ?? url.pathname.split('/').filter(Boolean).at(-1) ?? '';
+      const id = url.searchParams.get('v') ?? (url.pathname.split('/').filter(Boolean).slice(-1)[0] ?? '');
       return /^[a-zA-Z0-9_-]{11}$/.test(id) ? 'https://www.youtube-nocookie.com/embed/' + id : null;
     }
 
