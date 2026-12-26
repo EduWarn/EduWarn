@@ -1,7 +1,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
-import { User, Mail, Lock, Phone, AlertCircle, Loader2, GraduationCap, BookOpen, Users, Star } from 'lucide-react';
+import { User, Mail, Lock, Phone, AlertCircle, Loader2, GraduationCap, BookOpen, Users } from 'lucide-react';
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import { Button } from '@/components/ui/button';
@@ -102,38 +102,30 @@ const Signup = () => {
   return (
     <div className="min-h-screen flex">
       {/* Left side - Branding */}
-      <div className="hidden lg:flex lg:w-1/2 bg-gradient-to-br from-primary via-primary/95 to-primary/80 relative overflow-hidden">
-        <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmZmZmYiIGZpbGwtb3BhY2l0eT0iMC4wNSI+PHBhdGggZD0iTTM2IDE4YzAtOS45NC04LjA2LTE4LTE4LTE4UzAgOC4wNiAwIDE4czguMDYgMTggMTggMTggMTgtOC4wNiAxOC0xOCIvPjwvZz48L2c+PC9zdmc+')] opacity-30"></div>
+      <div className="hidden lg:flex lg:w-1/2 bg-primary relative overflow-hidden">
         
         <div className="relative z-10 flex flex-col justify-center p-12 text-white">
           <div className="mb-8">
             <img src="/team-members/eduwarn-logo.jpeg" alt="EduWarn Nepal Logo" className="h-16 w-16 rounded-xl shadow-lg mb-6" />
             <h1 className="text-4xl font-bold mb-3">EduWarn Nepal</h1>
-            <p className="text-xl text-white/80">Start Your Learning Journey</p>
+            <p className="text-xl text-white/80">A place to keep learning</p>
           </div>
 
           <div className="space-y-6 mb-8">
             <div className="flex items-center gap-4">
               <div className="bg-white/15 p-3 rounded-xl"><GraduationCap className="h-6 w-6" /></div>
-              <div><h3 className="font-semibold">Mentor-led guidance</h3><p className="text-sm text-white/70">Focused support for stronger decisions</p></div>
+              <div><h3 className="font-semibold">Learn from clear foundations</h3><p className="text-sm text-white/70">Build knowledge you can use</p></div>
             </div>
             <div className="flex items-center gap-4">
               <div className="bg-white/15 p-3 rounded-xl"><BookOpen className="h-6 w-6" /></div>
-              <div><h3 className="font-semibold">Concept-based learning</h3><p className="text-sm text-white/70">Build strong foundations before chasing marks</p></div>
+              <div><h3 className="font-semibold">Knowledge that connects</h3><p className="text-sm text-white/70">Build strong foundations before chasing marks</p></div>
             </div>
             <div className="flex items-center gap-4">
               <div className="bg-white/15 p-3 rounded-xl"><Users className="h-6 w-6" /></div>
-              <div><h3 className="font-semibold">Student-first system</h3><p className="text-sm text-white/70">A calmer path to stronger choices</p></div>
+              <div><h3 className="font-semibold">Learn and apply</h3><p className="text-sm text-white/70">Connect ideas to the world around you</p></div>
             </div>
           </div>
 
-          <div className="bg-white/10 backdrop-blur-sm rounded-xl p-5 border border-white/20">
-            <div className="flex items-center gap-1 mb-2">
-              {[1,2,3,4,5].map(i => <Star key={i} className="h-4 w-4 fill-amber-400 text-amber-400" />)}
-            </div>
-            <p className="text-sm italic text-white/90">"The physics course made a huge difference in my understanding. Their methodology is excellent!"</p>
-            <p className="text-xs text-white/60 mt-2">— Srishti Poudel, EduWarn learner</p>
-          </div>
         </div>
       </div>
 
