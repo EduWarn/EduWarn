@@ -3,7 +3,6 @@ import React, { useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { ArrowRight, BookOpen, BrainCircuit, Briefcase, Loader2, Sparkles, Target, TrendingUp } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
-import { supabase } from '@/integrations/supabase/client';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import { Button } from '../components/ui/button';
@@ -96,59 +95,7 @@ const buildFallbackPlan = (profile: ProfileState): CareerPlan => {
   };
 };
 
-const parseGeminiResponse = (rawText: string): CareerPlan | null => {
-  try {
-    const cleaned = rawText.replace(/```json|```/gi, '').trim();
-    const parsed = JSON.parse(cleaned);
-    if (parsed && parsed.headline && Array.isArray(parsed.roadmap)) return parsed as CareerPlan;
-  } catch {
-    return null;
-  }
-
-  return null;
-};
-
-const generateGeminiPlan = async (profile: ProfileState): Promise<CareerPlan> => {
-  const apiKey = import.meta.env.VITE_GEMINI_API_KEY;
-
-  if (!apiKey) {
-    return buildFallbackPlan(profile);
-  }
-
-  const prompt = `You are an expert career and learning advisor in Nepal. Provide a clear, realistic three-year career roadmap in valid JSON only. The learner profile: ${JSON.stringify(profile)}. Requirements:
-  - Use Nepal context and realistic learning and career pathway logic.
-  - Output JSON with keys: headline, fit, objective, roadmap, nextSteps, recommendedPath.
-  - roadmap is an array of 3 objects with keys: phase, focus, actions, outcome.
-  - Each action must be a string.
-  - Keep tone practical and optimistic.
-  - Avoid fake guarantees or marketing language.
-  - No markdown fences.`;
-
-  try {
-    const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${apiKey}`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        contents: [
-          {
-            parts: [{ text: prompt }],
-          },
-        ],
-      }),
-    });
-
-    if (!response.ok) {
-      return buildFallbackPlan(profile);
-    }
-
-    const data = await response.json();
-    const text = data?.candidates?.[0]?.content?.parts?.map((part: any) => part.text || '').join('') || '';
-    const plan = parseGeminiResponse(text);
-    return plan || buildFallbackPlan(profile);
-  } catch {
-    return buildFallbackPlan(profile);
-  }
-};
+const createCareerPlan = (profile: ProfileState): CareerPlan => buildFallbackPlan(profile);
 
 const Career = () => {
   const [profile, setProfile] = useState<ProfileState>(initialProfile);
@@ -169,28 +116,10 @@ const Career = () => {
     setIsLoading(true);
 
     try {
-      const generatedPlan = await generateGeminiPlan(profile);
+      const generatedPlan = createCareerPlan(profile);
       setPlan(generatedPlan);
-
-      try {
-        await supabase.from('career_roadmaps').insert([
-          {
-            full_name: profile.fullName || 'Anonymous student',
-            grade: 'Not specified',
-            stream: profile.focusArea || 'Not specified',
-            interests: profile.interests,
-            strengths: profile.strengths,
-            financial_situation: profile.financialSituation,
-            goal: profile.goal,
-            roadmap_json: generatedPlan,
-            created_at: new Date().toISOString(),
-          },
-        ]);
-      } catch {
-        // Ignore DB storage failures and keep the experience self-service.
-      }
     } catch {
-      toast({ title: 'Roadmap unavailable', description: 'The advisor could not generate a roadmap right now. Please try again.', variant: 'destructive' });
+      toast({ title: 'Roadmap unavailable', description: 'Your planning draft could not be prepared. Please try again.', variant: 'destructive' });
     } finally {
       setIsLoading(false);
     }
@@ -199,9 +128,9 @@ const Career = () => {
   return (
     <div className="min-h-screen flex flex-col bg-slate-950 text-slate-100">
       <Helmet>
-        <title>Career Advisor | EduWarn Nepal</title>
-        <meta name="description" content="Use EduWarn Nepal’s self-service AI career advisor to get a 3-year academic and career roadmap tailored to your stream, interests, strengths, and financial reality." />
-        <link rel="canonical" href="https://eduwarnnepal.com/career" />
+        <title>Career and Learning Planning | EduWarn</title>
+        <meta name="description" content="Use a guided reflection worksheet to create a realistic starting plan for your learning and career decisions." />
+        <link rel="canonical" href="https://www.eduwarnnepal.com/career" />
       </Helmet>
 
       <Navbar />
@@ -211,7 +140,7 @@ const Career = () => {
           <div className="container mx-auto px-4 py-16 md:py-20">
             <div className="mx-auto max-w-3xl text-center">
               <div className="inline-flex items-center gap-2 rounded-full border border-amber-400/40 bg-amber-400/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.22em] text-amber-300">
-                Self-service AI advisor
+                Guided planning worksheet
               </div>
               <h1 className="mt-6 text-4xl font-black tracking-tight text-white md:text-6xl">
                 Build your 3-year roadmap with clarity.
@@ -272,8 +201,12 @@ const Career = () => {
                   <textarea value={profile.goal} onChange={(e) => handleChange('goal', e.target.value)} rows={3} className="w-full rounded-xl border border-white/10 bg-slate-900 px-4 py-3 text-white outline-none placeholder:text-slate-500 focus:border-amber-400" placeholder="Example: become financially independent, join a good university, build a practical career, stay close to home..." />
                 </div>
 
+                <p className="rounded-xl border border-white/10 bg-white/5 p-3 text-xs leading-5 text-slate-300">
+                  This is a starting-point worksheet, not a prediction or professional counselling. Your answers are used in this browser and are not sent to EduWarn or stored in an account.
+                </p>
+
                 <Button onClick={handleSubmit} disabled={isLoading} className="w-full bg-amber-400 text-slate-950 hover:bg-amber-300 font-bold py-6">
-                  {isLoading ? (<><Loader2 className="mr-2 h-4 w-4 animate-spin" />Generating roadmap...</>) : ('Generate my roadmap')}
+                  {isLoading ? (<><Loader2 className="mr-2 h-4 w-4 animate-spin" />Preparing your draft...</>) : ('Generate my roadmap')}
                 </Button>
               </div>
             </div>
@@ -282,7 +215,7 @@ const Career = () => {
               {plan ? (
                 <div className="space-y-6">
                   <div className="rounded-2xl border border-amber-400/40 bg-amber-400/10 p-4">
-                    <p className="text-xs font-semibold uppercase tracking-[0.18em] text-amber-300">AI insight</p>
+                    <p className="text-xs font-semibold uppercase tracking-[0.18em] text-amber-300">Planning draft</p>
                     <h3 className="mt-3 text-2xl font-bold text-white">{plan.headline}</h3>
                   </div>
 
