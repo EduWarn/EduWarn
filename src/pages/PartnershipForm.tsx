@@ -68,24 +68,27 @@ const PartnershipForm = () => {
         message: sanitizeInput(formData.message),
       };
 
-      const { error } = await supabase.from('partnership_inquiries').insert([
-        {
-          organization_name: sanitizedData.organizationName,
-          contact_person: sanitizedData.contactPerson,
-          email: sanitizedData.email,
-          phone: sanitizedData.phone,
-          location: sanitizedData.location,
-          partnership_type: sanitizedData.partnershipType,
-          description: sanitizedData.description,
-          website: sanitizedData.website,
-          message: sanitizedData.message,
-          status: 'pending'
-        }
-      ]);
+      const details = [
+        'Organisation: ' + sanitizedData.organizationName,
+        'Location: ' + sanitizedData.location,
+        'Partnership type: ' + sanitizedData.partnershipType,
+        'Website: ' + sanitizedData.website,
+        'Description: ' + sanitizedData.description,
+        'Message: ' + sanitizedData.message,
+      ].filter((line) => !line.endsWith(': ')).join('\n');
+
+      const { error } = await supabase.rpc('insert_contact', {
+        p_full_name: sanitizedData.contactPerson,
+        p_email: sanitizedData.email,
+        p_phone: sanitizedData.phone,
+        p_subject: 'Partnership enquiry: ' + (sanitizedData.partnershipType || 'General'),
+        p_message: details,
+        p_whatsapp_opted_in: false,
+      });
 
       if (error) throw error;
 
-      toast.success('Partnership inquiry submitted! We\'ll reach out soon.');
+      toast.success('Partnership enquiry submitted. We\'ll reach out soon.');
       setFormData({
         organizationName: '',
         contactPerson: '',
@@ -108,8 +111,8 @@ const PartnershipForm = () => {
   return (
     <div className="min-h-screen flex flex-col">
       <Helmet>
-        <title>Partner with EduWarn Nepal | Education Partnership Program</title>
-        <meta name="description" content="Join our partnership program and collaborate with EduWarn Nepal to expand educational opportunities across Nepal." />
+        <title>Collaborate with EduWarn | Education Partnerships</title>
+        <meta name="description" content="Explore a practical education partnership with EduWarn. Share your organisation's goals and the learner benefits you hope to create." />
       </Helmet>
       <Navbar />
 
