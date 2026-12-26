@@ -11,8 +11,10 @@ import ErrorBoundary from './components/ErrorBoundary';
 import AdminLayout from './components/layouts/AdminLayout';
 import Index from './pages/Index';
 
-// Lazy-load every non-critical route to shrink initial bundle
 const About = lazy(() => import('./pages/About'));
+const Explore = lazy(() => import('./pages/Explore'));
+const Library = lazy(() => import('./pages/Library'));
+const Search = lazy(() => import('./pages/Search'));
 const Blog = lazy(() => import('./pages/Blog'));
 const BlogPost = lazy(() => import('./pages/BlogPost'));
 const Career = lazy(() => import('./pages/Career'));
@@ -52,60 +54,61 @@ const queryClient = new QueryClient({
   },
 });
 
-const App: React.FC = () => {
-  return (
-    <HelmetProvider>
-      <QueryClientProvider client={queryClient}>
-        <BrowserRouter>
-          <AuthProvider>
-            <ErrorBoundary>
-              <div className="min-h-screen bg-background font-sans antialiased">
-                <Toaster />
-                <PWAInstallPrompt />
-                <ScrollToTop />
-                <Suspense fallback={<RouteFallback />}>
-                  <Routes>
-                    <Route path="/" element={<Index />} />
-                    <Route path="/about" element={<About />} />
-                    <Route path="/blog" element={<Blog />} />
-                    <Route path="/blog/:slug" element={<BlogPost />} />
-                    <Route path="/career" element={<Career />} />
-                    <Route path="/profile" element={<Profile />} />
-                    <Route path="/courses" element={<Courses />} />
-                    <Route path="/programs" element={<Programs />} />
-                    <Route path="/course/:courseId" element={<CourseDetail />} />
-                    <Route path="/contact" element={<Contact />} />
-                    <Route path="/partnership" element={<PartnershipForm />} />
-                    <Route path="/donate" element={<Donation />} />
-                    <Route path="/login" element={<Login />} />
-                    <Route path="/signup" element={<Signup />} />
-                    <Route path="/privacy" element={<PrivacyPolicy />} />
-                    <Route path="/privacy-policy" element={<PrivacyPolicy />} />
-                    <Route path="/terms" element={<TermsOfService />} />
-                    <Route path="/terms-of-service" element={<TermsOfService />} />
-                    <Route path="/cookies" element={<CookiePolicy />} />
-                    <Route path="/cookie-policy" element={<CookiePolicy />} />
-                    <Route path="/unauthorized" element={<Unauthorized />} />
-                    <Route path="/admin/setup" element={<AddAdmin />} />
-                    <Route path="/admin" element={<AdminLayout><AdminDashboard /></AdminLayout>} />
-                    <Route path="/admin/courses" element={<AdminLayout><AdminCourses /></AdminLayout>} />
-                    <Route path="/admin/blog" element={<AdminLayout><AdminBlog /></AdminLayout>} />
-                    <Route path="/admin/contacts" element={<AdminLayout><AdminContacts /></AdminLayout>} />
-                    <Route path="/admin/insights" element={<AdminLayout><AdminInsights /></AdminLayout>} />
-                    <Route path="/admin/users" element={<AdminLayout><AdminUsers /></AdminLayout>} />
-                    <Route path="/admin/programs" element={<AdminLayout><AdminPrograms /></AdminLayout>} />
-                    <Route path="/admin/payments" element={<AdminLayout><AdminPayments /></AdminLayout>} />
-                    <Route path="/admin/courses/:courseId/content" element={<AdminLayout><AdminCourseContent /></AdminLayout>} />
-                    <Route path="*" element={<NotFound />} />
-                  </Routes>
-                </Suspense>
-              </div>
-            </ErrorBoundary>
-          </AuthProvider>
-        </BrowserRouter>
-      </QueryClientProvider>
-    </HelmetProvider>
-  );
-};
+const App: React.FC = () => (
+  <HelmetProvider>
+    <QueryClientProvider client={queryClient}>
+      <BrowserRouter>
+        <AuthProvider>
+          <ErrorBoundary>
+            <div className="min-h-screen bg-background font-sans antialiased">
+              <Toaster />
+              <PWAInstallPrompt />
+              <ScrollToTop />
+              <Suspense fallback={<RouteFallback />}>
+                <Routes>
+                  <Route path="/" element={<Index />} />
+                  <Route path="/explore" element={<Explore />} />
+                  <Route path="/library" element={<Library />} />
+                  <Route path="/search" element={<Search />} />
+                  <Route path="/about" element={<About />} />
+                  <Route path="/blog" element={<Blog />} />
+                  <Route path="/blog/:slug" element={<BlogPost />} />
+                  <Route path="/career" element={<Career />} />
+                  <Route path="/profile" element={<Profile />} />
+                  <Route path="/courses" element={<Courses />} />
+                  <Route path="/programs" element={<Programs />} />
+                  <Route path="/course/:courseId" element={<CourseDetail />} />
+                  <Route path="/contact" element={<Contact />} />
+                  <Route path="/partnership" element={<PartnershipForm />} />
+                  <Route path="/donate" element={<Donation />} />
+                  <Route path="/login" element={<Login />} />
+                  <Route path="/signup" element={<Signup />} />
+                  <Route path="/privacy" element={<PrivacyPolicy />} />
+                  <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+                  <Route path="/terms" element={<TermsOfService />} />
+                  <Route path="/terms-of-service" element={<TermsOfService />} />
+                  <Route path="/cookies" element={<CookiePolicy />} />
+                  <Route path="/cookie-policy" element={<CookiePolicy />} />
+                  <Route path="/unauthorized" element={<Unauthorized />} />
+                  <Route path="/admin/setup" element={<AddAdmin />} />
+                  <Route path="/admin" element={<AdminLayout><AdminDashboard /></AdminLayout>} />
+                  <Route path="/admin/courses" element={<AdminLayout><AdminCourses /></AdminLayout>} />
+                  <Route path="/admin/blog" element={<AdminLayout><AdminBlog /></AdminLayout>} />
+                  <Route path="/admin/contacts" element={<AdminLayout><AdminContacts /></AdminLayout>} />
+                  <Route path="/admin/insights" element={<AdminLayout><AdminInsights /></AdminLayout>} />
+                  <Route path="/admin/users" element={<AdminLayout><AdminUsers /></AdminLayout>} />
+                  <Route path="/admin/programs" element={<AdminLayout><AdminPrograms /></AdminLayout>} />
+                  <Route path="/admin/payments" element={<AdminLayout><AdminPayments /></AdminLayout>} />
+                  <Route path="/admin/courses/:courseId/content" element={<AdminLayout><AdminCourseContent /></AdminLayout>} />
+                  <Route path="*" element={<NotFound />} />
+                </Routes>
+              </Suspense>
+            </div>
+          </ErrorBoundary>
+        </AuthProvider>
+      </BrowserRouter>
+    </QueryClientProvider>
+  </HelmetProvider>
+);
 
 export default App;
