@@ -7,6 +7,7 @@ const VALID_ROLES: AdminRole[] = ['super_admin', 'content_editor', 'analytics_vi
 
 export const useAdminCheck = () => {
   const { user } = useAuth();
+  const userId = user?.id;
   const [role, setRole] = useState<AdminRole | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
@@ -17,7 +18,7 @@ export const useAdminCheck = () => {
       setIsLoading(true);
       setRole(null);
 
-      if (!user) {
+      if (!userId) {
         setIsLoading(false);
         return;
       }
@@ -26,7 +27,7 @@ export const useAdminCheck = () => {
         const { data, error } = await supabase
           .from('admins')
           .select('role')
-          .eq('id', user.id)
+          .eq('id', userId)
           .maybeSingle();
 
         if (error) throw error;
@@ -50,7 +51,7 @@ export const useAdminCheck = () => {
 
     void checkAdminStatus();
     return () => { active = false; };
-  }, [user?.id]);
+  }, [userId]);
 
   return {
     role,
