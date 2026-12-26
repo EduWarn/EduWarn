@@ -1,21 +1,34 @@
-# EduWarn Nepal
+# EduWarn
 
-> Learning resources, online courses, programs, and practical career guidance.
+> A learning and knowledge initiative from Nepal, built around understanding, access and practical application.
 
-EduWarn Nepal offers structured online learning, live programs, study resources, and career guidance for people exploring their next steps.
+EduWarn creates learning resources and experiences that help people understand ideas, build knowledge, practise skills and apply what they learn throughout life. The platform begins with the needs of learners and educators in Nepal and is designed to be useful internationally.
 
-## Pages
+## Main learning destinations
 
-- [Home](/): Overview of EduWarn Nepal, featured learning paths, and programs.
-- [About](/about): Our mission, team, and approach to learning and guidance.
-- [Courses](/courses): Browse online courses and learning resources.
-- [Programs](/programs): Live programs, workshops, and community events.
-- [Blog](/blog): Learning guides and educational articles.
-- [Contact](/contact): Reach us via phone, email, or contact form.
-- [Career](/career): Build a practical learning and career roadmap.
+- [Home](/): Purpose and current learning discovery.
+- [Explore](/explore): Discover subjects and available learning areas.
+- [Library](/library): Browse published learning resources.
+- [Search](/search): Search resources by subject, topic and question.
+- [Articles](/blog): Read articles and educational insights.
 
-## Optional
+## About EduWarn
 
-- [Privacy Policy](/privacy)
-- [Terms of Service](/terms)
-- [Cookie Policy](/cookies)
+- [About](/about): Mission, vision and institutional commitments.
+- [Contact](/contact): Contact and collaboration enquiries.
+
+## Existing learning and support pages
+
+- [Courses](/courses): Existing structured courses and learning pathways.
+- [Programs](/programs): Workshops and educational programs, where available.
+- [Career guidance](/career): Academic and career information.
+
+## Policies
+
+- [Privacy](/privacy)
+- [Terms](/terms)
+- [Cookie policy](/cookies)
+
+## Editorial principles
+
+EduWarn values clear explanations, accurate information, appropriate references, human academic review, accessible language and learning that leads to understanding and application.
