@@ -1,154 +1,122 @@
+import React from 'react';
+import { useQuery } from '@tanstack/react-query';
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
+import { BookOpen, FileText, CalendarDays, BarChart2, Loader2 } from 'lucide-react';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { supabase } from '@/integrations/supabase/client';
 
-import React, { ReactNode } from 'react';
-import { 
-  BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer,
-  PieChart, Pie, Cell, Legend
-} from 'recharts';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { useAdminStats } from '@/hooks/useAdminStats';
-import { Loader2, Users, BookOpen, MessageSquare, FileText, UserCheck, ShoppingCart } from 'lucide-react';
+type ResourceCounts = {
+  courses: number;
+  articles: number;
+  programs: number;
+};
 
-const COLORS = ['#0088FE', '#00C49F', '#FFBB28', '#FF8042', '#A259FF', '#FF6B6B'];
+const InsightsManager: React.FC = () => {
+  const { data, isLoading, isError } = useQuery({
+    queryKey: ['published-resource-counts'],
+    queryFn: async (): Promise<ResourceCounts> => {
+      const [courses, articles, programs] = await Promise.all([
+        supabase.from('courses').select('id', { count: 'exact', head: true }).eq('published', true),
+        supabase.from('blog_posts').select('id', { count: 'exact', head: true }).eq('published', true),
+        supabase.from('programs').select('id', { count: 'exact', head: true }).eq('is_active', true),
+      ]);
 
-const StatCard = ({ 
-  title, value, icon, description 
-}: { 
-  title: string; value: string | number; icon: ReactNode; description: string;
-}) => (
-  <Card>
-    <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-      <CardTitle className="text-sm font-medium">{title}</CardTitle>
-      <div className="text-primary">{icon}</div>
-    </CardHeader>
-    <CardContent>
-      <div className="text-2xl font-bold">{value}</div>
-      <p className="text-xs text-muted-foreground mt-1">{description}</p>
-    </CardContent>
-  </Card>
-);
+      if (courses.error) throw courses.error;
+      if (articles.error) throw articles.error;
+      if (programs.error) throw programs.error;
 
-const InsightsManager = () => {
-  const { 
-    totalStudents, activeCourses, totalBlogs, totalContacts,
-    totalRegistrations, totalPurchases, courseEnrollmentData, isLoading 
-  } = useAdminStats(true);
+      return {
+        courses: courses.count ?? 0,
+        articles: articles.count ?? 0,
+        programs: programs.count ?? 0,
+      };
+    },
+  });
 
-  if (isLoading) {
-    return (
-      <div className="flex justify-center items-center h-64">
-        <Loader2 className="h-12 w-12 animate-spin text-primary" />
-      </div>
-    );
-  }
+  const counts: ResourceCounts = data ?? { courses: 0, articles: 0, programs: 0 };
+  const chartData = [
+    { name: 'Courses', count: counts.courses },
+    { name: 'Articles', count: counts.articles },
+    { name: 'Programs', count: counts.programs },
+  ];
 
-  const summaryData = [
-    { name: 'Courses', count: activeCourses },
-    { name: 'Blog Posts', count: totalBlogs },
-    { name: 'Contacts', count: totalContacts },
-    { name: 'Registrations', count: totalRegistrations },
+  const stats = [
+    { label: 'Published courses', value: counts.courses, Icon: BookOpen },
+    { label: 'Published articles', value: counts.articles, Icon: FileText },
+    { label: 'Active programs', value: counts.programs, Icon: CalendarDays },
   ];
 
   return (
     <div className="space-y-6">
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-        <StatCard 
-          title="Total Students"
-          value={totalStudents}
-          icon={<UserCheck className="h-4 w-4" />}
-          description="Sum of enrolled students across all courses"
-        />
-        <StatCard 
-          title="Active Courses"
-          value={activeCourses}
-          icon={<BookOpen className="h-4 w-4" />}
-          description="Total courses in the system"
-        />
-        <StatCard 
-          title="Registrations"
-          value={totalRegistrations}
-          icon={<Users className="h-4 w-4" />}
-          description="Total trial registrations"
-        />
-        <StatCard 
-          title="Contacts"
-          value={totalContacts}
-          icon={<MessageSquare className="h-4 w-4" />}
-          description="Total contact form submissions"
-        />
-        <StatCard 
-          title="Blog Posts"
-          value={totalBlogs}
-          icon={<FileText className="h-4 w-4" />}
-          description="Total articles published"
-        />
-      </div>
+      <section>
+        <p className="text-sm font-semibold uppercase tracking-[0.14em] text-secondary">Insights</p>
+        <h1 className="mt-2 text-2xl font-semibold text-foreground">Published resource overview</h1>
+        <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">
+          These figures count resources currently marked as published or active in the database. They are content inventory measures—not learner counts, learning outcomes or proof of educational impact.
+        </p>
+      </section>
 
-      <Tabs defaultValue="summary" className="space-y-4">
-        <TabsList>
-          <TabsTrigger value="summary">Content Summary</TabsTrigger>
-          <TabsTrigger value="courses">Course Enrollment</TabsTrigger>
-        </TabsList>
-        
-        <TabsContent value="summary" className="space-y-4">
-          <Card>
+      {isLoading ? (
+        <div className="flex min-h-56 items-center justify-center">
+          <Loader2 className="h-8 w-8 animate-spin text-secondary" aria-label="Loading resource counts" />
+        </div>
+      ) : isError ? (
+        <Card className="border-border shadow-none">
+          <CardContent className="py-10 text-center">
+            <p className="font-medium text-foreground">Resource counts could not be loaded.</p>
+            <p className="mt-2 text-sm text-muted-foreground">Try again later. No figures are being substituted for missing data.</p>
+          </CardContent>
+        </Card>
+      ) : (
+        <>
+          <div className="grid gap-4 md:grid-cols-3">
+            {stats.map(({ label, value, Icon }) => (
+              <Card key={label} className="border-border shadow-none">
+                <CardContent className="flex items-center gap-4 p-5">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-subtle text-secondary">
+                    <Icon className="h-5 w-5" aria-hidden="true" />
+                  </div>
+                  <div>
+                    <p className="text-2xl font-semibold tabular-nums text-foreground">{value}</p>
+                    <p className="mt-1 text-sm text-muted-foreground">{label}</p>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+
+          <Card className="border-border shadow-none">
             <CardHeader>
-              <CardTitle>Content Overview</CardTitle>
-              <CardDescription>All content counts from your database</CardDescription>
+              <CardTitle className="flex items-center gap-2 text-lg">
+                <BarChart2 className="h-5 w-5 text-secondary" aria-hidden="true" />
+                Published resources
+              </CardTitle>
             </CardHeader>
             <CardContent>
-              <div className="h-[300px]">
+              <div className="h-[280px]">
                 <ResponsiveContainer width="100%" height="100%">
-                  <BarChart data={summaryData} margin={{ top: 20, right: 30, left: 20, bottom: 20 }}>
-                    <CartesianGrid strokeDasharray="3 3" />
-                    <XAxis dataKey="name" />
-                    <YAxis />
+                  <BarChart data={chartData} margin={{ top: 12, right: 20, left: 0, bottom: 12 }}>
+                    <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
+                    <XAxis dataKey="name" tick={{ fill: 'hsl(var(--muted-foreground))', fontSize: 12 }} />
+                    <YAxis allowDecimals={false} tick={{ fill: 'hsl(var(--muted-foreground))', fontSize: 12 }} />
                     <Tooltip />
-                    <Bar dataKey="count" fill="hsl(var(--primary))" />
+                    <Bar dataKey="count" fill="#34745A" radius={[5, 5, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>
             </CardContent>
           </Card>
-        </TabsContent>
-        
-        <TabsContent value="courses" className="space-y-4">
-          <Card>
-            <CardHeader>
-              <CardTitle>Course Enrollment Distribution</CardTitle>
-              <CardDescription>Students per course from database</CardDescription>
-            </CardHeader>
-            <CardContent>
-              {courseEnrollmentData.length === 0 ? (
-                <p className="text-center py-12 text-muted-foreground">No enrollment data available.</p>
-              ) : (
-                <div className="h-[300px]">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <PieChart>
-                      <Pie
-                        data={courseEnrollmentData}
-                        cx="50%"
-                        cy="50%"
-                        labelLine={true}
-                        label={({ name, percent }) => `${name}: ${(percent * 100).toFixed(0)}%`}
-                        outerRadius={100}
-                        dataKey="students"
-                        nameKey="courseName"
-                      >
-                        {courseEnrollmentData.map((_: any, index: number) => (
-                          <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
-                        ))}
-                      </Pie>
-                      <Tooltip />
-                      <Legend />
-                    </PieChart>
-                  </ResponsiveContainer>
-                </div>
-              )}
-            </CardContent>
-          </Card>
-        </TabsContent>
-      </Tabs>
+        </>
+      )}
+
+      <Card className="border-border bg-subtle shadow-none">
+        <CardContent className="p-5">
+          <h2 className="font-semibold text-foreground">What this dashboard does not measure</h2>
+          <p className="mt-2 text-sm leading-6 text-muted-foreground">
+            The current application does not yet instrument reliable learner mastery, retention, search success or classroom impact. Those measures should be introduced only with transparent definitions and suitable assessment—not inferred from manually entered student totals or page views.
+          </p>
+        </CardContent>
+      </Card>
     </div>
   );
 };
