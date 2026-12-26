@@ -1,56 +1,25 @@
-
 {
-  "name": "EduWarn Nepal - Nepal's Premier Education Platform",
-  "short_name": "EduWarn Nepal",
-  "description": "Explore learning resources, online courses, and practical career guidance with EduWarn Nepal.",
+  "name": "EduWarn — Learning and Knowledge",
+  "short_name": "EduWarn",
+  "description": "A learning and knowledge initiative from Nepal, helping people understand ideas, build skills and apply knowledge throughout life.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#1E2A78",
-  "theme_color": "#1E2A78",
+  "background_color": "#F7F6F0",
+  "theme_color": "#193653",
   "orientation": "portrait-primary",
   "scope": "/",
-  "categories": ["education", "productivity", "lifestyle"],
-  "lang": "en-US",
+  "categories": ["education", "productivity"],
+  "lang": "en",
   "dir": "ltr",
   "icons": [
-    { "src": "/team-members/eduwarn-logo.jpeg", "sizes": "72x72", "type": "image/png", "purpose": "any" },
-    { "src": "/team-members/eduwarn-logo.jpeg", "sizes": "96x96", "type": "image/png", "purpose": "any" },
-    { "src": "/team-members/eduwarn-logo.jpeg", "sizes": "128x128", "type": "image/png", "purpose": "any" },
-    { "src": "/team-members/eduwarn-logo.jpeg", "sizes": "144x144", "type": "image/png", "purpose": "any" },
-    { "src": "/team-members/eduwarn-logo.jpeg", "sizes": "152x152", "type": "image/png", "purpose": "any" },
-    { "src": "/team-members/eduwarn-logo.jpeg", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "/team-members/eduwarn-logo.jpeg", "sizes": "384x384", "type": "image/png", "purpose": "any" },
-    { "src": "/team-members/eduwarn-logo.jpeg", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "/team-members/eduwarn-logo.jpeg", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
-  ],
-  "screenshots": [
-    {
-      "src": "/team-members/52740389-6e5e-42aa-b4eb-29ded5fe3c02.png",
-      "sizes": "1280x720",
-      "type": "image/png",
-      "form_factor": "wide",
-      "label": "EduWarn Nepal Desktop View"
-    },
-    {
-      "src": "/team-members/374cdcaf-adaf-4314-870e-e27ebade9fac.png",
-      "sizes": "750x1334",
-      "type": "image/png",
-      "form_factor": "narrow",
-      "label": "EduWarn Nepal Mobile View"
-    }
-  ],
-  "shortcuts": [
-    {
-      "name": "View Courses",
-      "short_name": "Courses",
-      "description": "Explore our courses and study materials",
-      "url": "/courses",
-      "icons": [
-        {
-          "src": "/team-members/eduwarn-logo.jpeg",
-          "sizes": "96x96"
-        }
-      ]
-    }
+    { "src": "/team-members/eduwarn-logo.jpeg", "sizes": "72x72", "type": "image/jpeg", "purpose": "any" },
+    { "src": "/team-members/eduwarn-logo.jpeg", "sizes": "96x96", "type": "image/jpeg", "purpose": "any" },
+    { "src": "/team-members/eduwarn-logo.jpeg", "sizes": "128x128", "type": "image/jpeg", "purpose": "any" },
+    { "src": "/team-members/eduwarn-logo.jpeg", "sizes": "144x144", "type": "image/jpeg", "purpose": "any" },
+    { "src": "/team-members/eduwarn-logo.jpeg", "sizes": "152x152", "type": "image/jpeg", "purpose": "any" },
+    { "src": "/team-members/eduwarn-logo.jpeg", "sizes": "192x192", "type": "image/jpeg", "purpose": "any" },
+    { "src": "/team-members/eduwarn-logo.jpeg", "sizes": "384x384", "type": "image/jpeg", "purpose": "any" },
+    { "src": "/team-members/eduwarn-logo.jpeg", "sizes": "512x512", "type": "image/jpeg", "purpose": "any" },
+    { "src": "/team-members/eduwarn-logo.jpeg", "sizes": "512x512", "type": "image/jpeg", "purpose": "maskable" }
   ]
 }
