@@ -50,7 +50,7 @@ The product should be content-first, not course-first; discovery-led, not sales-
 
 ### Change
 - Replace the course-business homepage with a concise learning discovery homepage.
-- Preserve the established public page names and routes. Primary navigation currently surfaces Explore, Library, Courses and About; Search remains available from the hero and Library. Account access remains in the header.
+- Preserve the established public page names and routes. Primary desktop navigation surfaces Explore, Library, Courses, Programs, Articles, About and Search. Account access remains in the header.
 - Replace the courses-only content model with a unified content system.
 - Convert blog posts into one content type within the library, preserving legacy URLs.
 - Reframe courses as optional structured learning pathways composed of existing lessons and library resources.
@@ -63,7 +63,7 @@ The product should be content-first, not course-first; discovery-led, not sales-
 ### Remove or de-emphasise from the public experience
 - Exam-engine and roadmap-first hero language.
 - Repeated promotional feature grids and oversized conversion CTAs.
-- Top-level Programs, Career and Courses navigation as separate dominant destinations.
+- Do not make Programs or Career competing primary brands; keep the established page names and routes, and expose Programs and Articles through the main navigation.
 - The Zoom join shortcut as a primary navigation action.
 - Fake urgency such as default seats-left messaging where no real inventory exists.
 - Unverified claims, invented statistics, generic testimonials and unsubstantiated labels.
@@ -135,7 +135,7 @@ Legacy URL compatibility:
 
 Keep the homepage concise but visually expressive. The hero should use a strong dark visual stage, distinctive illustration, large typography and short copy. The following sections should vary their composition: subject discovery, selected library content, Learn/Grow/Decide, and educator collaboration. Avoid repetitive grids and text-heavy explanations.
 
-1. Header with wordmark, Explore, Library, Courses, About and account access; Search is available as a prominent action.
+1. Header with wordmark, Explore, Library, Courses, Programs, Articles, About, Search and account access.
 2. A restrained introduction: “Understand more. Discover more.” Supporting copy: “Explore ideas, learn useful skills, and make sense of the world—one question at a time.”
 3. A prominent, usable search field with examples such as “Why does the Moon have phases?”, “Quadratic equations” and “How does the internet work?”
 4. A small curated selection of genuinely strong learning resources.
@@ -286,15 +286,16 @@ Do not build an enterprise CMS. Reuse TipTap and current admin layout where prac
 ## 12. Visual design system
 
 Approved palette:
-- Midnight navy #0B1530 (hero and brand stage)
-- Deep blue #101E3C (secondary dark surfaces)
-- Coral #E14D62 (primary action)
-- Jade #3E8969 / #55A27B (growth and secondary action)
-- Warm gold #E9B85D (selective emphasis)
-- Paper #F7F5EF (light editorial surfaces)
-- Ink #17233E (light-surface text)
-- Muted slate #667187 (secondary text)
-- Soft border #E5E2D9
+- EduWarn blue #123F85 (primary brand colour)
+- Deep blue #142F70 (hero and navigation)
+- Night ink #142342 (headings and dark surfaces)
+- Learning green #148A45 (growth and secondary action)
+- Signal red #C8102E (primary emphasis)
+- Sun yellow #F4C95D (selective highlights)
+- Paper #F8F8F4 (light editorial surfaces)
+- White #FFFFFF (content surfaces)
+- Slate #5F6B80 (secondary text)
+- Border #E2E5E9
 
 Typography:
 - Manrope headings.
