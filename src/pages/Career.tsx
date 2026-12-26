@@ -280,7 +280,7 @@ const Career = () => {
                       <Sparkles className="h-8 w-8" />
                     </div>
                     <h3 className="text-2xl font-bold text-white">Your roadmap will appear here</h3>
-                    <p className="mt-3 text-sm text-slate-300">Fill in your profile and let the advisor estimate a realistic, evidence-based plan built around your strengths and goals.</p>
+                    <p className="mt-3 text-sm text-slate-300">Review the suggested steps, question your assumptions and use them to plan a conversation with someone familiar with the field you are exploring.</p>
                     <div className="mt-6 inline-flex items-center gap-2 text-sm text-amber-300">
                       Built for Nepal’s realities <ArrowRight className="h-4 w-4" />
                     </div>
