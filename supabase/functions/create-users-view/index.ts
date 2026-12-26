@@ -48,11 +48,11 @@ serve(async (req) => {
     // Check if caller is admin
     const { data: callerAdmin } = await supabaseAdmin
       .from('admins')
-      .select('id')
+      .select('role')
       .eq('id', user.id)
       .maybeSingle();
 
-    if (!callerAdmin) {
+    if (callerAdmin?.role !== 'super_admin') {
       return new Response(
         JSON.stringify({ error: 'Admin access required' }),
         { headers: { ...corsHeaders, 'Content-Type': 'application/json' }, status: 403 }
