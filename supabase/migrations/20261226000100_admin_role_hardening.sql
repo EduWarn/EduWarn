@@ -22,7 +22,7 @@ AS $$
 $$;
 
 REVOKE ALL ON FUNCTION public.has_admin_role(text[]) FROM PUBLIC, anon;
-GRANT EXECUTE ON FUNCTION public.has_admin_role(text[]) TO authenticated;
+GRANT EXECUTE ON FUNCTION public.has_admin_role(text[]) TO anon, authenticated;
 
 -- Legacy rows with role='admin' are kept as content editors; they are never
 -- upgraded to super_admin automatically. New administrator records default
