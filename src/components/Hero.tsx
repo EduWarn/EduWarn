@@ -7,14 +7,14 @@ const HeroArtwork: React.FC = () => (
     <div className="absolute inset-[12%] rounded-full bg-[#5865E8]/10 blur-3xl" />
     <div className="ew-orbit absolute left-[7%] top-[9%] h-[84%] w-[84%] rounded-full border border-[#171B2A]/10" />
     <div className="ew-orbit absolute left-[18%] top-[20%] h-[62%] w-[62%] rounded-full border border-dashed border-[#5865E8]/20" style={{ animationDirection: 'reverse' }} />
-    <div className="ew-float absolute left-[13%] top-[15%] h-16 w-16 rounded-[20px] border border-white/70 bg-gradient-to-br from-[#A8B1FF] via-[#5865E8] to-[#343FBB] shadow-[inset_-9px_-10px_18px_rgba(20,25,90,.25),0_22px_34px_rgba(48,58,150,.22)]" style={{ transform: 'rotate(-18deg) rotateY(-22deg)' }}>
+    <div className="ew-float absolute left-[13%] top-[15%] h-16 w-16 rounded-[20px] border border-white/70 bg-gradient-to-br from-[#A8B1FF] via-[#5865E8] to-[#343FBB] shadow-[inset_-9px_-10px_18px_rgba(20,25,90,.25),0_22px_34px_rgba(48,58,150,.22)]" style={{ rotate: '-18deg' }}>
       <span className="absolute left-3 top-3 h-3 w-3 rounded-full bg-white/60 blur-[1px]" />
     </div>
     <div className="ew-float-slow absolute right-[12%] top-[18%] h-24 w-24 rounded-full bg-[radial-gradient(circle_at_30%_25%,#FFFFFF_0%,#B8C2FF_13%,#6876ED_46%,#343FBB_78%,#242D85_100%)] shadow-[inset_-12px_-16px_24px_rgba(18,23,80,.28),0_30px_45px_rgba(55,65,170,.25)]" />
     <div className="ew-float absolute bottom-[18%] left-[10%] h-14 w-14 rounded-full bg-[radial-gradient(circle_at_30%_25%,#F5FFFC_0%,#B6D8CF_22%,#6BAE9E_65%,#3E756D_100%)] shadow-[inset_-8px_-10px_16px_rgba(20,65,58,.24),0_18px_28px_rgba(36,86,78,.2)]" />
     <div className="absolute bottom-[13%] right-[12%] h-12 w-12 rotate-12 rounded-xl bg-gradient-to-br from-[#F3C9B6] to-[#D97E60] shadow-[inset_-7px_-8px_12px_rgba(100,40,25,.15),0_18px_25px_rgba(70,45,40,.18)]" />
     <div className="absolute inset-0 flex items-center justify-center [perspective:1100px]">
-      <div className="ew-float relative h-[47%] w-[73%] [transform-style:preserve-3d]" style={{ transform: 'rotateX(56deg) rotateZ(-24deg)' }}>
+      <div className="relative h-[47%] w-[73%] [transform-style:preserve-3d]" style={{ transform: 'rotateX(56deg) rotateZ(-24deg)' }}>
         <div className="absolute inset-x-[3%] bottom-[-9%] h-[96%] rounded-[18px] bg-[#BFC3D0] shadow-[0_38px_45px_rgba(31,37,66,.22)]" style={{ transform: 'translateZ(-16px)' }} />
         <div className="absolute left-0 top-0 h-full w-1/2 origin-right rounded-l-[18px] border border-[#D9DCE4] bg-gradient-to-br from-white via-[#F9F8F5] to-[#DCE0EA] shadow-[inset_0_-8px_12px_rgba(50,60,90,.08)]" style={{ transform: 'rotateY(-7deg) translateZ(8px)' }}>
           <div className="absolute left-[15%] right-[14%] top-[22%] space-y-[9%]">
