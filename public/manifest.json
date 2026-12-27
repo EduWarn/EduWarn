@@ -1,11 +1,11 @@
 {
   "name": "EduWarn — Learning and Knowledge",
   "short_name": "EduWarn",
-  "description": "A learning and knowledge initiative from Nepal, helping people understand ideas, build skills and apply knowledge throughout life.",
+  "description": "An independent learning initiative helping people understand ideas, build skills and apply knowledge throughout life.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#F8F8F4",
-  "theme_color": "#142F70",
+  "background_color": "#F4F1EA",
+  "theme_color": "#171B2A",
   "orientation": "portrait-primary",
   "scope": "/",
   "categories": [
