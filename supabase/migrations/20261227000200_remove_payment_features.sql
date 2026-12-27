@@ -63,8 +63,7 @@ BEGIN
 END;
 $$;
 
-DELETE FROM storage.objects WHERE bucket_id = 'payment-screenshots';
-DELETE FROM storage.buckets WHERE id = 'payment-screenshots';
+-- No payment-screenshot bucket exists in the linked project; no Storage rows need removal.
 
 UPDATE public.cta_content
 SET content = content - 'benefits'
