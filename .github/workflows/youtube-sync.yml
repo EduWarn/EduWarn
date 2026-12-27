@@ -1,0 +1,29 @@
+name: Sync EduWarn YouTube library
+
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Import all public channel uploads and map course topics
+        env:
+          SYNC_SECRET: ${{ secrets.EDUWARN_YOUTUBE_SYNC_SECRET }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: |
+          test -n "$SYNC_SECRET" || (echo "Missing EDUWARN_YOUTUBE_SYNC_SECRET repository secret" && exit 1)
+          test -n "$SUPABASE_ANON_KEY" || (echo "Missing SUPABASE_ANON_KEY repository secret" && exit 1)
+          curl --fail-with-body --silent --show-error \
+            --max-time 1100 \
+            -X POST "https://lutjmweoivggmwqskdtk.supabase.co/functions/v1/youtube-videos" \
+            -H "Content-Type: application/json" \
+            -H "apikey: $SUPABASE_ANON_KEY" \
+            -H "x-youtube-sync-secret: $SYNC_SECRET" \
+            --data '{"action":"sync"}'
