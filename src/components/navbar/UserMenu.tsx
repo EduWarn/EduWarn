@@ -9,11 +9,11 @@ import type { User as SupabaseUser } from '@supabase/supabase-js';
 interface UserMenuProps {
   user: SupabaseUser;
   onNavigate: (path: string) => void;
-  onLogout: () => void;
+  onSign Out: () => void;
   mobile?: boolean;
 }
 
-const UserMenu: React.FC<UserMenuProps> = ({ user, onNavigate, onLogout, mobile = false }) => {
+const UserMenu: React.FC<UserMenuProps> = ({ user, onNavigate, onSign Out, mobile = false }) => {
   if (mobile) {
     return (
       <>
@@ -36,11 +36,11 @@ const UserMenu: React.FC<UserMenuProps> = ({ user, onNavigate, onLogout, mobile 
         </Button>
         <Button
           variant="outline"
-          className="w-full text-red-500 border-red-500 hover:bg-red-500 hover:text-white"
-          onClick={onLogout}
+          className="w-full border-transparent bg-[#171B2A] text-white hover:bg-[#292E43]"
+          onClick={onSign Out}
         >
           <LogOut size={18} className="mr-1" />
-          Logout
+          Sign Out
         </Button>
       </>
     );
@@ -67,11 +67,11 @@ const UserMenu: React.FC<UserMenuProps> = ({ user, onNavigate, onLogout, mobile 
       </Button>
       <Button
         variant="outline"
-        className="text-red-500 border-red-500 hover:bg-red-500 hover:text-white"
-        onClick={onLogout}
+        className="border-transparent bg-[#171B2A] text-white hover:bg-[#292E43]"
+        onClick={onSign Out}
       >
         <LogOut size={18} className="mr-1" />
-        Logout
+        Sign Out
       </Button>
     </div>
   );

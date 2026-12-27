@@ -21,7 +21,6 @@ import {
   MessageSquare,
   Users,
   CalendarDays,
-  CreditCard,
   Youtube,
 } from 'lucide-react';
 
@@ -35,7 +34,6 @@ const AdminSidebar: React.FC = () => {
     { name: 'YouTube library', href: '/admin/youtube', icon: Youtube, roles: ['super_admin', 'content_editor'] },
     { name: 'Programs', href: '/admin/programs', icon: CalendarDays, roles: ['super_admin', 'content_editor'] },
     { name: 'Articles', href: '/admin/blog', icon: FileEdit, roles: ['super_admin', 'content_editor'] },
-    { name: 'Payments', href: '/admin/payments', icon: CreditCard, roles: ['super_admin'] },
     { name: 'Insights', href: '/admin/insights', icon: BarChart2, roles: ['super_admin', 'analytics_viewer'] },
     { name: 'Contacts', href: '/admin/contacts', icon: MessageSquare, roles: ['super_admin'] },
     { name: 'Admin users', href: '/admin/users', icon: Users, roles: ['super_admin'] },

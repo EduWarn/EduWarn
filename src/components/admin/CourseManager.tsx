@@ -17,7 +17,6 @@ const CourseManager = () => {
   const [formData, setFormData] = useState<Partial<Course>>({
     title: '',
     description: '',
-    price: 0,
     duration: '',
     level: '',
     instructor: '',
@@ -39,15 +38,10 @@ const CourseManager = () => {
     }
   };
 
-  const handleImageUploaded = (imageUrl: string) => {
-    setFormData(prev => ({ ...prev, image_url: imageUrl }));
-  };
-
   const resetForm = () => {
     setFormData({
       title: '',
       description: '',
-      price: 0,
       duration: '',
       level: '',
       instructor: '',
@@ -75,7 +69,6 @@ const CourseManager = () => {
       const courseData: Omit<Course, 'id' | 'created_at' | 'updated_at'> = {
         title: formData.title!,
         description: formData.description!,
-        price: Number(formData.price ?? 0),
         image_url: formData.image_url,
         duration: formData.duration,
         level: formData.level,
@@ -166,7 +159,6 @@ const CourseManager = () => {
                     <TableHeader>
                       <TableRow>
                         <TableHead>Title</TableHead>
-                        <TableHead>Price</TableHead>
                         <TableHead>Status</TableHead>
                         <TableHead className="text-right">Actions</TableHead>
                       </TableRow>
@@ -182,9 +174,6 @@ const CourseManager = () => {
                                 {course.level || 'No level specified'}
                               </p>
                             </div>
-                          </TableCell>
-                          <TableCell>
-                            Rs. {course.price.toFixed(2)}
                           </TableCell>
                           <TableCell>
                             {course.published ? (
@@ -244,20 +233,6 @@ const CourseManager = () => {
                       placeholder="e.g. Complete SEE Mathematics"
                       required
                     />
-                  </div>
-                  <div className="space-y-2">
-                    <label htmlFor="course-price" className="text-sm font-medium">Course fee (NPR)</label>
-                    <Input
-                      id="course-price"
-                      name="price"
-                      type="number"
-                      min="0"
-                      step="0.01"
-                      value={formData.price ?? 0}
-                      onChange={handleInputChange}
-                      required
-                    />
-                    <p className="text-xs text-muted-foreground">Use 0 for a free course. The public page will display the fee saved here.</p>
                   </div>
                 </div>
                 

@@ -100,10 +100,6 @@ const CourseDetail: React.FC = () => {
             <ArrowLeft size={16} className="mr-2" /> Back to Courses
           </Button>
 
-          <div className="inline-flex items-center gap-2 rounded-full border border-primary-foreground/20 bg-primary-foreground/10 px-3 py-1.5 text-sm font-medium mb-5">
-            {course.price === 0 ? 'Free course' : 'Course fee: NPR ' + Number(course.discount_price > 0 ? course.discount_price : course.price).toLocaleString('en-IN')}
-          </div>
-
           <h1 className="text-3xl md:text-4xl font-bold mb-4">{course.title}</h1>
           <p className="text-lg max-w-3xl mb-6 opacity-90">{course.description}</p>
 
@@ -174,10 +170,6 @@ const CourseDetail: React.FC = () => {
                 <div className="flex justify-between">
                   <span className="text-muted-foreground">Duration</span>
                   <span className="font-medium">{course.duration || 'Self-paced'}</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-muted-foreground">Fee</span>
-                  <span className="font-medium">{course.price === 0 ? 'Free' : 'NPR ' + Number(course.discount_price > 0 ? course.discount_price : course.price).toLocaleString('en-IN')}</span>
                 </div>
               </div>
             </div>

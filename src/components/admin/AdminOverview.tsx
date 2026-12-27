@@ -8,7 +8,6 @@ import {
   FileText,
   CalendarDays,
   BarChart2,
-  CreditCard,
   MessageSquare,
   Users,
   ShieldCheck,
@@ -54,12 +53,6 @@ const AdminOverview: React.FC = () => {
       description: 'Review enquiries and collaboration messages.',
       href: '/admin/contacts',
       Icon: MessageSquare,
-    },
-    {
-      title: 'Payment verification',
-      description: 'Review payment evidence and manage course access.',
-      href: '/admin/payments',
-      Icon: CreditCard,
     },
     {
       title: 'Administrator access',

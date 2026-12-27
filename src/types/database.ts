@@ -15,8 +15,6 @@ export interface Course {
   id: string;
   title: string;
   description: string;
-  price: number;
-  discount_price?: number | null;
   image_url?: string;
   duration?: string;
   level?: string;
@@ -62,14 +60,6 @@ export interface Registration {
   phone: string;
   grade: string;
   created_at: string;
-}
-
-export interface CoursePurchase {
-  id: string;
-  user_id: string;
-  course_id: string;
-  payment_status: string;
-  purchased_at: string;
 }
 
 export interface Tutor {

@@ -12,9 +12,7 @@ import AdminLayout from './components/layouts/AdminLayout';
 import Index from './pages/Index';
 
 const About = lazy(() => import('./pages/About'));
-const Explore = lazy(() => import('./pages/Explore'));
 const Library = lazy(() => import('./pages/Library'));
-const Search = lazy(() => import('./pages/Search'));
 const Blog = lazy(() => import('./pages/Blog'));
 const BlogPost = lazy(() => import('./pages/BlogPost'));
 const Career = lazy(() => import('./pages/Career'));
@@ -24,12 +22,10 @@ const Programs = lazy(() => import('./pages/Programs'));
 const CourseDetail = lazy(() => import('./pages/CourseDetail'));
 const Contact = lazy(() => import('./pages/Contact'));
 const PartnershipForm = lazy(() => import('./pages/PartnershipForm'));
-const Donation = lazy(() => import('./pages/Donation'));
 const Login = lazy(() => import('./pages/Login'));
 const Signup = lazy(() => import('./pages/Signup'));
 const Unauthorized = lazy(() => import('./pages/Unauthorized'));
 const NotFound = lazy(() => import('./pages/NotFound'));
-const AddAdmin = lazy(() => import('./pages/AddAdmin'));
 const AdminDashboard = lazy(() => import('./pages/AdminDashboard'));
 const AdminCourses = lazy(() => import('./pages/AdminCourses'));
 const AdminYouTube = lazy(() => import('./pages/AdminYouTube'));
@@ -38,7 +34,6 @@ const AdminContacts = lazy(() => import('./pages/AdminContacts'));
 const AdminInsights = lazy(() => import('./pages/AdminInsights'));
 const AdminUsers = lazy(() => import('./pages/AdminUsers'));
 const AdminPrograms = lazy(() => import('./pages/AdminPrograms'));
-const AdminPayments = lazy(() => import('./pages/AdminPayments'));
 const AdminCourseContent = lazy(() => import('./pages/AdminCourseContent'));
 const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'));
 const TermsOfService = lazy(() => import('./pages/TermsOfService'));
@@ -68,9 +63,11 @@ const App: React.FC = () => (
               <Suspense fallback={<RouteFallback />}>
                 <Routes>
                   <Route path="/" element={<Index />} />
-                  <Route path="/explore" element={<Explore />} />
                   <Route path="/library" element={<Library />} />
-                  <Route path="/search" element={<Search />} />
+                  <Route path="/explore" element={<Navigate to="/courses" replace />} />
+                  <Route path="/search" element={<Navigate to="/library" replace />} />
+                  <Route path="/donate" element={<Navigate to="/" replace />} />
+                  <Route path="/admin/payments" element={<Navigate to="/admin" replace />} />
                   <Route path="/about" element={<About />} />
                   <Route path="/blog" element={<Blog />} />
                   <Route path="/blog/:slug" element={<BlogPost />} />
@@ -81,7 +78,6 @@ const App: React.FC = () => (
                   <Route path="/course/:courseId" element={<CourseDetail />} />
                   <Route path="/contact" element={<Contact />} />
                   <Route path="/partnership" element={<PartnershipForm />} />
-                  <Route path="/donate" element={<Donation />} />
                   <Route path="/login" element={<Login />} />
                   <Route path="/signup" element={<Signup />} />
                   <Route path="/privacy" element={<PrivacyPolicy />} />
@@ -100,7 +96,6 @@ const App: React.FC = () => (
                   <Route path="/admin/insights" element={<AdminLayout allowedRoles={['super_admin', 'analytics_viewer']}><AdminInsights /></AdminLayout>} />
                   <Route path="/admin/users" element={<AdminLayout allowedRoles={['super_admin']}><AdminUsers /></AdminLayout>} />
                   <Route path="/admin/programs" element={<AdminLayout allowedRoles={['super_admin', 'content_editor']}><AdminPrograms /></AdminLayout>} />
-                  <Route path="/admin/payments" element={<AdminLayout allowedRoles={['super_admin']}><AdminPayments /></AdminLayout>} />
                   <Route path="/admin/courses/:courseId/content" element={<AdminLayout allowedRoles={['super_admin', 'content_editor']}><AdminCourseContent /></AdminLayout>} />
                   <Route path="*" element={<NotFound />} />
                 </Routes>

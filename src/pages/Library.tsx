@@ -1,4 +1,5 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
@@ -8,7 +9,9 @@ import { fetchLibraryItems, searchLibrary } from '@/lib/library';
 import { Search, SlidersHorizontal, BookOpen } from 'lucide-react';
 
 const Library: React.FC = () => {
-  const [query, setQuery] = useState('');
+  const [searchParams] = useSearchParams();
+  const [query, setQuery] = useState(searchParams.get('search') ?? '');
+  useEffect(() => setQuery(searchParams.get('search') ?? ''), [searchParams]);
   const [type, setType] = useState<'All' | 'Article' | 'Course'>('All');
   const { data: items = [], isLoading, isError, refetch } = useQuery({
     queryKey: ['public-library'],
@@ -29,12 +32,12 @@ const Library: React.FC = () => {
       />
       <Navbar />
       <main className="flex-1">
-        <section className="border-b border-[#E5E2DB] bg-[#F4F1EA] py-14 md:py-20">
+        <section className="border-b border-[#E5E2DB] bg-[#F5F4F0] py-14 md:py-20">
           <div className="container mx-auto max-w-7xl px-5 sm:px-8"><div className="grid gap-8 md:grid-cols-[1fr_.8fr] md:items-end">
-            <div><p className="text-[11px] font-bold uppercase tracking-[.2em] text-[#5865E8]">The library</p><h1 className="mt-4 max-w-3xl font-heading text-5xl font-extrabold leading-[.98] tracking-[-.07em] text-[#171B2A] md:text-7xl">Find the<br/>explanation.</h1><p className="mt-5 max-w-lg text-base leading-7 text-[#707785]">A growing collection of learning resources. Search by topic, subject or question.</p></div>
+            <div><p className="text-[11px] font-bold uppercase tracking-[.2em] text-[#7375D8]">The library</p><h1 className="mt-4 max-w-3xl font-heading text-5xl font-extrabold leading-[.98] tracking-[-.07em] text-[#171B2A] md:text-7xl">Find the<br/>explanation.</h1><p className="mt-5 max-w-lg text-base leading-7 text-[#707785]">A growing collection of learning resources. Search by topic, subject or question.</p></div>
             <div className="md:justify-self-end md:w-full md:max-w-xl"><div className="flex flex-col gap-2 rounded-[18px] border border-[#E5E2DB] bg-white p-2 shadow-[0_14px_38px_rgba(23,27,42,.05)] sm:flex-row">
               <label className="flex min-h-12 flex-1 items-center gap-3 px-3"><Search className="h-5 w-5 shrink-0 text-[#777D8A]" aria-hidden="true"/><span className="sr-only">Search the library</span><input value={query} onChange={(event)=>setQuery(event.target.value)} placeholder="Search topics, subjects or questions" className="w-full bg-transparent text-sm text-[#171B2A] outline-none placeholder:text-[#969AA3]"/></label>
-              <div className="flex items-center gap-2 rounded-xl bg-[#F4F1EA] px-3"><SlidersHorizontal className="h-4 w-4 text-[#777D8A]" aria-hidden="true"/><label htmlFor="library-type" className="sr-only">Filter by resource type</label><select id="library-type" value={type} onChange={(event)=>setType(event.target.value as 'All'|'Article'|'Course')} className="min-h-12 bg-transparent pr-2 text-sm font-medium text-[#171B2A] outline-none"><option value="All">All resources</option><option value="Article">Articles</option><option value="Course">Courses</option></select></div>
+              <div className="flex items-center gap-2 rounded-xl bg-[#F5F4F0] px-3"><SlidersHorizontal className="h-4 w-4 text-[#777D8A]" aria-hidden="true"/><label htmlFor="library-type" className="sr-only">Filter by resource type</label><select id="library-type" value={type} onChange={(event)=>setType(event.target.value as 'All'|'Article'|'Course')} className="min-h-12 bg-transparent pr-2 text-sm font-medium text-[#171B2A] outline-none"><option value="All">All resources</option><option value="Article">Articles</option><option value="Course">Courses</option></select></div>
             </div></div>
           </div></div>
         </section>

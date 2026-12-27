@@ -84,20 +84,6 @@ export const useAdminStats = (isAdmin: boolean = false) => {
     },
   });
 
-  // Fetch payment/purchase data for revenue
-  const purchasesQuery = useQuery({
-    queryKey: ['purchase-stats'],
-    queryFn: async () => {
-      const { count, error } = await supabase
-        .from('course_purchases')
-        .select('*', { count: 'exact', head: true })
-        .eq('payment_status', 'completed');
-      if (error) return 0;
-      return count || 0;
-    },
-    enabled: isAdmin,
-  });
-
   // Fetch team members count
   const teamQuery = useQuery({
     queryKey: ['team-count'],
@@ -129,7 +115,6 @@ export const useAdminStats = (isAdmin: boolean = false) => {
     registrationsQuery,
     studentsQuery,
     enrollmentQuery,
-    purchasesQuery,
     teamQuery,
     testimonialsQuery,
     totalStudents: studentsQuery.data || 0,
@@ -137,7 +122,6 @@ export const useAdminStats = (isAdmin: boolean = false) => {
     totalBlogs: blogsQuery.data || 0,
     totalContacts: contactsQuery.data || 0,
     totalRegistrations: registrationsQuery.data || 0,
-    totalPurchases: purchasesQuery.data || 0,
     totalTeamMembers: teamQuery.data || 0,
     totalTestimonials: testimonialsQuery.data || 0,
     courseEnrollmentData: enrollmentQuery.data || [],

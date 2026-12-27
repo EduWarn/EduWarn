@@ -320,7 +320,6 @@ export type Database = {
           created_at: string
           duration_minutes: number | null
           id: string
-          is_free_preview: boolean
           module_id: string
           sort_order: number
           title: string
@@ -330,7 +329,6 @@ export type Database = {
           created_at?: string
           duration_minutes?: number | null
           id?: string
-          is_free_preview?: boolean
           module_id: string
           sort_order?: number
           title: string
@@ -340,7 +338,6 @@ export type Database = {
           created_at?: string
           duration_minutes?: number | null
           id?: string
-          is_free_preview?: boolean
           module_id?: string
           sort_order?: number
           title?: string
@@ -394,41 +391,15 @@ export type Database = {
           },
         ]
       }
-      course_purchases: {
-        Row: {
-          course_id: string
-          id: string
-          payment_status: string
-          purchased_at: string | null
-          user_id: string
-        }
-        Insert: {
-          course_id: string
-          id?: string
-          payment_status?: string
-          purchased_at?: string | null
-          user_id: string
-        }
-        Update: {
-          course_id?: string
-          id?: string
-          payment_status?: string
-          purchased_at?: string | null
-          user_id?: string
-        }
-        Relationships: []
-      }
       courses: {
         Row: {
           created_at: string
           description: string
-          discount_price: number | null
           duration: string | null
           id: string
           image_url: string | null
           instructor: string | null
           level: string | null
-          price: number
           published: boolean
           rating: number | null
           seats_left: number | null
@@ -440,13 +411,11 @@ export type Database = {
         Insert: {
           created_at?: string
           description: string
-          discount_price?: number | null
           duration?: string | null
           id?: string
           image_url?: string | null
           instructor?: string | null
           level?: string | null
-          price?: number
           published?: boolean
           rating?: number | null
           seats_left?: number | null
@@ -458,13 +427,11 @@ export type Database = {
         Update: {
           created_at?: string
           description?: string
-          discount_price?: number | null
           duration?: string | null
           id?: string
           image_url?: string | null
           instructor?: string | null
           level?: string | null
-          price?: number
           published?: boolean
           rating?: number | null
           seats_left?: number | null
@@ -568,45 +535,6 @@ export type Database = {
           title?: string | null
           updated_at?: string
           updated_by?: string | null
-        }
-        Relationships: []
-      }
-      payment_verifications: {
-        Row: {
-          course_id: string
-          created_at: string
-          id: string
-          payment_method: string
-          rejection_reason: string | null
-          screenshot_url: string | null
-          status: string
-          transaction_id: string
-          updated_at: string
-          user_id: string
-        }
-        Insert: {
-          course_id: string
-          created_at?: string
-          id?: string
-          payment_method: string
-          rejection_reason?: string | null
-          screenshot_url?: string | null
-          status?: string
-          transaction_id: string
-          updated_at?: string
-          user_id: string
-        }
-        Update: {
-          course_id?: string
-          created_at?: string
-          id?: string
-          payment_method?: string
-          rejection_reason?: string | null
-          screenshot_url?: string | null
-          status?: string
-          transaction_id?: string
-          updated_at?: string
-          user_id?: string
         }
         Relationships: []
       }
@@ -833,7 +761,6 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      approve_payment: { Args: { p_verification_id: string }; Returns: Json }
       get_user_role: { Args: { user_id: string }; Returns: string }
       insert_contact: {
         Args: {
@@ -848,10 +775,6 @@ export type Database = {
       }
       is_admin: { Args: { user_id: string }; Returns: boolean }
       is_super_admin: { Args: { user_id: string }; Returns: boolean }
-      reject_payment: {
-        Args: { p_reason?: string; p_verification_id: string }
-        Returns: Json
-      }
     }
     Enums: {
       [_ in never]: never
