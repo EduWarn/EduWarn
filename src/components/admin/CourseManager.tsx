@@ -17,7 +17,6 @@ const CourseManager = () => {
   const [formData, setFormData] = useState<Partial<Course>>({
     title: '',
     description: '',
-    duration: '',
     level: '',
     instructor: '',
     image_url: '',
@@ -70,7 +69,6 @@ const CourseManager = () => {
         title: formData.title!,
         description: formData.description!,
         image_url: formData.image_url,
-        duration: formData.duration,
         level: formData.level,
         instructor: formData.instructor,
         published: formData.published || false
@@ -170,8 +168,7 @@ const CourseManager = () => {
                             <div>
                               <p className="font-medium">{course.title}</p>
                               <p className="text-sm text-gray-500 truncate max-w-xs">
-                                {course.duration && `${course.duration} • `}
-                                {course.level || 'No level specified'}
+                                                                {course.level || 'No level specified'}
                               </p>
                             </div>
                           </TableCell>
@@ -236,17 +233,7 @@ const CourseManager = () => {
                   </div>
                 </div>
                 
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                  <div className="space-y-2">
-                    <label className="text-sm font-medium">Duration</label>
-                    <Input
-                      name="duration"
-                      value={formData.duration || ''}
-                      onChange={handleInputChange}
-                      placeholder="e.g. 6 weeks"
-                    />
-                  </div>
-                  
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="space-y-2">
                     <label className="text-sm font-medium">Difficulty Level</label>
                     <Input

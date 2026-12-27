@@ -104,11 +104,6 @@ const CourseDetail: React.FC = () => {
           <p className="text-lg max-w-3xl mb-6 opacity-90">{course.description}</p>
 
           <div className="flex flex-wrap items-center gap-3 mb-6">
-            {course.duration && (
-              <div className="flex items-center bg-primary-foreground/10 rounded-full px-4 py-1.5">
-                <Clock size={16} className="mr-2" /><span>{course.duration}</span>
-              </div>
-            )}
             {typeof course.students_count === 'number' && course.students_count > 0 && (
               <div className="flex items-center bg-primary-foreground/10 rounded-full px-4 py-1.5">
                 <Users size={16} className="mr-2" /><span>{course.students_count} learners</span>
@@ -166,10 +161,6 @@ const CourseDetail: React.FC = () => {
                 <div className="flex justify-between">
                   <span className="text-muted-foreground">Subject</span>
                   <span className="font-medium">{course.subject || 'General'}</span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-muted-foreground">Duration</span>
-                  <span className="font-medium">{course.duration || 'Self-paced'}</span>
                 </div>
               </div>
             </div>

@@ -16,7 +16,6 @@ export interface Course {
   title: string;
   description: string;
   image_url?: string;
-  duration?: string;
   level?: string;
   instructor?: string;
   subject?: string | null;
