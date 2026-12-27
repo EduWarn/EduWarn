@@ -7,6 +7,7 @@ import Hero from '@/components/Hero';
 import Footer from '@/components/Footer';
 import SEO from '@/components/SEO';
 import LibraryItemCard from '@/components/LibraryItemCard';
+import YouTubeShowcase from '@/components/YouTubeShowcase';
 import { fetchLibraryItems } from '@/lib/library';
 
 const areas = [
@@ -100,6 +101,8 @@ const Index: React.FC = () => {
             )}
           </div>
         </section>
+
+        <YouTubeShowcase />
 
         <section className="bg-[#E9E8F5] py-16 md:py-20">
           <div className="container mx-auto flex max-w-7xl flex-col justify-between gap-8 px-5 sm:px-8 md:flex-row md:items-center">
