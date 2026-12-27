@@ -28,7 +28,7 @@ const Navbar: React.FC = () => {
   };
 
   return (
-    <header className={'sticky top-0 z-50 border-b border-white/10 bg-[#142F70] text-white transition-shadow '+(scrolled?'shadow-[0_8px_28px_rgba(5,12,30,.28)]':'')}>
+    <header className={'sticky top-0 z-50 border-b border-white/10 bg-[#171B2A] text-white transition-shadow '+(scrolled?'shadow-[0_8px_28px_rgba(5,12,30,.28)]':'')}>
       <nav aria-label="Main navigation" className="container mx-auto flex min-h-[76px] max-w-7xl items-center justify-between gap-5 px-4 sm:px-8">
         <Link to="/" className="flex shrink-0 items-center gap-3" aria-label="EduWarn home">
           <span className="font-heading text-[25px] font-extrabold tracking-[-.05em] text-white">EduWarn</span>
@@ -39,7 +39,7 @@ const Navbar: React.FC = () => {
           {isMenuOpen?<X size={22}/>:<Menu size={22}/>}
         </button>
       </nav>
-      {isMenuOpen&&<div id="mobile-navigation" className="border-t border-white/10 bg-[#142F70] px-4 pb-5 pt-3 lg:hidden">
+      {isMenuOpen&&<div id="mobile-navigation" className="border-t border-white/10 bg-[#171B2A] px-4 pb-5 pt-3 lg:hidden">
         <MobileNavigation isMenuOpen={isMenuOpen} onNavigate={handleNavigation}/>
         <div className="mt-3 border-t border-white/10 pt-4"><AuthButtons user={user} onNavigate={handleNavigation} onLogout={handleLogout} mobile/></div>
       </div>}
