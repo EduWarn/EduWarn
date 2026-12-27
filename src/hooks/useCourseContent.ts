@@ -7,9 +7,8 @@ export interface CourseLesson {
   module_id: string;
   title: string;
   duration_minutes: number | null;
-  is_free_preview: boolean;
   sort_order: number;
-  // Sensitive fields — only present when caller is entitled (via useLessonDetail)
+  // Lesson content is fetched separately from the lesson metadata.
   content?: string | null;
   video_url?: string | null;
   attachment_url?: string | null;
@@ -39,7 +38,7 @@ export const useCourseContent = (courseId?: string) => {
       const moduleIds = modules.map((m: any) => m.id);
       const { data: lessons, error: le } = await supabase
         .from('course_lessons')
-        .select('id, module_id, title, duration_minutes, is_free_preview, sort_order')
+        .select('id, module_id, title, duration_minutes, sort_order')
         .in('module_id', moduleIds)
         .order('sort_order', { ascending: true });
       if (le) throw le;
@@ -51,7 +50,7 @@ export const useCourseContent = (courseId?: string) => {
   });
 };
 
-// Fetch full lesson content — RLS on course_lesson_content enforces entitlement
+// Fetch full lesson content for published courses; RLS controls public read access.
 export const useLessonDetail = (lessonId?: string, enabled = true) => {
   return useQuery({
     queryKey: ['lesson-detail', lessonId],
@@ -120,7 +119,6 @@ export const useSaveLesson = () => {
             title: upd.title,
             module_id: upd.module_id,
             duration_minutes: upd.duration_minutes ?? null,
-            is_free_preview: upd.is_free_preview ?? false,
             sort_order: upd.sort_order ?? 0,
           })
           .eq('id', lessonId);
@@ -132,7 +130,6 @@ export const useSaveLesson = () => {
             title: meta.title,
             module_id: meta.module_id,
             duration_minutes: meta.duration_minutes ?? null,
-            is_free_preview: meta.is_free_preview ?? false,
             sort_order: meta.sort_order ?? 0,
           })
           .select('id')

@@ -11,7 +11,6 @@ import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '@/components/ui/dialog';
-import { Switch } from '@/components/ui/switch';
 import { Skeleton } from '@/components/ui/skeleton';
 import { ArrowLeft, Plus, Pencil, Trash2 } from 'lucide-react';
 
@@ -60,7 +59,7 @@ const AdminCourseContent = () => {
         <Link to="/admin/courses"><Button variant="ghost" size="sm"><ArrowLeft className="w-4 h-4 mr-1" /> Courses</Button></Link>
         <div>
           <h1 className="text-2xl font-bold text-primary">{course?.title || 'Course'} — Curriculum</h1>
-          <p className="text-muted-foreground text-sm">Add modules and lessons students will access after purchase.</p>
+          <p className="text-muted-foreground text-sm">Add modules and lessons students can access on the published course page.</p>
         </div>
       </div>
 
@@ -89,7 +88,7 @@ const AdminCourseContent = () => {
               {m.lessons.map((l) => (
                 <div key={l.id} className="flex items-center justify-between p-3 rounded-md border bg-card">
                   <div className="min-w-0">
-                    <div className="font-medium truncate">{l.title} {l.is_free_preview && <span className="text-xs text-primary">(Free preview)</span>}</div>
+                    <div className="font-medium truncate">{l.title}</div>
                     <div className="text-xs text-muted-foreground truncate">{l.duration_minutes ? `${l.duration_minutes} min` : 'No duration set'}</div>
                   </div>
                   <div className="flex gap-1 ml-3">
@@ -102,7 +101,7 @@ const AdminCourseContent = () => {
               ))}
               {!m.lessons.length && <p className="text-sm text-muted-foreground italic">No lessons yet.</p>}
             </div>
-            <Button size="sm" variant="outline" onClick={() => setLessonForm({ module_id: m.id, title: '', video_url: '', content: '', is_free_preview: false, sort_order: m.lessons.length })}>
+            <Button size="sm" variant="outline" onClick={() => setLessonForm({ module_id: m.id, title: '', video_url: '', content: '', sort_order: m.lessons.length })}>
               <Plus className="w-4 h-4 mr-1" /> Add Lesson
             </Button>
           </CardContent>
@@ -172,10 +171,6 @@ const AdminCourseContent = () => {
                   <Label>Duration (min)</Label>
                   <Input type="number" value={lessonForm.duration_minutes ?? ''} onChange={(e) => setLessonForm({ ...lessonForm, duration_minutes: e.target.value ? Number(e.target.value) : null })} />
                 </div>
-              </div>
-              <div className="flex items-center gap-2">
-                <Switch checked={!!lessonForm.is_free_preview} onCheckedChange={(v) => setLessonForm({ ...lessonForm, is_free_preview: v })} />
-                <Label>Free preview (visible without purchase)</Label>
               </div>
             </div>
           )}
