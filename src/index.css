@@ -4,36 +4,36 @@
 
 @layer base {
   :root {
-    --background: 60 20% 97%;
-    --foreground: 220 42% 17%;
-    --primary: 220 69% 27%;
+    --background: 40 24% 94%;
+    --foreground: 225 20% 13%;
+    --primary: 237 75% 63%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 145 74% 29%;
+    --secondary: 158 29% 63%;
     --secondary-foreground: 0 0% 100%;
-    --accent: 352 84% 42%;
+    --accent: 17 66% 62%;
     --accent-foreground: 0 0% 100%;
     --card: 0 0% 100%;
     --card-foreground: 222 36% 16%;
     --popover: 0 0% 100%;
     --popover-foreground: 222 36% 16%;
-    --muted: 220 22% 94%;
-    --muted-foreground: 218 16% 42%;
+    --muted: 40 16% 91%;
+    --muted-foreground: 222 9% 46%;
     --destructive: 0 68% 48%;
     --destructive-foreground: 0 0% 100%;
-    --border: 220 15% 87%;
-    --input: 220 15% 87%;
-    --ring: 220 72% 52%;
+    --border: 40 12% 87%;
+    --input: 40 12% 87%;
+    --ring: 237 75% 63%;
     --radius: 1rem;
   }
 
   .dark {
-    --background: 220 44% 8%;
+    --background: 225 20% 9%;
     --foreground: 60 20% 97%;
-    --primary: 220 69% 27%;
+    --primary: 237 75% 63%;
     --primary-foreground: 42 27% 96%;
-    --secondary: 145 74% 34%;
+    --secondary: 158 29% 63%;
     --secondary-foreground: 225 38% 9%;
-    --accent: 352 84% 48%;
+    --accent: 17 66% 62%;
     --accent-foreground: 0 0% 100%;
     --card: 220 38% 13%;
     --card-foreground: 42 27% 96%;
@@ -45,7 +45,7 @@
     --destructive-foreground: 0 0% 100%;
     --border: 220 22% 24%;
     --input: 220 22% 24%;
-    --ring: 224 78% 70%;
+    --ring: 237 75% 72%;
   }
 }
 
@@ -53,7 +53,7 @@
   * { @apply border-border; }
   html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
   body { @apply bg-background font-sans text-foreground antialiased; text-rendering: optimizeLegibility; }
-  ::selection { background: rgba(200,16,46,.18); color: #17233e; }
+  ::selection { background: rgba(88,101,232,.18); color: #171b2a; }
   h1,h2,h3,h4,h5,h6 { @apply font-heading font-semibold tracking-tight text-foreground; }
   button,a,input,select,textarea { @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2; }
   img,video,canvas,svg { max-width: 100%; }
@@ -70,3 +70,11 @@
 @media (prefers-reduced-motion: reduce) {
   *,*::before,*::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
 }
+
+/* EduWarn dimensional art direction */
+@keyframes ew-float { 0%,100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-13px) rotate(1deg); } }
+@keyframes ew-orbit { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.ew-float { animation: ew-float 7s ease-in-out infinite; }
+.ew-float-slow { animation: ew-float 9s ease-in-out -2s infinite; }
+.ew-orbit { animation: ew-orbit 28s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .ew-float,.ew-float-slow,.ew-orbit { animation:none !important; } }
