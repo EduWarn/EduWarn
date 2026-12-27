@@ -60,9 +60,9 @@ const Blog = () => {
       />
       <Navbar />
       
-      <div className="relative isolate overflow-hidden bg-[#142F70] py-14 text-white md:py-20"><div className="absolute -right-16 -top-20 -z-0 h-72 w-72 rounded-full border-[48px] border-[#148A45]/20"/>
+      <div className="relative isolate overflow-hidden bg-[#171B2A] py-14 text-white md:py-20"><div className="absolute -right-16 -top-20 -z-0 h-72 w-72 rounded-full border-[48px] border-[#83BFAE]/20"/>
         <div className="container mx-auto px-4">
-          <p className="text-[11px] font-bold uppercase tracking-[.2em] text-[#D4DDF3]">Articles & ideas</p><h1 className="mt-4 max-w-3xl font-heading text-4xl font-extrabold tracking-[-.05em] text-white md:text-6xl">Thoughts that open<br/><span className="text-[#F4C95D]">new ways of seeing.</span></h1>
+          <p className="text-[11px] font-bold uppercase tracking-[.2em] text-[#C8CBD8]">Articles & ideas</p><h1 className="mt-4 max-w-3xl font-heading text-4xl font-extrabold tracking-[-.05em] text-white md:text-6xl">Thoughts that open<br/><span className="text-[#D8C49A]">new ways of seeing.</span></h1>
           <p className="text-lg max-w-2xl">
             Explore perspectives, explanations and ideas that help connect knowledge to learning and everyday life.
           </p>
