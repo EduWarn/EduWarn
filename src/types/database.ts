@@ -53,15 +53,6 @@ export interface Contact {
   created_at: string;
 }
 
-export interface Registration {
-  id: string;
-  full_name: string;
-  email: string;
-  phone: string;
-  grade: string;
-  created_at: string;
-}
-
 export interface Tutor {
   id: number;
   name: string;

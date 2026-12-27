@@ -10,75 +10,28 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "13.0.4"
+    PostgrestVersion: "14.5"
   }
   public: {
     Tables: {
-      about_partner_content: {
-        Row: {
-          content: Json
-          id: string
-          title: string | null
-          updated_at: string
-          updated_by: string | null
-        }
-        Insert: {
-          content?: Json
-          id?: string
-          title?: string | null
-          updated_at?: string
-          updated_by?: string | null
-        }
-        Update: {
-          content?: Json
-          id?: string
-          title?: string | null
-          updated_at?: string
-          updated_by?: string | null
-        }
-        Relationships: []
-      }
       about_story_content: {
         Row: {
-          content: Json
+          content: NonNullable<Json>
           id: string
           title: string | null
           updated_at: string
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
-          content?: Json
+          content?: NonNullable<Json>
           id?: string
           title?: string | null
           updated_at?: string
           updated_by?: string | null
         }
         Update: {
-          content?: Json
-          id?: string
-          title?: string | null
-          updated_at?: string
-          updated_by?: string | null
-        }
-        Relationships: []
-      }
-      about_values_content: {
-        Row: {
-          content: Json
-          id: string
-          title: string | null
-          updated_at: string
-          updated_by: string | null
-        }
-        Insert: {
-          content?: Json
-          id?: string
-          title?: string | null
-          updated_at?: string
-          updated_by?: string | null
-        }
-        Update: {
-          content?: Json
+          content?: NonNullable<Json>
           id?: string
           title?: string | null
           updated_at?: string
@@ -93,10 +46,11 @@ export type Database = {
           role: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id: string
-          role: string
+          role?: string
           updated_at?: string
         }
         Update: {
@@ -122,6 +76,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           author_id: string
           content: string
@@ -154,21 +109,22 @@ export type Database = {
       }
       contact_info_content: {
         Row: {
-          content: Json
+          content: NonNullable<Json>
           id: string
           title: string | null
           updated_at: string
           updated_by: string | null
         }
+        ComputedFields: never
         Insert: {
-          content?: Json
+          content?: NonNullable<Json>
           id?: string
           title?: string | null
           updated_at?: string
           updated_by?: string | null
         }
         Update: {
-          content?: Json
+          content?: NonNullable<Json>
           id?: string
           title?: string | null
           updated_at?: string
@@ -187,6 +143,7 @@ export type Database = {
           subject: string
           whatsapp_opted_in: boolean
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -218,6 +175,7 @@ export type Database = {
           updated_at: string
           video_url: string | null
         }
+        ComputedFields: never
         Insert: {
           attachment_url?: string | null
           content?: string | null
@@ -244,77 +202,6 @@ export type Database = {
           },
         ]
       }
-      eduwarn_youtube_videos: {
-        Row: {
-          video_id: string
-          title: string
-          description: string
-          thumbnail_url: string | null
-          video_url: string
-          published_at: string | null
-          duration_seconds: number | null
-          tags: string[]
-          channel_id: string | null
-          channel_title: string | null
-          matched_lesson_id: string | null
-          mapping_status: string
-          mapping_score: number | null
-          mapping_reason: string | null
-          is_public: boolean
-          synced_at: string
-          created_at: string
-          updated_at: string
-        }
-        Insert: {
-          video_id: string
-          title: string
-          description?: string
-          thumbnail_url?: string | null
-          video_url: string
-          published_at?: string | null
-          duration_seconds?: number | null
-          tags?: string[]
-          channel_id?: string | null
-          channel_title?: string | null
-          matched_lesson_id?: string | null
-          mapping_status?: string
-          mapping_score?: number | null
-          mapping_reason?: string | null
-          is_public?: boolean
-          synced_at?: string
-          created_at?: string
-          updated_at?: string
-        }
-        Update: {
-          video_id?: string
-          title?: string
-          description?: string
-          thumbnail_url?: string | null
-          video_url?: string
-          published_at?: string | null
-          duration_seconds?: number | null
-          tags?: string[]
-          channel_id?: string | null
-          channel_title?: string | null
-          matched_lesson_id?: string | null
-          mapping_status?: string
-          mapping_score?: number | null
-          mapping_reason?: string | null
-          is_public?: boolean
-          synced_at?: string
-          created_at?: string
-          updated_at?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "eduwarn_youtube_videos_matched_lesson_id_fkey"
-            columns: ["matched_lesson_id"]
-            isOneToOne: false
-            referencedRelation: "course_lessons"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
       course_lessons: {
         Row: {
           created_at: string
@@ -325,6 +212,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           duration_minutes?: number | null
@@ -363,6 +251,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           course_id: string
           created_at?: string
@@ -395,7 +284,6 @@ export type Database = {
         Row: {
           created_at: string
           description: string
-          duration: string | null
           id: string
           image_url: string | null
           instructor: string | null
@@ -408,10 +296,10 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description: string
-          duration?: string | null
           id?: string
           image_url?: string | null
           instructor?: string | null
@@ -427,7 +315,6 @@ export type Database = {
         Update: {
           created_at?: string
           description?: string
-          duration?: string | null
           id?: string
           image_url?: string | null
           instructor?: string | null
@@ -442,101 +329,77 @@ export type Database = {
         }
         Relationships: []
       }
-      cta_content: {
+      eduwarn_youtube_videos: {
         Row: {
-          content: Json
-          id: string
-          title: string | null
+          channel_id: string | null
+          channel_title: string | null
+          created_at: string
+          description: string
+          duration_seconds: number | null
+          is_public: boolean
+          mapping_reason: string | null
+          mapping_score: number | null
+          mapping_status: string
+          matched_lesson_id: string | null
+          published_at: string | null
+          synced_at: string
+          tags: string[]
+          thumbnail_url: string | null
+          title: string
           updated_at: string
-          updated_by: string | null
+          video_id: string
+          video_url: string
         }
+        ComputedFields: never
         Insert: {
-          content?: Json
-          id?: string
-          title?: string | null
+          channel_id?: string | null
+          channel_title?: string | null
+          created_at?: string
+          description?: string
+          duration_seconds?: number | null
+          is_public?: boolean
+          mapping_reason?: string | null
+          mapping_score?: number | null
+          mapping_status?: string
+          matched_lesson_id?: string | null
+          published_at?: string | null
+          synced_at?: string
+          tags?: string[]
+          thumbnail_url?: string | null
+          title: string
           updated_at?: string
-          updated_by?: string | null
+          video_id: string
+          video_url: string
         }
         Update: {
-          content?: Json
-          id?: string
-          title?: string | null
+          channel_id?: string | null
+          channel_title?: string | null
+          created_at?: string
+          description?: string
+          duration_seconds?: number | null
+          is_public?: boolean
+          mapping_reason?: string | null
+          mapping_score?: number | null
+          mapping_status?: string
+          matched_lesson_id?: string | null
+          published_at?: string | null
+          synced_at?: string
+          tags?: string[]
+          thumbnail_url?: string | null
+          title?: string
           updated_at?: string
-          updated_by?: string | null
+          video_id?: string
+          video_url?: string
         }
-        Relationships: []
-      }
-      features_content: {
-        Row: {
-          content: Json
-          id: string
-          title: string | null
-          updated_at: string
-          updated_by: string | null
-        }
-        Insert: {
-          content?: Json
-          id?: string
-          title?: string | null
-          updated_at?: string
-          updated_by?: string | null
-        }
-        Update: {
-          content?: Json
-          id?: string
-          title?: string | null
-          updated_at?: string
-          updated_by?: string | null
-        }
-        Relationships: []
-      }
-      hero_content: {
-        Row: {
-          content: Json
-          id: string
-          title: string | null
-          updated_at: string
-          updated_by: string | null
-        }
-        Insert: {
-          content?: Json
-          id?: string
-          title?: string | null
-          updated_at?: string
-          updated_by?: string | null
-        }
-        Update: {
-          content?: Json
-          id?: string
-          title?: string | null
-          updated_at?: string
-          updated_by?: string | null
-        }
-        Relationships: []
-      }
-      partner_section_content: {
-        Row: {
-          content: Json
-          id: string
-          title: string | null
-          updated_at: string
-          updated_by: string | null
-        }
-        Insert: {
-          content?: Json
-          id?: string
-          title?: string | null
-          updated_at?: string
-          updated_by?: string | null
-        }
-        Update: {
-          content?: Json
-          id?: string
-          title?: string | null
-          updated_at?: string
-          updated_by?: string | null
-        }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "eduwarn_youtube_videos_matched_lesson_id_fkey"
+            columns: ["matched_lesson_id"]
+            isOneToOne: false
+            referencedRelation: "course_lessons"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       programs: {
         Row: {
@@ -554,6 +417,7 @@ export type Database = {
           type: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           date?: string | null
@@ -586,89 +450,6 @@ export type Database = {
         }
         Relationships: []
       }
-      registrations: {
-        Row: {
-          created_at: string
-          email: string
-          full_name: string
-          grade: string
-          id: string
-          phone: string
-        }
-        Insert: {
-          created_at?: string
-          email: string
-          full_name: string
-          grade: string
-          id?: string
-          phone: string
-        }
-        Update: {
-          created_at?: string
-          email?: string
-          full_name?: string
-          grade?: string
-          id?: string
-          phone?: string
-        }
-        Relationships: []
-      }
-      social_links_content: {
-        Row: {
-          content: Json
-          id: string
-          title: string | null
-          updated_at: string
-          updated_by: string | null
-        }
-        Insert: {
-          content?: Json
-          id?: string
-          title?: string | null
-          updated_at?: string
-          updated_by?: string | null
-        }
-        Update: {
-          content?: Json
-          id?: string
-          title?: string | null
-          updated_at?: string
-          updated_by?: string | null
-        }
-        Relationships: []
-      }
-      team_member_contacts: {
-        Row: {
-          created_at: string
-          email: string | null
-          phone: string | null
-          team_member_id: string
-          updated_at: string
-        }
-        Insert: {
-          created_at?: string
-          email?: string | null
-          phone?: string | null
-          team_member_id: string
-          updated_at?: string
-        }
-        Update: {
-          created_at?: string
-          email?: string | null
-          phone?: string | null
-          team_member_id?: string
-          updated_at?: string
-        }
-        Relationships: [
-          {
-            foreignKeyName: "team_member_contacts_team_member_id_fkey"
-            columns: ["team_member_id"]
-            isOneToOne: true
-            referencedRelation: "team_members"
-            referencedColumns: ["id"]
-          },
-        ]
-      }
       team_members: {
         Row: {
           about: string | null
@@ -677,6 +458,7 @@ export type Database = {
           education: string | null
           id: string
           image_url: string | null
+          member_type: Database["public"]["Enums"]["member_type_enum"]
           name: string
           published: boolean
           rating: number | null
@@ -686,6 +468,7 @@ export type Database = {
           website: string | null
           whatsapp: string | null
         }
+        ComputedFields: never
         Insert: {
           about?: string | null
           created_at?: string
@@ -693,6 +476,7 @@ export type Database = {
           education?: string | null
           id?: string
           image_url?: string | null
+          member_type?: Database["public"]["Enums"]["member_type_enum"]
           name: string
           published?: boolean
           rating?: number | null
@@ -709,6 +493,7 @@ export type Database = {
           education?: string | null
           id?: string
           image_url?: string | null
+          member_type?: Database["public"]["Enums"]["member_type_enum"]
           name?: string
           published?: boolean
           rating?: number | null
@@ -717,42 +502,6 @@ export type Database = {
           updated_at?: string
           website?: string | null
           whatsapp?: string | null
-        }
-        Relationships: []
-      }
-      testimonials: {
-        Row: {
-          created_at: string
-          id: string
-          image_url: string | null
-          name: string
-          published: boolean
-          rating: number
-          role: string
-          text: string
-          updated_at: string
-        }
-        Insert: {
-          created_at?: string
-          id?: string
-          image_url?: string | null
-          name: string
-          published?: boolean
-          rating?: number
-          role: string
-          text: string
-          updated_at?: string
-        }
-        Update: {
-          created_at?: string
-          id?: string
-          image_url?: string | null
-          name?: string
-          published?: boolean
-          rating?: number
-          role?: string
-          text?: string
-          updated_at?: string
         }
         Relationships: []
       }
@@ -777,7 +526,7 @@ export type Database = {
       is_super_admin: { Args: { user_id: string }; Returns: boolean }
     }
     Enums: {
-      [_ in never]: never
+      member_type_enum: "tutor" | "team_member"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -793,12 +542,12 @@ export type Tables<
   DefaultSchemaTableNameOrOptions extends
     | keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
         DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])
-    : never = never,
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -822,11 +571,11 @@ export type TablesInsert<
   DefaultSchemaTableNameOrOptions extends
     | keyof DefaultSchema["Tables"]
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
-    : never = never,
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -847,11 +596,11 @@ export type TablesUpdate<
   DefaultSchemaTableNameOrOptions extends
     | keyof DefaultSchema["Tables"]
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
-    : never = never,
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -872,11 +621,11 @@ export type Enums<
   DefaultSchemaEnumNameOrOptions extends
     | keyof DefaultSchema["Enums"]
     | { schema: keyof DatabaseWithoutInternals },
-  EnumName extends DefaultSchemaEnumNameOrOptions extends {
+  EnumName extends (DefaultSchemaEnumNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"]
-    : never = never,
+    : never) = never,
 > = DefaultSchemaEnumNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -889,11 +638,11 @@ export type CompositeTypes<
   PublicCompositeTypeNameOrOptions extends
     | keyof DefaultSchema["CompositeTypes"]
     | { schema: keyof DatabaseWithoutInternals },
-  CompositeTypeName extends PublicCompositeTypeNameOrOptions extends {
+  CompositeTypeName extends (PublicCompositeTypeNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
     ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"]
-    : never = never,
+    : never) = never,
 > = PublicCompositeTypeNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
@@ -904,6 +653,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      member_type_enum: ["tutor", "team_member"],
+    },
   },
 } as const

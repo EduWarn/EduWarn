@@ -40,8 +40,8 @@ DROP POLICY IF EXISTS "Content editors manage EduWarn YouTube videos" ON public.
 CREATE POLICY "Content editors manage EduWarn YouTube videos"
 ON public.eduwarn_youtube_videos FOR ALL
 TO authenticated
-USING (public.has_admin_role(ARRAY['super_admin', 'content_editor']))
-WITH CHECK (public.has_admin_role(ARRAY['super_admin', 'content_editor']));
+USING (public.get_user_role(auth.uid()) IN ('super_admin', 'content_editor'))
+WITH CHECK (public.get_user_role(auth.uid()) IN ('super_admin', 'content_editor'));
 
 COMMENT ON TABLE public.eduwarn_youtube_videos IS
 'Automatically synchronised public videos from the official EduWarn YouTube channel, mapped to the most relevant course lesson when confidence is sufficient.';
