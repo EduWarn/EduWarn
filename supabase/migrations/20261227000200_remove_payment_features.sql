@@ -66,14 +66,6 @@ $$;
 DELETE FROM storage.objects WHERE bucket_id = 'payment-screenshots';
 DELETE FROM storage.buckets WHERE id = 'payment-screenshots';
 
-UPDATE public.site_content
-SET content = content - 'benefits'
-WHERE section_key = 'cta' AND content ? 'benefits';
-
-UPDATE public.site_content
-SET content = content - 'guarantee_title' - 'guarantee_description'
-WHERE section_key = 'features';
-
 UPDATE public.cta_content
 SET content = content - 'benefits'
 WHERE content ? 'benefits';
