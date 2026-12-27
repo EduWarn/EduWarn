@@ -3,6 +3,7 @@ import DOMPurify from 'dompurify';
 import { supabase } from '@/integrations/supabase/client';
 import { Skeleton } from '@/components/ui/skeleton';
 import { ArrowRight, BookOpen, ExternalLink, FileText, PlayCircle } from 'lucide-react';
+import TopicVideos from '@/components/TopicVideos';
 
 type Module = { id: string; title: string; sort_order?: number };
 type Lesson = { id: string; module_id: string; title: string; sort_order?: number; duration_minutes?: number | null };
@@ -192,6 +193,7 @@ const CoursePlayer: React.FC<{ courseId: string }> = ({ courseId }) => {
               )}
 
               <div className="mt-6 space-y-4">
+                {activeLessonId && <TopicVideos lessonId={activeLessonId} />}
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
                     <h4 className="text-lg font-semibold text-foreground">{activeLesson?.title}</h4>
