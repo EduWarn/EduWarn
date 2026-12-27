@@ -244,6 +244,77 @@ export type Database = {
           },
         ]
       }
+      eduwarn_youtube_videos: {
+        Row: {
+          video_id: string
+          title: string
+          description: string
+          thumbnail_url: string | null
+          video_url: string
+          published_at: string | null
+          duration_seconds: number | null
+          tags: string[]
+          channel_id: string | null
+          channel_title: string | null
+          matched_lesson_id: string | null
+          mapping_status: string
+          mapping_score: number | null
+          mapping_reason: string | null
+          is_public: boolean
+          synced_at: string
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          video_id: string
+          title: string
+          description?: string
+          thumbnail_url?: string | null
+          video_url: string
+          published_at?: string | null
+          duration_seconds?: number | null
+          tags?: string[]
+          channel_id?: string | null
+          channel_title?: string | null
+          matched_lesson_id?: string | null
+          mapping_status?: string
+          mapping_score?: number | null
+          mapping_reason?: string | null
+          is_public?: boolean
+          synced_at?: string
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          video_id?: string
+          title?: string
+          description?: string
+          thumbnail_url?: string | null
+          video_url?: string
+          published_at?: string | null
+          duration_seconds?: number | null
+          tags?: string[]
+          channel_id?: string | null
+          channel_title?: string | null
+          matched_lesson_id?: string | null
+          mapping_status?: string
+          mapping_score?: number | null
+          mapping_reason?: string | null
+          is_public?: boolean
+          synced_at?: string
+          created_at?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "eduwarn_youtube_videos_matched_lesson_id_fkey"
+            columns: ["matched_lesson_id"]
+            isOneToOne: false
+            referencedRelation: "course_lessons"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       course_lessons: {
         Row: {
           created_at: string
