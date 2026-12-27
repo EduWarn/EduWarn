@@ -5,7 +5,7 @@ import Footer from '@/components/Footer';
 import SEO from '@/components/SEO';
 import LibraryItemCard from '@/components/LibraryItemCard';
 import { fetchLibraryItems, searchLibrary } from '@/lib/library';
-import { Search, SlidersHorizontal, BookOpen } from 'lucide-react';
+import { Search, SlidersHorizontal } from 'lucide-react';
 
 const Library: React.FC = () => {
   const [query, setQuery] = useState('');
