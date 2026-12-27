@@ -170,7 +170,7 @@ Deno.serve(async (req) => {
 
     const { data, error } = await admin.from('eduwarn_youtube_videos')
       .select('video_id,title,description,thumbnail_url,video_url,published_at,duration_seconds,tags,matched_lesson_id,mapping_status')
-      .eq('is_public', true).order('published_at', { ascending: false });
+      .eq('is_public', true).order('published_at', { ascending: false }).range(0, 9999);
     if (error) throw error;
     const videos = data ?? [];
     return json({
