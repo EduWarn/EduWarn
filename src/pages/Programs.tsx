@@ -24,14 +24,7 @@ const Programs: React.FC = () => {
       <Navbar />
 
       <main className="flex-1">
-        <section className="relative isolate overflow-hidden bg-[#171B2A] py-16 text-white md:py-20">
-          <div className="container mx-auto px-4 text-center">
-            <p className="text-[11px] font-bold uppercase tracking-[.2em] text-[#C8CBD8]">Programs & Events</p><h1 className="mt-4 font-heading text-4xl font-extrabold tracking-[-.05em] text-white md:text-6xl">Learning, out in<br/><span className="text-[#83BFAE]">the real world.</span></h1>
-            <p className="max-w-2xl mx-auto text-primary-foreground/90">
-              Workshops, learning events and community experiences that bring ideas into practice.
-            </p>
-          </div>
-        </section>
+        <section className="border-b border-[#E5E2DB] bg-[#F4F1EA] py-14 md:py-20"><div className="container mx-auto grid max-w-7xl items-end gap-8 px-5 sm:px-8 md:grid-cols-[1fr_.8fr]"><div><p className="text-[11px] font-bold uppercase tracking-[.2em] text-[#5865E8]">Programs & events</p><h1 className="mt-4 max-w-3xl font-heading text-5xl font-extrabold leading-[.98] tracking-[-.07em] text-[#171B2A] md:text-7xl">Learning,<br/>put into practice.</h1></div><p className="max-w-lg text-lg leading-8 text-[#707785] md:justify-self-end">Workshops, learning events and shared experiences that take ideas beyond the page.</p></div></section>
 
         <section className="py-16 bg-background">
           <div className="container mx-auto px-4">
