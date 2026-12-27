@@ -64,14 +64,12 @@ const Courses: React.FC = () => {
       />
       <Navbar />
 
-      <div className="relative isolate overflow-hidden bg-[#171B2A] py-14 text-white md:py-20"><div className="absolute -right-16 -top-20 -z-0 h-72 w-72 rounded-full border-[48px] border-[#5865E8]/15"/>
-        <div className="container mx-auto px-4">
-          <p className="text-[11px] font-bold uppercase tracking-[.2em] text-[#C8CBD8]">Courses</p><h1 className="mt-4 max-w-3xl font-heading text-4xl font-extrabold leading-tight tracking-[-.05em] text-white md:text-6xl">A path through the subject.<br/><span className="text-[#D8C49A]">Not just another playlist.</span></h1>
-          <p className="text-lg max-w-2xl">
-            Explore structured learning when you want a guided route through a subject. Start with the foundations and build from there.
-          </p>
+      <section className="border-b border-[#E5E2DB] bg-[#F4F1EA] py-14 md:py-20">
+        <div className="container mx-auto grid max-w-7xl items-end gap-8 px-5 sm:px-8 md:grid-cols-[1fr_.8fr]">
+          <div><p className="text-[11px] font-bold uppercase tracking-[.2em] text-[#5865E8]">Courses</p><h1 className="mt-4 max-w-3xl font-heading text-5xl font-extrabold leading-[.98] tracking-[-.07em] text-[#171B2A] md:text-7xl">Learn with<br/>a clear path.</h1></div>
+          <p className="max-w-lg text-lg leading-8 text-[#707785] md:justify-self-end">Structured learning for when you want a guided route through a subject. Start with the foundations and build from there.</p>
         </div>
-      </div>
+      </section>
 
       <main className="flex-grow py-12 bg-background">
         <div className="container mx-auto px-4">
