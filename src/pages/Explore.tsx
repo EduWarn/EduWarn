@@ -31,23 +31,10 @@ const Explore: React.FC = () => {
       />
       <Navbar />
       <main className="flex-1">
-        <section className="relative isolate overflow-hidden bg-[#171B2A] py-16 text-white md:py-24">
-          <div className="absolute -right-20 -top-24 -z-0 h-80 w-80 rounded-full border-[55px] border-[#5865E8]/15"/>
-          <div className="absolute bottom-[-120px] right-[18%] -z-0 h-72 w-72 rounded-full bg-[#83BFAE]/20 blur-3xl"/>
-          <div className="container relative z-10 mx-auto grid max-w-7xl items-center gap-8 px-5 sm:px-8 md:grid-cols-[1fr_auto]">
-            <div>
-              <p className="text-[11px] font-bold uppercase tracking-[.2em] text-[#C8CBD8]">Explore EduWarn</p>
-              <h1 className="mt-4 max-w-3xl font-heading text-4xl font-extrabold leading-[1.04] tracking-[-.05em] md:text-6xl">Follow the question.<br/><span className="text-[#D8C49A]">Find the connection.</span></h1>
-              <p className="mt-5 max-w-xl text-base leading-7 text-[#E4E5EB]">Start with a subject, a problem or something you have always wanted to understand.</p>
-              <Link to="/search" className="mt-8 inline-flex min-h-12 items-center gap-2 rounded-full bg-[#E17C5B] px-6 py-3 text-sm font-bold text-white hover:bg-[#C96C50]"><Search className="h-4 w-4" aria-hidden="true"/> Search all resources</Link>
-            </div>
-            <div className="relative hidden h-56 w-56 items-center justify-center md:flex">
-              <div className="absolute inset-2 rounded-full border border-white/15"/>
-              <div className="absolute inset-8 rounded-full border border-dashed border-[#D8C49A]/45"/>
-              <Compass className="h-24 w-24 text-[#D8C49A]"/>
-              <span className="absolute right-1 top-5 rounded-xl bg-[#E17C5B] px-3 py-2 text-xs font-bold">ASK WHY</span>
-              <span className="absolute bottom-2 left-0 rounded-xl bg-[#83BFAE] px-3 py-2 text-xs font-bold">GO DEEPER</span>
-            </div>
+        <section className="border-b border-[#E5E2DB] bg-[#F4F1EA] py-14 md:py-20">
+          <div className="container mx-auto grid max-w-7xl items-end gap-8 px-5 sm:px-8 md:grid-cols-[1.1fr_.9fr]">
+            <div><p className="text-[11px] font-bold uppercase tracking-[.2em] text-[#5865E8]">Explore</p><h1 className="mt-4 max-w-3xl font-heading text-5xl font-extrabold leading-[.98] tracking-[-.07em] text-[#171B2A] md:text-7xl">Follow your<br/>curiosity.</h1></div>
+            <div className="max-w-md md:justify-self-end"><p className="text-lg leading-8 text-[#707785]">Begin with a subject, a question or a problem. Find useful material, then follow the ideas that connect it.</p><Link to="/search" className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-[#5865E8] hover:text-[#3F4BC2]"><Search className="h-4 w-4"/> Search all resources <ArrowRight className="h-4 w-4"/></Link></div>
           </div>
         </section>
 
