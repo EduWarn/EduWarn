@@ -3,34 +3,32 @@
 Status: Active visual direction
 Applies to: Main website, learning products, video, publications and future physical learning spaces
 Brand line: **LEARN | GROW | DECIDE**
+Geographic tagline: none. Do not use “Built in Nepal”, “open to the world”, or variants as a brand strapline.
 
 ## 1. Design idea
 
-EduWarn should feel like a confident learning institution with the energy of discovery. It is born in Nepal and open to learners everywhere.
+EduWarn should feel like a confident learning institution with the energy of discovery. It is an independent learning initiative built around clarity, curiosity and useful knowledge.
 
-The visual language combines a deep, confident blue, expressive typography, warm light surfaces, and a small set of recognisable colour signals. It should feel youthful without looking childish, intelligent without looking cold, and ambitious without making inflated claims.
+The visual language uses a quiet ink-and-porcelain foundation, ultramarine as the signature accent, mineral green as a restrained secondary accent and warm clay only in small doses. It should feel intelligent, calm, tactile and memorable.
 
-The website reference supplied by the founder establishes the visual composition: a bold, memorable hero, a learner illustration, floating learning objects, clear navigation and decisive calls to action. Improve that idea with better typography, spacing, art direction, responsive behaviour and a more distinctive palette. Do not copy it literally.
+The visual language should feel like a premium editorial publication crossed with a carefully art-directed learning studio: strong typography, generous negative space, precise grids, tactile dimensional objects and purposeful motion. Avoid generic SaaS and AI-generated landing-page conventions.
 
 ## 2. Core palette
 
 | Token | Colour | Use |
 |---|---|---|
-| EduWarn blue | #123F85 | Primary brand colour, links, key navigation and actions |
-| Deep blue | #142F70 | Hero, strong sections and navigation |
-| Night ink | #142342 | Headings, footer and dark text |
-| Learning green | #148A45 | Growth, positive learning signals and secondary actions |
-| Signal red | #C8102E | Primary emphasis and important calls to action |
-| Sun yellow | #F4C95D | Small highlights, illustration details and contrast |
-| Paper | #F8F8F4 | Main reading and editorial surfaces |
-| White | #FFFFFF | Cards and content surfaces |
-| Pale blue | #E1E9FF | Subject panels and soft information surfaces |
-| Pale green | #DDF0E7 | Subject panels and soft information surfaces |
-| Pale red | #FCE4E4 | Subject panels and soft information surfaces |
-| Slate | #5F6B80 | Secondary text |
-| Border | #E2E5E9 | Dividers and card outlines |
+| Ink | #171B2A | Primary text, navigation and dark surfaces |
+| Ultramarine | #5865E8 | Primary action, links and selective emphasis |
+| Mineral green | #83BFAE | Secondary accent, diagrams and positive states |
+| Warm clay | #E17C5B | Small editorial accent only |
+| Porcelain | #F4F1EA | Main page background and reading surfaces |
+| White | #FFFFFF | Content surfaces and negative space |
+| Lavender mist | #E9E8F5 | Occasional soft feature surface |
+| Pale mineral | #E1EEE9 | Occasional soft information surface |
+| Slate | #687080 | Secondary text |
+| Border | #E5E2DB | Dividers and restrained outlines |
 
-Blue is the institutional anchor. Green means growth and capability. Red is used as a clear action signal, not as a full-page background everywhere. Yellow is a small accent. Paper and white keep learning content comfortable to read.
+Ink and porcelain form the quiet foundation. Ultramarine is the single dominant brand accent. Mineral green adds a human, natural counterpoint. Warm clay is rare. Do not give every subject its own loud colour; use imagery and typography to distinguish content.
 
 Do not use the former coral/jade/gold combination as the dominant brand palette. Do not add gradients simply to decorate empty space.
 
@@ -71,8 +69,8 @@ Do not repeat the same slogan across every page. Each page should have a distinc
 
 ## 5. Visual language
 
-- Use custom learner illustration, real experiments, diagrams, maps, books, learning artefacts and meaningful subject imagery.
-- The homepage hero should have a strong learner character and a few floating objects that represent curiosity and discovery.
+- Use real experiments, diagrams, maps, books, learning artefacts and meaningful subject imagery. When 3D is used, it must have coherent lighting, material, camera and shadow treatment—not random floating emoji-like objects.
+- The homepage hero should use one carefully art-directed dimensional still life or 3D learning object composition. Prefer a beautiful open book, model, geometric study object or scientific artefact over a generic cartoon mascot.
 - Subject discovery should use distinct symbols, colours and compositions.
 - Course pages should show what learners will actually understand, practise or make.
 - Article and lesson pages should use diagrams and examples when they improve comprehension.
@@ -84,6 +82,9 @@ Do not repeat the same slogan across every page. Each page should have a distinc
 
 Avoid:
 - Generic AI-generated template layouts.
+- Repeated hero banners with a coloured background and centred heading on every page.
+- Identical rounded-card grids used to fill space.
+- Excessive pill shapes, gradients, floating blobs and decorative labels.
 - Repeating the same three-card section throughout the site.
 - Abstract gradient blobs as a substitute for content.
 - Glassmorphism everywhere.
@@ -95,12 +96,11 @@ Avoid:
 ## 6. Page composition
 
 ### Homepage
-1. Dark hero with short, memorable headline, LEARN | GROW | DECIDE, learner illustration and prominent search.
-2. Visual subject discovery with distinct sizes and colour treatments.
-3. A short Learn / Grow / Decide explanation with strong visual hierarchy.
-4. Featured library resources using real published content only.
-5. A concise institutional introduction and a visual expression of discovery, connection and creation.
-6. A restrained invitation for educators and collaborators.
+1. Editorial hero with a concise promise, useful search and a dimensional learning still life.
+2. Subject discovery as a clean typographic index, not a grid of identical cards.
+3. A short Learn / Grow / Decide statement with no decorative feature boxes.
+4. Selected library resources using real published content only.
+5. A restrained invitation for educators and collaborators.
 
 The homepage should be visually rich but not crowded. Do not place several paragraphs before a learner can explore.
 
