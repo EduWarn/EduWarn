@@ -64,9 +64,9 @@ const Courses: React.FC = () => {
       />
       <Navbar />
 
-      <div className="relative isolate overflow-hidden bg-[#142F70] py-14 text-white md:py-20"><div className="absolute -right-16 -top-20 -z-0 h-72 w-72 rounded-full border-[48px] border-[#2454B8]/15"/>
+      <div className="relative isolate overflow-hidden bg-[#171B2A] py-14 text-white md:py-20"><div className="absolute -right-16 -top-20 -z-0 h-72 w-72 rounded-full border-[48px] border-[#5865E8]/15"/>
         <div className="container mx-auto px-4">
-          <p className="text-[11px] font-bold uppercase tracking-[.2em] text-[#D4DDF3]">Courses</p><h1 className="mt-4 max-w-3xl font-heading text-4xl font-extrabold leading-tight tracking-[-.05em] text-white md:text-6xl">A path through the subject.<br/><span className="text-[#F4C95D]">Not just another playlist.</span></h1>
+          <p className="text-[11px] font-bold uppercase tracking-[.2em] text-[#C8CBD8]">Courses</p><h1 className="mt-4 max-w-3xl font-heading text-4xl font-extrabold leading-tight tracking-[-.05em] text-white md:text-6xl">A path through the subject.<br/><span className="text-[#D8C49A]">Not just another playlist.</span></h1>
           <p className="text-lg max-w-2xl">
             Explore structured learning when you want a guided route through a subject. Start with the foundations and build from there.
           </p>
@@ -200,7 +200,7 @@ const Courses: React.FC = () => {
                           <div className="mb-4 flex items-center">
                             <div className="flex text-accent">
                               {[...Array(5)].map((_, i) => (
-                                <Star key={i} size={16} fill={i < Math.floor(course.rating || 0) ? '#F4C95D' : 'none'} stroke="#F4C95D" />
+                                <Star key={i} size={16} fill={i < Math.floor(course.rating || 0) ? '#D8C49A' : 'none'} stroke="#D8C49A" />
                               ))}
                             </div>
                             <span className="ml-2 text-sm text-muted-foreground">{course.rating.toFixed(1)}</span>
