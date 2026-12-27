@@ -29,27 +29,27 @@ const Library: React.FC = () => {
       />
       <Navbar />
       <main className="flex-1">
-        <section className="relative isolate overflow-hidden bg-[#142F70] py-14 text-white md:py-20">
-          <div className="absolute -right-20 -top-24 -z-0 h-80 w-80 rounded-full bg-[#2454B8]/20 blur-3xl"/>
+        <section className="relative isolate overflow-hidden bg-[#171B2A] py-14 text-white md:py-20">
+          <div className="absolute -right-20 -top-24 -z-0 h-80 w-80 rounded-full bg-[#5865E8]/20 blur-3xl"/>
           <div className="container relative z-10 mx-auto grid max-w-7xl items-center gap-8 px-5 sm:px-8 md:grid-cols-[1fr_auto]">
             <div>
-              <p className="text-[11px] font-bold uppercase tracking-[.2em] text-[#D4DDF3]">EduWarn Library</p>
-              <h1 className="mt-4 max-w-3xl font-heading text-4xl font-extrabold leading-[1.04] tracking-[-.05em] md:text-6xl">Ideas, explained.<br/><span className="text-[#148A45]">Knowledge, connected.</span></h1>
-              <p className="mt-5 max-w-2xl text-base leading-7 text-[#E3E8F4]">Find an explanation, explore a subject or follow a question.</p>
+              <p className="text-[11px] font-bold uppercase tracking-[.2em] text-[#C8CBD8]">EduWarn Library</p>
+              <h1 className="mt-4 max-w-3xl font-heading text-4xl font-extrabold leading-[1.04] tracking-[-.05em] md:text-6xl">Ideas, explained.<br/><span className="text-[#83BFAE]">Knowledge, connected.</span></h1>
+              <p className="mt-5 max-w-2xl text-base leading-7 text-[#E4E5EB]">Find an explanation, explore a subject or follow a question.</p>
             </div>
-            <div className="hidden h-40 w-40 items-center justify-center rounded-[34px] border border-white/15 bg-white/[.06] md:flex"><BookOpen className="h-20 w-20 text-[#F4C95D]"/></div>
+            <div className="hidden h-40 w-40 items-center justify-center rounded-[34px] border border-white/15 bg-white/[.06] md:flex"><BookOpen className="h-20 w-20 text-[#D8C49A]"/></div>
             <div className="md:col-span-2">
               <div className="flex max-w-3xl flex-col gap-3 sm:flex-row">
                 <label className="flex min-h-14 flex-1 items-center gap-3 rounded-full border border-white/15 bg-white/[.08] px-5 backdrop-blur focus-within:border-[#9CB2F2]">
-                  <Search className="h-5 w-5 shrink-0 text-[#D4DDF3]" aria-hidden="true"/>
+                  <Search className="h-5 w-5 shrink-0 text-[#C8CBD8]" aria-hidden="true"/>
                   <span className="sr-only">Search the library</span>
-                  <input value={query} onChange={(event)=>setQuery(event.target.value)} placeholder="Search topics, subjects or questions" className="w-full bg-transparent text-sm text-white outline-none placeholder:text-[#C8D2E8]"/>
+                  <input value={query} onChange={(event)=>setQuery(event.target.value)} placeholder="Search topics, subjects or questions" className="w-full bg-transparent text-sm text-white outline-none placeholder:text-[#BFC3D1]"/>
                 </label>
                 <div className="flex items-center gap-2 rounded-full border border-white/15 bg-white/[.08] px-4">
-                  <SlidersHorizontal className="h-4 w-4 text-[#D4DDF3]" aria-hidden="true"/>
+                  <SlidersHorizontal className="h-4 w-4 text-[#C8CBD8]" aria-hidden="true"/>
                   <label htmlFor="library-type" className="sr-only">Filter by resource type</label>
                   <select id="library-type" value={type} onChange={(event)=>setType(event.target.value as 'All'|'Article'|'Course')} className="min-h-12 bg-transparent pr-2 text-sm font-medium text-white outline-none">
-                    <option className="text-[#142342]" value="All">All resources</option><option className="text-[#142342]" value="Article">Articles</option><option className="text-[#142342]" value="Course">Courses</option>
+                    <option className="text-[#171B2A]" value="All">All resources</option><option className="text-[#171B2A]" value="Article">Articles</option><option className="text-[#171B2A]" value="Course">Courses</option>
                   </select>
                 </div>
               </div>
