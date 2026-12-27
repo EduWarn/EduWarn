@@ -29,32 +29,14 @@ const Library: React.FC = () => {
       />
       <Navbar />
       <main className="flex-1">
-        <section className="relative isolate overflow-hidden bg-[#171B2A] py-14 text-white md:py-20">
-          <div className="absolute -right-20 -top-24 -z-0 h-80 w-80 rounded-full bg-[#5865E8]/20 blur-3xl"/>
-          <div className="container relative z-10 mx-auto grid max-w-7xl items-center gap-8 px-5 sm:px-8 md:grid-cols-[1fr_auto]">
-            <div>
-              <p className="text-[11px] font-bold uppercase tracking-[.2em] text-[#C8CBD8]">EduWarn Library</p>
-              <h1 className="mt-4 max-w-3xl font-heading text-4xl font-extrabold leading-[1.04] tracking-[-.05em] md:text-6xl">Ideas, explained.<br/><span className="text-[#83BFAE]">Knowledge, connected.</span></h1>
-              <p className="mt-5 max-w-2xl text-base leading-7 text-[#E4E5EB]">Find an explanation, explore a subject or follow a question.</p>
-            </div>
-            <div className="hidden h-40 w-40 items-center justify-center rounded-[34px] border border-white/15 bg-white/[.06] md:flex"><BookOpen className="h-20 w-20 text-[#D8C49A]"/></div>
-            <div className="md:col-span-2">
-              <div className="flex max-w-3xl flex-col gap-3 sm:flex-row">
-                <label className="flex min-h-14 flex-1 items-center gap-3 rounded-full border border-white/15 bg-white/[.08] px-5 backdrop-blur focus-within:border-[#9CB2F2]">
-                  <Search className="h-5 w-5 shrink-0 text-[#C8CBD8]" aria-hidden="true"/>
-                  <span className="sr-only">Search the library</span>
-                  <input value={query} onChange={(event)=>setQuery(event.target.value)} placeholder="Search topics, subjects or questions" className="w-full bg-transparent text-sm text-white outline-none placeholder:text-[#BFC3D1]"/>
-                </label>
-                <div className="flex items-center gap-2 rounded-full border border-white/15 bg-white/[.08] px-4">
-                  <SlidersHorizontal className="h-4 w-4 text-[#C8CBD8]" aria-hidden="true"/>
-                  <label htmlFor="library-type" className="sr-only">Filter by resource type</label>
-                  <select id="library-type" value={type} onChange={(event)=>setType(event.target.value as 'All'|'Article'|'Course')} className="min-h-12 bg-transparent pr-2 text-sm font-medium text-white outline-none">
-                    <option className="text-[#171B2A]" value="All">All resources</option><option className="text-[#171B2A]" value="Article">Articles</option><option className="text-[#171B2A]" value="Course">Courses</option>
-                  </select>
-                </div>
-              </div>
-            </div>
-          </div>
+        <section className="border-b border-[#E5E2DB] bg-[#F4F1EA] py-14 md:py-20">
+          <div className="container mx-auto max-w-7xl px-5 sm:px-8"><div className="grid gap-8 md:grid-cols-[1fr_.8fr] md:items-end">
+            <div><p className="text-[11px] font-bold uppercase tracking-[.2em] text-[#5865E8]">The library</p><h1 className="mt-4 max-w-3xl font-heading text-5xl font-extrabold leading-[.98] tracking-[-.07em] text-[#171B2A] md:text-7xl">Find the<br/>explanation.</h1><p className="mt-5 max-w-lg text-base leading-7 text-[#707785]">A growing collection of learning resources. Search by topic, subject or question.</p></div>
+            <div className="md:justify-self-end md:w-full md:max-w-xl"><div className="flex flex-col gap-2 rounded-[18px] border border-[#E5E2DB] bg-white p-2 shadow-[0_14px_38px_rgba(23,27,42,.05)] sm:flex-row">
+              <label className="flex min-h-12 flex-1 items-center gap-3 px-3"><Search className="h-5 w-5 shrink-0 text-[#777D8A]" aria-hidden="true"/><span className="sr-only">Search the library</span><input value={query} onChange={(event)=>setQuery(event.target.value)} placeholder="Search topics, subjects or questions" className="w-full bg-transparent text-sm text-[#171B2A] outline-none placeholder:text-[#969AA3]"/></label>
+              <div className="flex items-center gap-2 rounded-xl bg-[#F4F1EA] px-3"><SlidersHorizontal className="h-4 w-4 text-[#777D8A]" aria-hidden="true"/><label htmlFor="library-type" className="sr-only">Filter by resource type</label><select id="library-type" value={type} onChange={(event)=>setType(event.target.value as 'All'|'Article'|'Course')} className="min-h-12 bg-transparent pr-2 text-sm font-medium text-[#171B2A] outline-none"><option value="All">All resources</option><option value="Article">Articles</option><option value="Course">Courses</option></select></div>
+            </div></div>
+          </div></div>
         </section>
 
         <section className="container mx-auto max-w-6xl px-4 py-12 md:py-16">
