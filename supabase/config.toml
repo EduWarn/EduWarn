@@ -4,3 +4,6 @@ project_id = "lutjmweoivggmwqskdtk"
 verify_jwt = true
 [functions.get-user-by-email]
 verify_jwt = true
+
+[functions.youtube-videos]
+verify_jwt = false
