@@ -22,6 +22,7 @@ import {
   Users,
   CalendarDays,
   CreditCard,
+  Youtube,
 } from 'lucide-react';
 
 const AdminSidebar: React.FC = () => {
@@ -31,6 +32,7 @@ const AdminSidebar: React.FC = () => {
   const allItems = [
     { name: 'Dashboard', href: '/admin', icon: LayoutDashboard, roles: ['super_admin', 'content_editor', 'analytics_viewer'] },
     { name: 'Courses', href: '/admin/courses', icon: BookOpen, roles: ['super_admin', 'content_editor'] },
+    { name: 'YouTube library', href: '/admin/youtube', icon: Youtube, roles: ['super_admin', 'content_editor'] },
     { name: 'Programs', href: '/admin/programs', icon: CalendarDays, roles: ['super_admin', 'content_editor'] },
     { name: 'Articles', href: '/admin/blog', icon: FileEdit, roles: ['super_admin', 'content_editor'] },
     { name: 'Payments', href: '/admin/payments', icon: CreditCard, roles: ['super_admin'] },
