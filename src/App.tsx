@@ -66,8 +66,6 @@ const App: React.FC = () => (
                   <Route path="/library" element={<Library />} />
                   <Route path="/explore" element={<Navigate to="/courses" replace />} />
                   <Route path="/search" element={<Navigate to="/library" replace />} />
-                  <Route path="/donate" element={<Navigate to="/" replace />} />
-                  <Route path="/admin/payments" element={<Navigate to="/admin" replace />} />
                   <Route path="/about" element={<About />} />
                   <Route path="/blog" element={<Blog />} />
                   <Route path="/blog/:slug" element={<BlogPost />} />
