@@ -157,7 +157,11 @@ Deno.serve(async (req) => {
   try {
     const body = req.method === 'POST' ? await req.json().catch(() => ({})) : {};
     if (body?.action === 'sync') {
-      await requireEditor(req, admin, anon);
+      const expectedSecret = Deno.env.get('YOUTUBE_SYNC_SECRET');
+      const suppliedSecret = req.headers.get('x-youtube-sync-secret');
+      if (!expectedSecret || suppliedSecret !== expectedSecret) {
+        await requireEditor(req, admin, anon);
+      }
       const key = Deno.env.get('YOUTUBE_API_KEY');
       if (!key) return json({ error: 'YOUTUBE_API_KEY is not configured in Supabase Edge Function secrets.' }, 503);
       const result = await syncAllVideos(admin, key);
