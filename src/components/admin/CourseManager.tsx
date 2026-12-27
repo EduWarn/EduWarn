@@ -41,7 +41,6 @@ const CourseManager = () => {
     setFormData({
       title: '',
       description: '',
-      duration: '',
       level: '',
       instructor: '',
       image_url: '',
