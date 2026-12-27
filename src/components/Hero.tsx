@@ -2,63 +2,46 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowUpRight, Search } from 'lucide-react';
 
-const HeroArtwork = () => (
-  <div className="relative mx-auto aspect-[0.92] w-full max-w-[540px]" aria-label="Illustration of a learner exploring ideas" role="img">
-    <div className="absolute inset-[8%] rounded-full bg-[#2B55A1]/55 blur-3xl" />
-    <div className="absolute left-[7%] top-[18%] h-16 w-16 rotate-12 rounded-[22px] border border-white/15 bg-[#4568D4]/80 shadow-2xl">
-      <div className="absolute inset-3 rounded-lg border border-white/30" />
+const HeroArtwork: React.FC = () => (
+  <div className="relative mx-auto aspect-square w-full max-w-[570px]" role="img" aria-label="Three-dimensional composition of an open book and abstract learning objects">
+    <div className="absolute inset-[12%] rounded-full bg-[#5865E8]/10 blur-3xl" />
+    <div className="ew-orbit absolute left-[7%] top-[9%] h-[84%] w-[84%] rounded-full border border-[#171B2A]/10" />
+    <div className="ew-orbit absolute left-[18%] top-[20%] h-[62%] w-[62%] rounded-full border border-dashed border-[#5865E8]/20" style={{ animationDirection: 'reverse' }} />
+    <div className="ew-float absolute left-[13%] top-[15%] h-16 w-16 rounded-[20px] border border-white/70 bg-gradient-to-br from-[#A8B1FF] via-[#5865E8] to-[#343FBB] shadow-[inset_-9px_-10px_18px_rgba(20,25,90,.25),0_22px_34px_rgba(48,58,150,.22)]" style={{ transform: 'rotate(-18deg) rotateY(-22deg)' }}>
+      <span className="absolute left-3 top-3 h-3 w-3 rounded-full bg-white/60 blur-[1px]" />
     </div>
-    <div className="absolute right-[9%] top-[13%] h-12 w-12 rounded-full bg-[#F4C95D] shadow-[0_0_55px_rgba(233,184,93,.5)]">
-      <div className="absolute -inset-3 rounded-full border border-[#F4C95D]/35" />
+    <div className="ew-float-slow absolute right-[12%] top-[18%] h-24 w-24 rounded-full bg-[radial-gradient(circle_at_30%_25%,#FFFFFF_0%,#B8C2FF_13%,#6876ED_46%,#343FBB_78%,#242D85_100%)] shadow-[inset_-12px_-16px_24px_rgba(18,23,80,.28),0_30px_45px_rgba(55,65,170,.25)]" />
+    <div className="ew-float absolute bottom-[18%] left-[10%] h-14 w-14 rounded-full bg-[radial-gradient(circle_at_30%_25%,#F5FFFC_0%,#B6D8CF_22%,#6BAE9E_65%,#3E756D_100%)] shadow-[inset_-8px_-10px_16px_rgba(20,65,58,.24),0_18px_28px_rgba(36,86,78,.2)]" />
+    <div className="absolute bottom-[13%] right-[12%] h-12 w-12 rotate-12 rounded-xl bg-gradient-to-br from-[#F3C9B6] to-[#D97E60] shadow-[inset_-7px_-8px_12px_rgba(100,40,25,.15),0_18px_25px_rgba(70,45,40,.18)]" />
+    <div className="absolute inset-0 flex items-center justify-center [perspective:1100px]">
+      <div className="ew-float relative h-[47%] w-[73%] [transform-style:preserve-3d]" style={{ transform: 'rotateX(56deg) rotateZ(-24deg)' }}>
+        <div className="absolute inset-x-[3%] bottom-[-9%] h-[96%] rounded-[18px] bg-[#BFC3D0] shadow-[0_38px_45px_rgba(31,37,66,.22)]" style={{ transform: 'translateZ(-16px)' }} />
+        <div className="absolute left-0 top-0 h-full w-1/2 origin-right rounded-l-[18px] border border-[#D9DCE4] bg-gradient-to-br from-white via-[#F9F8F5] to-[#DCE0EA] shadow-[inset_0_-8px_12px_rgba(50,60,90,.08)]" style={{ transform: 'rotateY(-7deg) translateZ(8px)' }}>
+          <div className="absolute left-[15%] right-[14%] top-[22%] space-y-[9%]">
+            <div className="h-[5px] w-[58%] rounded-full bg-[#5865E8]/55" />
+            <div className="h-[3px] rounded-full bg-[#B9BDCA]" />
+            <div className="h-[3px] w-[82%] rounded-full bg-[#B9BDCA]" />
+            <div className="h-[3px] w-[90%] rounded-full bg-[#B9BDCA]" />
+            <div className="mt-5 h-12 w-[76%] rounded-lg bg-gradient-to-br from-[#E8EAFB] to-[#C9CEF3]" />
+          </div>
+        </div>
+        <div className="absolute right-0 top-0 h-full w-1/2 origin-left rounded-r-[18px] border border-[#D9DCE4] bg-gradient-to-bl from-white via-[#FAF9F6] to-[#E2E4EC] shadow-[inset_0_-8px_12px_rgba(50,60,90,.08)]" style={{ transform: 'rotateY(7deg) translateZ(8px)' }}>
+          <div className="absolute left-[14%] right-[15%] top-[22%] space-y-[9%]">
+            <div className="h-[5px] w-[48%] rounded-full bg-[#83BFAE]" />
+            <div className="h-[3px] rounded-full bg-[#B9BDCA]" />
+            <div className="h-[3px] w-[86%] rounded-full bg-[#B9BDCA]" />
+            <div className="h-[3px] w-[72%] rounded-full bg-[#B9BDCA]" />
+            <div className="mt-5 flex gap-2">
+              <div className="h-12 w-12 rounded-full bg-[radial-gradient(circle_at_35%_30%,#D6EDE5,#79B9A6_65%,#4C8E7D)]" />
+              <div className="h-12 flex-1 rounded-lg bg-[#F0E4D9]" />
+            </div>
+          </div>
+        </div>
+        <div className="absolute left-1/2 top-0 h-full w-[7px] -translate-x-1/2 rounded-full bg-gradient-to-b from-[#AEB3C2] via-white to-[#AEB3C2]" style={{ transform: 'translateZ(12px)' }} />
+      </div>
     </div>
-    <div className="absolute bottom-[15%] left-[3%] h-20 w-20 rounded-full border-[13px] border-[#4B9A78] border-r-[#F4C95D] border-t-[#4B9A78] rotate-[-35deg] opacity-90" />
-    <div className="absolute right-[4%] bottom-[23%] h-4 w-4 rounded-full bg-[#D96C91] shadow-[0_0_28px_rgba(217,108,145,.7)]" />
-    <svg viewBox="0 0 520 590" className="absolute inset-0 h-full w-full drop-shadow-[0_28px_35px_rgba(0,0,0,.28)]" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="hoodie" x1="120" y1="270" x2="400" y2="560" gradientUnits="userSpaceOnUse"><stop stopColor="#4265B2"/><stop offset="1" stopColor="#1B3D86"/></linearGradient>
-        <linearGradient id="skin" x1="210" y1="80" x2="330" y2="250" gradientUnits="userSpaceOnUse"><stop stopColor="#F8CDAA"/><stop offset="1" stopColor="#C98769"/></linearGradient>
-        <linearGradient id="book" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse"><stop stopColor="#FFFDF5"/><stop offset="1" stopColor="#DCE5F4"/></linearGradient>
-      </defs>
-      <ellipse cx="274" cy="555" rx="165" ry="18" fill="#050D20" opacity=".45"/>
-      <path d="M183 258C139 278 105 333 94 430L82 550H420L403 406C394 324 362 278 319 257L183 258Z" fill="url(#hoodie)" stroke="#7185B1" strokeOpacity=".42" strokeWidth="3"/>
-      <path d="M183 270L142 320L165 355L207 318M319 269L367 317L347 359L300 317" fill="#31529A"/>
-      <path d="M219 218L217 278C235 305 282 306 302 277L297 213" fill="url(#skin)"/>
-      <path d="M194 110C194 55 235 28 284 38C337 48 357 91 342 157L327 212C314 250 277 265 242 241C210 219 192 174 194 110Z" fill="url(#skin)"/>
-      <path d="M190 145C173 78 202 28 266 24C321 19 358 57 351 112C337 91 317 83 296 77C278 105 235 112 205 105L190 145Z" fill="#252B3B"/>
-      <path d="M202 83C224 39 280 31 316 57C330 68 341 83 345 104C319 85 295 83 275 91C250 101 229 100 202 83Z" fill="#343B4D"/>
-      <path d="M214 138C226 128 242 128 253 138" stroke="#68483E" strokeWidth="7" strokeLinecap="round"/>
-      <path d="M285 137C298 128 314 130 324 140" stroke="#68483E" strokeWidth="7" strokeLinecap="round"/>
-      <ellipse cx="236" cy="157" rx="10" ry="14" fill="#FFFDF7"/><ellipse cx="303" cy="157" rx="10" ry="14" fill="#FFFDF7"/>
-      <circle cx="239" cy="159" r="6" fill="#243B6A"/><circle cx="301" cy="159" r="6" fill="#243B6A"/>
-      <path d="M266 164L258 188L274 192" stroke="#B77963" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round"/>
-      <path d="M251 211C266 222 288 222 301 207" stroke="#995C55" strokeWidth="5" strokeLinecap="round"/>
-      <path d="M216 251C231 278 272 289 306 253L326 271L300 322L218 319L190 275L216 251Z" fill="#24417E"/>
-      <path d="M220 275C233 299 287 307 309 275" stroke="#8998BA" strokeWidth="4" strokeLinecap="round"/>
-      <path d="M246 277L244 347" stroke="#E8EAF0" strokeWidth="5" strokeLinecap="round"/><path d="M280 277L282 348" stroke="#E8EAF0" strokeWidth="5" strokeLinecap="round"/>
-      <path d="M170 312C142 329 134 388 148 440L181 510C190 528 214 522 211 502L190 407L213 352" fill="#31529A"/>
-      <path d="M333 312C363 326 382 371 386 426L391 493C393 515 367 521 358 500L343 427L318 362" fill="#24417E"/>
-      <path d="M147 431C136 445 132 464 145 477C158 489 179 481 185 467L177 443" fill="url(#skin)"/>
-      <path d="M365 471C356 486 361 505 378 511C393 516 408 504 407 489L394 469" fill="url(#skin)"/>
-      <path d="M214 321L329 337L365 475L244 457L214 321Z" fill="#26334C" stroke="#8390AB" strokeWidth="4"/>
-      <path d="M226 334L319 348L347 457L258 442L226 334Z" fill="#B7C2D5"/>
-      <path d="M242 354L313 365" stroke="#E8EDF6" strokeWidth="5" strokeLinecap="round"/>
-      <path d="M250 371L320 383" stroke="#8998B1" strokeWidth="3" strokeLinecap="round"/>
-      <path d="M259 390L325 401" stroke="#8998B1" strokeWidth="3" strokeLinecap="round"/>
-      <path d="M211 512L209 568H270L273 520" fill="#C68C72"/>
-      <path d="M321 512L326 568H385L377 512" fill="#C68C72"/>
-      <path d="M202 551C218 541 245 544 273 558L280 578H186C184 567 190 557 202 551Z" fill="#F0EEE8"/>
-      <path d="M321 554C339 544 364 546 388 558L397 578H315C312 568 314 559 321 554Z" fill="#F0EEE8"/>
-      <path d="M191 574H279M315 574H397" stroke="#5D76B1" strokeWidth="8" strokeLinecap="round"/>
-      <path d="M244 278C250 293 257 300 269 302" stroke="#F1E9D9" strokeWidth="4" strokeLinecap="round"/>
-    </svg>
-    <div className="absolute left-[4%] top-[57%] rounded-2xl border border-white/15 bg-[#1B3D86]/85 px-4 py-3 shadow-xl backdrop-blur">
-      <span className="block text-[10px] font-semibold uppercase tracking-[.18em] text-[#9DB1E8]">Curiosity</span>
-      <span className="mt-1 block font-heading text-sm font-bold text-white">Starts here.</span>
-    </div>
-    <div className="absolute bottom-[8%] right-[2%] rounded-2xl border border-white/15 bg-[#1B3D86]/85 px-4 py-3 shadow-xl backdrop-blur">
-      <span className="block text-[10px] font-semibold uppercase tracking-[.18em] text-[#F4C95D]">Knowledge</span>
-      <span className="mt-1 block font-heading text-sm font-bold text-white">Moves you forward.</span>
-    </div>
+    <div className="absolute bottom-[5%] left-[39%] h-3 w-28 rounded-full bg-[#171B2A]/10 blur-md" />
+    <div className="ew-glint absolute right-[25%] top-[7%] h-2 w-2 rounded-full bg-white shadow-[0_0_18px_5px_rgba(255,255,255,.8)]" />
   </div>
 );
 
@@ -72,48 +55,41 @@ const Hero: React.FC = () => {
   };
 
   return (
-    <section className="relative isolate overflow-hidden bg-[#142F70] text-white">
-      <div className="absolute inset-0 -z-10 opacity-30" style={{ backgroundImage: 'linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px)', backgroundSize: '54px 54px', maskImage: 'linear-gradient(to bottom, black, transparent 88%)' }} />
-      <div className="absolute -left-48 top-20 -z-10 h-[520px] w-[520px] rounded-full bg-[#2454B8]/25 blur-[110px]" />
-      <div className="absolute right-[20%] top-0 -z-10 h-[440px] w-[440px] rounded-full bg-[#148A45]/15 blur-[120px]" />
-      <div className="container relative mx-auto grid max-w-7xl items-center gap-3 px-5 pb-14 pt-12 sm:px-8 md:pb-20 md:pt-16 lg:min-h-[690px] lg:grid-cols-[1.05fr_.95fr] lg:gap-0 lg:py-12">
-        <div className="relative z-10 max-w-[700px]">
-          <div className="mb-7 inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[.2em] text-[#D4DDF3]">
-            <span className="h-px w-9 bg-[#C8102E]" />
-            Built in Nepal. Open to the world.
+    <section className="relative overflow-hidden bg-[#F4F1EA] text-[#171B2A]">
+      <div className="pointer-events-none absolute -right-48 -top-48 h-[560px] w-[560px] rounded-full border border-[#171B2A]/[.045]" />
+      <div className="pointer-events-none absolute -right-28 -top-28 h-[420px] w-[420px] rounded-full border border-[#171B2A]/[.045]" />
+      <div className="container relative mx-auto grid max-w-7xl items-center gap-3 px-5 pb-12 pt-12 sm:px-8 md:pb-16 md:pt-16 lg:min-h-[670px] lg:grid-cols-[1fr_1fr] lg:gap-0 lg:py-12">
+        <div className="relative z-10 max-w-[660px]">
+          <div className="mb-7 inline-flex items-center gap-3 text-[11px] font-bold uppercase tracking-[.2em] text-[#5865E8]">
+            <span className="h-px w-8 bg-[#5865E8]" /> A different way to learn
           </div>
-          <h1 className="max-w-[720px] font-heading text-[clamp(3.35rem,7vw,6.6rem)] font-extrabold leading-[.96] tracking-[-.065em] text-white">
-            Understand more.<br/><span className="text-[#F4C95D]">Go further.</span>
+          <h1 className="max-w-[680px] font-heading text-[clamp(3.5rem,7vw,6.7rem)] font-extrabold leading-[.94] tracking-[-.075em] text-[#171B2A]">
+            Make sense<br />of the <span className="text-[#5865E8]">world.</span>
           </h1>
-          <p className="mt-7 max-w-[520px] text-lg leading-8 text-[#E3E8F4] md:text-xl">
-            Explore ideas. Make connections. Put knowledge to work.
+          <p className="mt-7 max-w-[470px] text-lg leading-8 text-[#626978] md:text-xl">
+            Understand ideas. Build useful skills. See what knowledge makes possible.
           </p>
-          <div className="mt-7 flex flex-wrap items-center gap-x-3 gap-y-1 font-heading text-[clamp(1.3rem,2.6vw,2rem)] font-extrabold tracking-tight">
-            <span className="text-[#C8102E]">LEARN</span><span className="text-white/60">|</span>
-            <span className="text-[#148A45]">GROW</span><span className="text-white/60">|</span>
-            <span className="text-white">DECIDE</span>
+          <div className="mt-7 flex flex-wrap items-center gap-x-3 gap-y-1 font-heading text-[13px] font-extrabold tracking-[.16em] text-[#171B2A]">
+            <span>LEARN</span><span className="text-[#B7B8C0]">/</span>
+            <span>GROW</span><span className="text-[#B7B8C0]">/</span>
+            <span>DECIDE</span>
           </div>
-          <form onSubmit={submitSearch} className="mt-9 flex max-w-[570px] flex-col gap-3 sm:flex-row">
-            <label className="flex min-h-[58px] flex-1 items-center gap-3 rounded-full border border-white/15 bg-white/[.08] px-5 backdrop-blur focus-within:border-[#9CB2F2]">
-              <Search className="h-5 w-5 shrink-0 text-[#D4DDF3]" aria-hidden="true"/>
+          <form onSubmit={submitSearch} className="mt-9 flex max-w-[550px] flex-col gap-2 rounded-[18px] border border-[#E1DED6] bg-white p-2 shadow-[0_14px_38px_rgba(23,27,42,.06)] sm:flex-row">
+            <label className="flex min-h-[52px] flex-1 items-center gap-3 px-3">
+              <Search className="h-5 w-5 shrink-0 text-[#777D8A]" aria-hidden="true" />
               <span className="sr-only">Search EduWarn</span>
-              <input value={query} onChange={(event)=>setQuery(event.target.value)} placeholder="What do you want to understand?" className="w-full bg-transparent text-sm text-white outline-none placeholder:text-[#C8D2E8]"/>
+              <input value={query} onChange={(event)=>setQuery(event.target.value)} placeholder="What are you curious about?" className="w-full bg-transparent text-sm text-[#171B2A] outline-none placeholder:text-[#969AA3]"/>
             </label>
-            <button type="submit" className="inline-flex min-h-[58px] items-center justify-center gap-2 rounded-full bg-[#C8102E] px-7 text-sm font-bold text-white transition hover:bg-[#A80D26] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+            <button type="submit" className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-[12px] bg-[#5865E8] px-6 text-sm font-bold text-white transition hover:bg-[#4652CF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#5865E8]">
               Explore <ArrowUpRight className="h-4 w-4"/>
             </button>
           </form>
-          <div className="mt-5 flex flex-wrap gap-5 text-sm text-[#C8D2E8]">
-            <button onClick={()=>navigate('/library')} className="transition hover:text-white">Explore the library ↗</button>
-            <button onClick={()=>navigate('/courses')} className="transition hover:text-white">Explore courses ↗</button>
+          <div className="mt-5 flex flex-wrap gap-6 text-sm font-medium text-[#737987]">
+            <button onClick={()=>navigate('/library')} className="transition hover:text-[#5865E8]">Browse the library ↗</button>
+            <button onClick={()=>navigate('/courses')} className="transition hover:text-[#5865E8]">Explore courses ↗</button>
           </div>
         </div>
-        <div className="relative -mt-2 lg:mt-0"><HeroArtwork/></div>
-      </div>
-      <div className="relative border-t border-white/10 bg-white/[.025]">
-        <div className="container mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-8 gap-y-3 px-5 py-4 text-[11px] font-semibold uppercase tracking-[.18em] text-[#CAD4E8] sm:px-8">
-          <span>From Nepal, open to the world</span><span>For curious minds</span><span>Understand it. Use it. Share it.</span>
-        </div>
+        <div className="relative -mt-3 lg:mt-0"><HeroArtwork/></div>
       </div>
     </section>
   );
