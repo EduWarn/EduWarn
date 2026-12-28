@@ -71,7 +71,9 @@ const InstructorProfile: React.FC = () => {
                 </div>
                 <div className="mt-6 flex flex-wrap gap-3">
                   {instructor.public_email && <a href={'mailto:' + instructor.public_email} className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-primary px-4 text-sm font-semibold text-white"><Mail className="h-4 w-4" /> Contact instructor</a>}
+                  {instructor.public_phone && <a href={'tel:' + instructor.public_phone} className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-border px-4 text-sm font-semibold text-foreground">Call instructor</a>}
                   {instructor.website_url && <a href={instructor.website_url} target="_blank" rel="noreferrer" className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-border px-4 text-sm font-semibold text-foreground">Website</a>}
+                  {instructor.linkedin_url && <a href={instructor.linkedin_url} target="_blank" rel="noreferrer" className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-border px-4 text-sm font-semibold text-foreground">LinkedIn</a>}
                   {instructor.youtube_url && <a href={instructor.youtube_url} target="_blank" rel="noreferrer" className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-border px-4 text-sm font-semibold text-foreground"><Youtube className="h-4 w-4" /> YouTube</a>}
                 </div>
               </div>
