@@ -20,7 +20,6 @@ const Profile = lazy(() => import('./pages/Profile'));
 const Courses = lazy(() => import('./pages/Courses'));
 const Programs = lazy(() => import('./pages/Programs'));
 const CourseDetail = lazy(() => import('./pages/CourseDetail'));
-const InstructorDirectory = lazy(() => import('./pages/InstructorDirectory'));
 const InstructorProfile = lazy(() => import('./pages/InstructorProfile'));
 const InstructorDashboard = lazy(() => import('./pages/InstructorDashboard'));
 const Contact = lazy(() => import('./pages/Contact'));
@@ -79,7 +78,7 @@ const App: React.FC = () => (
                   <Route path="/courses" element={<Courses />} />
                   <Route path="/programs" element={<Programs />} />
                   <Route path="/course/:courseId" element={<CourseDetail />} />
-                  <Route path="/instructors" element={<InstructorDirectory />} />
+                  <Route path="/instructors" element={<Navigate to="/courses" replace />} />
                   <Route path="/instructor/dashboard" element={<InstructorDashboard />} />
                   <Route path="/instructor/apply" element={<Navigate to="/instructor/dashboard" replace />} />
                   <Route path="/instructor/:instructorId" element={<InstructorProfile />} />

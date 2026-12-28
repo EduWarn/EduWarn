@@ -4,7 +4,6 @@ import { cn } from '@/lib/utils';
 
 const links = [
   { path: '/courses', label: 'Learn' },
-  { path: '/instructors', label: 'Instructors' },
   { path: '/programs', label: 'Programs' },
   { path: '/library', label: 'Resources' },
   { path: '/blog', label: 'Articles' },
