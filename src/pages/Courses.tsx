@@ -82,6 +82,8 @@ const Courses: React.FC = () => {
         title="Learning Paths | EduWarn Nepal"
         description="Explore concept-first learning paths and academic support systems built to help students understand deeply and prepare with clarity."
         path="/courses"
+        keywords="online courses Nepal, free learning courses, science courses, mathematics courses, structured learning, EduWarn Nepal"
+        jsonLd={{"@context":"https://schema.org","@type":"CollectionPage","name":"EduWarn Nepal Courses","description":"Structured learning paths and courses from EduWarn Nepal.","url":"https://www.eduwarnnepal.com/courses"}}
       />
       <Navbar />
 
