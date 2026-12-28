@@ -3,6 +3,7 @@ import React, { useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { ArrowRight, BookOpen, BrainCircuit, Briefcase, Loader2, Sparkles, Target, TrendingUp } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
+import { supabase } from '@/integrations/supabase/client';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import { Button } from '../components/ui/button';
@@ -117,7 +118,20 @@ const Career = () => {
 
     try {
       const generatedPlan = createCareerPlan(profile);
+      const { data: { user } } = await supabase.auth.getUser();
+      const { error } = await supabase.from('career_planning_requests').insert({
+        user_id: user?.id ?? null,
+        full_name: profile.fullName.trim() || null,
+        focus_area: profile.focusArea.trim() || null,
+        interests: profile.interests.trim(),
+        strengths: profile.strengths.trim() || null,
+        financial_situation: profile.financialSituation,
+        goal: profile.goal.trim(),
+        generated_plan: generatedPlan,
+      });
+      if (error) throw error;
       setPlan(generatedPlan);
+      toast({ title: 'Your roadmap is ready', description: 'Your planning request has been saved.' });
     } catch {
       toast({ title: 'Roadmap unavailable', description: 'Your planning draft could not be prepared. Please try again.', variant: 'destructive' });
     } finally {
@@ -126,7 +140,7 @@ const Career = () => {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-950 text-slate-100">
+    <div className="min-h-screen flex flex-col bg-[#F5F4F0] text-[#171B2A]">
       <Helmet>
         <title>Career and Learning Planning | EduWarn</title>
         <meta name="description" content="Use a guided reflection worksheet to create a realistic starting plan for your learning and career decisions." />
@@ -135,17 +149,17 @@ const Career = () => {
 
       <Navbar />
 
-      <main className="flex-1 bg-slate-950">
-        <section className="border-b border-white/10 bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950">
+      <main className="flex-1 bg-[#F5F4F0]">
+        <section className="border-b border-[#DCD9D1] bg-[#E9E8F5]">
           <div className="container mx-auto px-4 py-16 md:py-20">
             <div className="mx-auto max-w-3xl text-center">
               <div className="inline-flex items-center gap-2 rounded-full border border-amber-400/40 bg-amber-400/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.22em] text-amber-300">
                 Guided planning worksheet
               </div>
-              <h1 className="mt-6 text-4xl font-black tracking-tight text-white md:text-6xl">
+              <h1 className="mt-6 text-4xl font-black tracking-tight text-[#171B2A] md:text-6xl">
                 Build your 3-year roadmap with clarity.
               </h1>
-              <p className="mt-5 text-lg text-slate-300 md:text-xl">
+              <p className="mt-5 text-lg text-[#626977] md:text-xl">
                 Get a practical learning and career path shaped by your interests, strengths, goals, and circumstances.
               </p>
             </div>
@@ -154,26 +168,26 @@ const Career = () => {
 
         <section className="container mx-auto px-4 py-12">
           <div className="grid gap-8 lg:grid-cols-[0.96fr_1.24fr]">
-            <div className="rounded-3xl border border-white/10 bg-white/5 p-6 shadow-2xl shadow-amber-500/5 backdrop-blur-sm">
+            <div className="rounded-3xl border border-[#DCD9D1] bg-white p-6 shadow-[0_12px_35px_rgba(23,27,42,.05)]">
               <div className="mb-6 flex items-center gap-3">
                 <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-amber-400/10 text-amber-300">
                   <BrainCircuit className="h-5 w-5" />
                 </div>
                 <div>
                   <h2 className="text-xl font-bold text-white">Your profile</h2>
-                  <p className="text-sm text-slate-400">Answer a few honest questions</p>
+                  <p className="text-sm text-[#7A8190]">Answer a few honest questions</p>
                 </div>
               </div>
 
               <div className="space-y-4">
                 <div>
-                  <label className="mb-1 block text-sm font-medium text-slate-200">Full name</label>
-                  <input value={profile.fullName} onChange={(e) => handleChange('fullName', e.target.value)} className="w-full rounded-xl border border-white/10 bg-slate-900 px-4 py-3 text-white outline-none ring-0 placeholder:text-slate-500 focus:border-amber-400" placeholder="Your name" />
+                  <label className="mb-1 block text-sm font-medium text-[#343A49]">Full name</label>
+                  <input value={profile.fullName} onChange={(e) => handleChange('fullName', e.target.value)} className="w-full rounded-xl border border-white/10 bg-white px-4 py-3 text-white outline-none ring-0 placeholder:text-slate-500 focus:border-amber-400" placeholder="Your name" />
                 </div>
 
                 <div>
                   <label className="mb-1 block text-sm font-medium text-slate-200">Current area of study or work</label>
-                  <input value={profile.focusArea} onChange={(e) => handleChange('focusArea', e.target.value)} className="w-full rounded-xl border border-white/10 bg-slate-900 px-4 py-3 text-white outline-none placeholder:text-slate-500 focus:border-amber-400" placeholder="Example: design, business, technology, or healthcare" />
+                  <input value={profile.focusArea} onChange={(e) => handleChange('focusArea', e.target.value)} className="w-full rounded-xl border border-white/10 bg-white px-4 py-3 text-white outline-none placeholder:text-slate-500 focus:border-amber-400" placeholder="Example: design, business, technology, or healthcare" />
                 </div>
 
                 <div>
@@ -202,7 +216,7 @@ const Career = () => {
                 </div>
 
                 <p className="rounded-xl border border-white/10 bg-white/5 p-3 text-xs leading-5 text-slate-300">
-                  This is a starting-point worksheet, not a prediction or professional counselling. Your answers are used in this browser and are not sent to EduWarn or stored in an account.
+                  Your answers and the draft roadmap are stored in EduWarn so the learning team can improve this planning resource. Do not include private or highly sensitive information.
                 </p>
 
                 <Button onClick={handleSubmit} disabled={isLoading} className="w-full bg-amber-400 text-slate-950 hover:bg-amber-300 font-bold py-6">
@@ -211,7 +225,7 @@ const Career = () => {
               </div>
             </div>
 
-            <div className="rounded-3xl border border-white/10 bg-slate-900/80 p-6 shadow-2xl shadow-emerald-500/5">
+            <div className="rounded-3xl border border-white/10 bg-white p-6 shadow-[0_12px_35px_rgba(23,27,42,.05)]">
               {plan ? (
                 <div className="space-y-6">
                   <div className="rounded-2xl border border-amber-400/40 bg-amber-400/10 p-4">
@@ -241,7 +255,7 @@ const Career = () => {
                     <h4 className="mb-4 flex items-center gap-2 text-xl font-bold text-white"><TrendingUp className="h-5 w-5 text-amber-300" /> 3-year roadmap</h4>
                     <div className="space-y-4">
                       {plan.roadmap.map((item) => (
-                        <div key={item.phase} className="rounded-2xl border border-white/10 bg-slate-950/80 p-4">
+                        <div key={item.phase} className="rounded-2xl border border-white/10 bg-[#F5F4F0] p-4">
                           <div className="mb-2 flex items-center justify-between gap-3">
                             <span className="rounded-full border border-amber-400/40 bg-amber-400/10 px-2 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-amber-300">{item.phase}</span>
                             <span className="text-sm text-slate-300">{item.focus}</span>

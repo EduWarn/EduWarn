@@ -107,6 +107,49 @@ export type Database = {
         }
         Relationships: []
       }
+      career_planning_requests: {
+        Row: {
+          created_at: string
+          financial_situation: string
+          focus_area: string | null
+          full_name: string | null
+          generated_plan: NonNullable<Json>
+          goal: string
+          id: string
+          interests: string
+          status: string
+          strengths: string | null
+          user_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          financial_situation?: string
+          focus_area?: string | null
+          full_name?: string | null
+          generated_plan: NonNullable<Json>
+          goal: string
+          id?: string
+          interests: string
+          status?: string
+          strengths?: string | null
+          user_id?: string | null
+        }
+        Update: {
+          created_at?: string
+          financial_situation?: string
+          focus_area?: string | null
+          full_name?: string | null
+          generated_plan?: NonNullable<Json>
+          goal?: string
+          id?: string
+          interests?: string
+          status?: string
+          strengths?: string | null
+          user_id?: string | null
+        }
+        Relationships: []
+      }
       contact_info_content: {
         Row: {
           content: NonNullable<Json>
@@ -400,6 +443,61 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      partnership_inquiries: {
+        Row: {
+          admin_notes: string | null
+          contact_person: string
+          created_at: string
+          email: string
+          id: string
+          location: string
+          organization_description: string
+          organization_name: string
+          partnership_type: string
+          phone: string
+          proposal: string | null
+          reviewed_at: string | null
+          status: string
+          updated_at: string
+          website: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          admin_notes?: string | null
+          contact_person: string
+          created_at?: string
+          email: string
+          id?: string
+          location: string
+          organization_description: string
+          organization_name: string
+          partnership_type: string
+          phone: string
+          proposal?: string | null
+          reviewed_at?: string | null
+          status?: string
+          updated_at?: string
+          website?: string | null
+        }
+        Update: {
+          admin_notes?: string | null
+          contact_person?: string
+          created_at?: string
+          email?: string
+          id?: string
+          location?: string
+          organization_description?: string
+          organization_name?: string
+          partnership_type?: string
+          phone?: string
+          proposal?: string | null
+          reviewed_at?: string | null
+          status?: string
+          updated_at?: string
+          website?: string | null
+        }
+        Relationships: []
       }
       programs: {
         Row: {
