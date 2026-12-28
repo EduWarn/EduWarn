@@ -12,6 +12,7 @@ import { Textarea } from '@/components/ui/textarea';
 import ImageUploader from '@/components/ImageUploader';
 import { supabase } from '@/integrations/supabase/client';
 import { Course } from '@/types/database';
+import CourseInstructorAssignment from '@/components/admin/CourseInstructorAssignment';
 import { toast } from 'sonner';
 
 type ManagedCourse = Course & {
@@ -206,7 +207,7 @@ const CourseManager: React.FC = () => {
                       <TableCell><div className="flex items-center gap-3">{course.image_url ? <img src={course.image_url} alt="" className="h-12 w-16 rounded-lg object-cover" /> : <div className="flex h-12 w-16 items-center justify-center rounded-lg bg-subtle text-secondary"><BookOpen className="h-5 w-5" /></div>}<div className="min-w-0"><p className="font-medium text-foreground">{course.title}</p><p className="mt-1 text-xs text-muted-foreground">{course.subject || item.category || 'Subject not set'} · {course.level || 'Level not set'}</p></div></div></TableCell>
                       <TableCell>{item.category || '—'}</TableCell>
                       <TableCell>{course.published ? <span className="inline-flex items-center gap-1 text-xs font-medium text-emerald-700"><Check className="h-4 w-4" /> Published</span> : <span className="inline-flex items-center gap-1 text-xs text-amber-700"><X className="h-4 w-4" /> Draft</span>}</TableCell>
-                      <TableCell><div className="flex justify-end gap-2"><Button size="sm" variant="outline" onClick={() => handleEdit(course)}><Edit className="h-4 w-4" /></Button><Button asChild size="sm" variant="outline"><Link to={'/admin/courses/' + course.id + '/content'}>Curriculum</Link></Button><Button size="sm" variant="outline" className="text-destructive" onClick={() => handleDelete(course.id)}><Trash2 className="h-4 w-4" /></Button></div></TableCell>
+                      <TableCell><div className="flex justify-end gap-2"><CourseInstructorAssignment courseId={course.id} courseTitle={course.title} compact /><Button size="sm" variant="outline" onClick={() => handleEdit(course)}><Edit className="h-4 w-4" /></Button><Button asChild size="sm" variant="outline"><Link to={'/admin/courses/' + course.id + '/content'}>Curriculum</Link></Button><Button size="sm" variant="outline" className="text-destructive" onClick={() => handleDelete(course.id)}><Trash2 className="h-4 w-4" /></Button></div></TableCell>
                     </TableRow>;
                   })}</TableBody>
                 </Table>

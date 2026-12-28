@@ -13,6 +13,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '@/components/ui/dialog';
 import { Skeleton } from '@/components/ui/skeleton';
 import { ArrowLeft, BookOpen, Clock3, Image as ImageIcon, Pencil, PlayCircle, Plus, Trash2, Video, ListPlus, Youtube, X, CheckCircle2 } from 'lucide-react';
+import CourseInstructorAssignment from '@/components/admin/CourseInstructorAssignment';
 import { toast } from 'sonner';
 
 type ModuleForm = { id?: string; title: string; description: string };
@@ -155,6 +156,7 @@ const AdminCourseContent: React.FC = () => {
           <p className="mt-2 text-sm text-muted-foreground">{modules?.length ?? 0} chapters · {totalLessons} lessons · {course?.published ? 'Live for learners' : 'Draft — only editors can see it'}</p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
+          {course && <CourseInstructorAssignment courseId={courseId} courseTitle={course.title} />}
           <Link to="/admin/courses" className="inline-flex min-h-10 items-center justify-center rounded-lg border border-border px-3 text-xs font-semibold text-muted-foreground hover:bg-subtle">Course settings</Link>
           <Button variant={course?.published ? 'outline' : 'default'} onClick={handlePublishToggle} disabled={publishing || !course || (!course.published && totalLessons === 0)}>{publishing ? 'Saving…' : course?.published ? 'Unpublish' : 'Publish course'}</Button>
           <Button onClick={() => setModuleForm({ title: '', description: '' })}><Plus className="mr-1.5 h-4 w-4" /> Add chapter</Button>
