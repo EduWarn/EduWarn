@@ -3,7 +3,8 @@ import { Link } from 'react-router-dom';
 import { BookOpen } from 'lucide-react';
 import type { LibraryItem } from '@/lib/library';
 
-const LibraryItemCard: React.FC<{ item: LibraryItem }> = ({ item }) => (
+const LibraryItemCard: React.FC<{ item: LibraryItem }> = ({ item }) => {
+  const content = (
   <Link
     to={item.href}
     className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card transition-colors hover:border-secondary/50"
@@ -34,7 +35,13 @@ const LibraryItemCard: React.FC<{ item: LibraryItem }> = ({ item }) => (
 
       </div>
     </div>
-  </Link>
-);
+  );
+
+  return item.external ? (
+    <a href={item.href} target="_blank" rel="noreferrer" className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card transition-colors hover:border-secondary/50">{content.props.children}</a>
+  ) : (
+    <Link to={item.href} className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card transition-colors hover:border-secondary/50">{content.props.children}</Link>
+  );
+};
 
 export default LibraryItemCard;

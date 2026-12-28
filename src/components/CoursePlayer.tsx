@@ -193,7 +193,6 @@ const CoursePlayer: React.FC<{ courseId: string }> = ({ courseId }) => {
               )}
 
               <div className="mt-6 space-y-4">
-                {activeLessonId && <TopicVideos lessonId={activeLessonId} />}
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
                     <h4 className="text-lg font-semibold text-foreground">{activeLesson?.title}</h4>
@@ -248,10 +247,12 @@ const CoursePlayer: React.FC<{ courseId: string }> = ({ courseId }) => {
             <div className="flex h-56 items-center justify-center rounded-2xl border border-dashed border-border/60 bg-muted/30 px-6 text-center text-muted-foreground">
               <div>
                 <BookOpen size={28} className="mx-auto mb-2 text-primary" />
-                <p className="font-medium">Select a lesson from the curriculum to begin learning.</p>
+                <p className="font-medium">{activeLessonId ? 'Lesson notes have not been added yet.' : 'Select a lesson from the curriculum to begin learning.'}</p>
+                {activeLessonId && <p className="mt-1 text-xs">Related videos for this topic will appear below when available.</p>}
               </div>
             </div>
           )}
+          {activeLessonId && <TopicVideos lessonId={activeLessonId} />}
         </div>
       </section>
 

@@ -4,7 +4,8 @@ export type LibraryItem = {
   id: string;
   title: string;
   summary: string;
-  type: 'Course' | 'Article';
+  type: 'Course' | 'Article' | 'Video';
+  external?: boolean;
   subject: string;
   imageUrl: string | null;
   publishedAt: string | null;
@@ -13,7 +14,7 @@ export type LibraryItem = {
 };
 
 export async function fetchLibraryItems(): Promise<LibraryItem[]> {
-  const [coursesResult, articlesResult] = await Promise.all([
+  const [coursesResult, articlesResult, videosResult] = await Promise.all([
     supabase
       .from('courses')
       .select('*')
@@ -26,10 +27,17 @@ export async function fetchLibraryItems(): Promise<LibraryItem[]> {
       .eq('published', true)
       .order('created_at', { ascending: false })
       .limit(40),
+    supabase
+      .from('eduwarn_youtube_videos')
+      .select('video_id,title,description,thumbnail_url,video_url,published_at,tags')
+      .eq('is_public', true)
+      .order('published_at', { ascending: false })
+      .limit(100),
   ]);
 
   if (coursesResult.error) throw coursesResult.error;
   if (articlesResult.error) throw articlesResult.error;
+  if (videosResult.error) throw videosResult.error;
 
   const courses = ((coursesResult.data ?? []) as unknown as Record<string, unknown>[]).map((item) => ({
     id: String(item.id),
@@ -55,7 +63,20 @@ export async function fetchLibraryItems(): Promise<LibraryItem[]> {
     tags: Array.isArray(item.tags) ? item.tags.map(String) : [],
   }));
 
-  return [...courses, ...articles].sort((a, b) =>
+  const videos = ((videosResult.data ?? []) as unknown as Record<string, unknown>[]).map((item) => ({
+    id: String(item.video_id),
+    title: String(item.title ?? 'Untitled video'),
+    summary: String(item.description ?? ''),
+    type: 'Video' as const,
+    subject: 'EduWarn YouTube',
+    imageUrl: typeof item.thumbnail_url === 'string' ? item.thumbnail_url : null,
+    publishedAt: typeof item.published_at === 'string' ? item.published_at : null,
+    href: String(item.video_url ?? ''),
+    external: true,
+    tags: Array.isArray(item.tags) ? item.tags.map(String) : [],
+  })).filter((item) => item.href.startsWith('https://'));
+
+  return [...courses, ...articles, ...videos].sort((a, b) =>
     new Date(b.publishedAt ?? 0).getTime() - new Date(a.publishedAt ?? 0).getTime()
   );
 }

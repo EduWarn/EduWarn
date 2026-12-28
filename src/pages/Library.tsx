@@ -12,7 +12,7 @@ const Library: React.FC = () => {
   const [searchParams] = useSearchParams();
   const [query, setQuery] = useState(searchParams.get('search') ?? '');
   useEffect(() => setQuery(searchParams.get('search') ?? ''), [searchParams]);
-  const [type, setType] = useState<'All' | 'Article' | 'Course'>('All');
+  const [type, setType] = useState<'All' | 'Article' | 'Course' | 'Video'>('All');
   const { data: items = [], isLoading, isError, refetch } = useQuery({
     queryKey: ['public-library'],
     queryFn: fetchLibraryItems,
@@ -37,7 +37,7 @@ const Library: React.FC = () => {
             <div><p className="text-[11px] font-bold uppercase tracking-[.2em] text-[#7375D8]">The library</p><h1 className="mt-4 max-w-3xl font-heading text-5xl font-extrabold leading-[.98] tracking-[-.07em] text-[#171B2A] md:text-7xl">Find the<br/>explanation.</h1><p className="mt-5 max-w-lg text-base leading-7 text-[#707785]">A growing collection of learning resources. Search by topic, subject or question.</p></div>
             <div className="md:justify-self-end md:w-full md:max-w-xl"><div className="flex flex-col gap-2 rounded-[18px] border border-[#E5E2DB] bg-white p-2 shadow-[0_14px_38px_rgba(23,27,42,.05)] sm:flex-row">
               <label className="flex min-h-12 flex-1 items-center gap-3 px-3"><Search className="h-5 w-5 shrink-0 text-[#777D8A]" aria-hidden="true"/><span className="sr-only">Search the library</span><input value={query} onChange={(event)=>setQuery(event.target.value)} placeholder="Search topics, subjects or questions" className="w-full bg-transparent text-sm text-[#171B2A] outline-none placeholder:text-[#969AA3]"/></label>
-              <div className="flex items-center gap-2 rounded-xl bg-[#F5F4F0] px-3"><SlidersHorizontal className="h-4 w-4 text-[#777D8A]" aria-hidden="true"/><label htmlFor="library-type" className="sr-only">Filter by resource type</label><select id="library-type" value={type} onChange={(event)=>setType(event.target.value as 'All'|'Article'|'Course')} className="min-h-12 bg-transparent pr-2 text-sm font-medium text-[#171B2A] outline-none"><option value="All">All resources</option><option value="Article">Articles</option><option value="Course">Courses</option></select></div>
+              <div className="flex items-center gap-2 rounded-xl bg-[#F5F4F0] px-3"><SlidersHorizontal className="h-4 w-4 text-[#777D8A]" aria-hidden="true"/><label htmlFor="library-type" className="sr-only">Filter by resource type</label><select id="library-type" value={type} onChange={(event)=>setType(event.target.value as 'All'|'Article'|'Course'|'Video')} className="min-h-12 bg-transparent pr-2 text-sm font-medium text-[#171B2A] outline-none"><option value="All">All resources</option><option value="Article">Articles</option><option value="Course">Courses</option><option value="Video">Videos</option></select></div>
             </div></div>
           </div></div>
         </section>
