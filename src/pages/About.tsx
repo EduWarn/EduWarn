@@ -90,6 +90,8 @@ const About: React.FC = () => {
         title="About EduWarn | Education, understanding and lifelong learning"
         description="Discover EduWarn Nepal’s mission to make high-quality learning accessible, understandable and useful beyond examinations."
         path="/about"
+        keywords="EduWarn Nepal mission, accessible education Nepal, lifelong learning, concept-first teaching, educational access"
+        jsonLd={{"@context":"https://schema.org","@type":"AboutPage","name":"About EduWarn Nepal","description":"EduWarn Nepal works to make knowledge easier to reach, understand and apply.","url":"https://www.eduwarnnepal.com/about","about":{"@type":"EducationalOrganization","name":"EduWarn Nepal","url":"https://www.eduwarnnepal.com"}}}
       />
       <Navbar />
       <main>
