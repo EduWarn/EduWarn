@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Link, Navigate } from 'react-router-dom';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { BadgeCheck, Clock3, ShieldCheck } from 'lucide-react';
+import { ShieldCheck } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import SEO from '@/components/SEO';
@@ -144,50 +144,32 @@ const InstructorDashboard: React.FC = () => {
     }
   };
 
-  const status = profile?.status;
-
-  if (!authLoading && !user) return <Navigate to="/profile" replace />;
+  // The workspace route is not a public entry point. Only accounts provisioned by an administrator can reach it.
+  if (authLoading || (user && isLoading)) return null;
+  if (!user || isError || !profile || profile.status !== 'approved') return <Navigate to="/profile" replace />;
   return (
     <div className="flex min-h-screen flex-col bg-background">
-      <SEO title="Instructor workspace | EduWarn Nepal" description="Create and manage your EduWarn instructor profile." path="/instructor/dashboard" />
+      <SEO title="Instructor workspace | EduWarn Nepal" description="Manage the teaching profile assigned to your EduWarn account." path="/instructor/dashboard" />
       <Navbar />
       <main className="container mx-auto w-full max-w-5xl flex-1 px-4 py-10 md:py-14">
         <div className="mb-8">
           <p className="text-xs font-bold uppercase tracking-[0.18em] text-secondary">Instructor workspace</p>
           <h1 className="mt-2 text-3xl font-bold text-foreground">Your teaching profile</h1>
-          <p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground">Build a complete public profile. EduWarn reviews new instructor applications before the verified instructor badge and public profile are activated.</p>
+          <p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground">Maintain the public teaching profile assigned to your account by the EduWarn team.</p>
         </div>
-        {authLoading || isLoading ? <div className="rounded-2xl border border-border p-8 text-sm text-muted-foreground">Loading your account…</div>
-        : isError ? (
-          <div className="rounded-2xl border border-border p-8 text-sm text-muted-foreground">Instructor access could not be verified. Refresh the page or contact EduWarn support. No application form has been opened.</div>
-        ) : !profile ? (
-          <div className="rounded-2xl border border-border p-8 text-center">
-            <h2 className="text-xl font-semibold">Instructor access is not enabled for this account</h2>
-            <p className="mt-2 text-sm text-muted-foreground">This workspace is available only to instructors added by the EduWarn team.</p>
-            <Button asChild variant="outline" className="mt-5"><Link to="/profile">Return to account</Link></Button>
-          </div>
-        ) : profile.status === 'suspended' ? (
-          <div className="rounded-2xl border border-border p-8 text-center">
-            <h2 className="text-xl font-semibold">Instructor access is currently suspended</h2>
-            <p className="mt-2 text-sm text-muted-foreground">This workspace is unavailable. Contact the EduWarn team if you believe this is an error.</p>
-            <Button asChild variant="outline" className="mt-5"><Link to="/profile">Return to account</Link></Button>
-          </div>
-        ) : (
-          <div className="space-y-6">
-            {profile && (
-              <div className="flex flex-col justify-between gap-4 rounded-2xl border border-border bg-card p-5 sm:flex-row sm:items-center">
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Application status</p>
-                  <div className="mt-2 flex items-center gap-2">
-                    {status === 'approved' ? <><ShieldCheck className="h-5 w-5 text-emerald-600" /><span className="font-semibold text-emerald-700">Approved instructor</span><InstructorBadge /></>
-                    : status === 'pending' ? <><Clock3 className="h-5 w-5 text-amber-600" /><span className="font-semibold">Awaiting review</span></>
-                    : <><BadgeCheck className="h-5 w-5 text-muted-foreground" /><span className="font-semibold">{status === 'rejected' ? 'Changes or further review required' : 'Instructor access suspended'}</span></>}
-                  </div>
-                  {profile.admin_notes && <p className="mt-2 text-sm text-muted-foreground">Admin note: {profile.admin_notes}</p>}
-                </div>
-                {status === 'approved' && <Button asChild variant="outline"><Link to={'/instructor/' + profile.id}>View public profile</Link></Button>}
+        <div className="space-y-6">
+          <div className="flex flex-col justify-between gap-4 rounded-2xl border border-border bg-card p-5 sm:flex-row sm:items-center">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Instructor access</p>
+              <div className="mt-2 flex items-center gap-2">
+                <ShieldCheck className="h-5 w-5 text-emerald-600" />
+                <span className="font-semibold text-emerald-700">Approved instructor</span>
+                <InstructorBadge />
               </div>
-            )}
+              {profile.admin_notes && <p className="mt-2 text-sm text-muted-foreground">Admin note: {profile.admin_notes}</p>}
+            </div>
+            <Button asChild variant="outline"><Link to={'/instructor/' + profile.id}>View public profile</Link></Button>
+          </div>
             <form onSubmit={handleSubmit} className="space-y-7 rounded-2xl border border-border bg-card p-5 md:p-8">
               <section>
                 <h2 className="text-lg font-semibold">Profile identity</h2>
@@ -226,8 +208,7 @@ const InstructorDashboard: React.FC = () => {
                 <Button type="submit" disabled={saving}>{saving ? 'Saving…' : 'Save profile changes'}</Button>
               </div>
             </form>
-          </div>
-        )}
+        </div>
       </main>
       <Footer />
     </div>
