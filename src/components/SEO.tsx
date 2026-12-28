@@ -12,6 +12,7 @@ interface SEOProps {
   type?: 'website' | 'article';
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
   keywords?: string;
+  noindex?: boolean;
 }
 
 const SEO: React.FC<SEOProps> = ({
@@ -22,6 +23,7 @@ const SEO: React.FC<SEOProps> = ({
   type = 'website',
   jsonLd,
   keywords,
+  noindex = false,
 }) => {
   const cleanPath = path.split('?')[0].split('#')[0];
   const canonicalPath = cleanPath.startsWith('/') ? cleanPath : '/' + cleanPath;
@@ -33,7 +35,7 @@ const SEO: React.FC<SEOProps> = ({
       <title>{title}</title>
       <meta name="description" content={description.slice(0, 160)} />
       {keywords && <meta name="keywords" content={keywords} />}
-      <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+      <meta name="robots" content={noindex ? "noindex, nofollow" : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"} />
       <link rel="canonical" href={url} />
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
