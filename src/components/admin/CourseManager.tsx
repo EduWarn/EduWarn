@@ -35,8 +35,8 @@ type InstructorOption = {
 
 type CourseForm = Partial<ManagedCourse> & { instructor_ids: string[] };
 
-const parseList = (value: string) => value.split(/[\\n,]/).map(item => item.trim()).filter(Boolean);
-const formatList = (value?: string[] | null) => (value || []).join('\\n');
+const parseList = (value: string) => value.split(/\r?\n|,/).map(item => item.trim()).filter(Boolean);
+const formatList = (value?: string[] | null) => (value || []).join('\n');
 
 const CourseManager: React.FC = () => {
   const { courses, isLoading, createCourse, updateCourse, deleteCourse } = useAdminCourses();
