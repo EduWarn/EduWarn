@@ -109,6 +109,9 @@ export type Database = {
       }
       career_planning_requests: {
         Row: {
+          admin_notes: string | null
+          contact_email: string | null
+          contact_phone: string | null
           created_at: string
           financial_situation: string
           focus_area: string | null
@@ -117,12 +120,17 @@ export type Database = {
           goal: string
           id: string
           interests: string
+          reviewed_at: string | null
+          reviewed_by: string | null
           status: string
           strengths: string | null
           user_id: string | null
         }
         ComputedFields: never
         Insert: {
+          admin_notes?: string | null
+          contact_email?: string | null
+          contact_phone?: string | null
           created_at?: string
           financial_situation?: string
           focus_area?: string | null
@@ -131,11 +139,16 @@ export type Database = {
           goal: string
           id?: string
           interests: string
+          reviewed_at?: string | null
+          reviewed_by?: string | null
           status?: string
           strengths?: string | null
           user_id?: string | null
         }
         Update: {
+          admin_notes?: string | null
+          contact_email?: string | null
+          contact_phone?: string | null
           created_at?: string
           financial_situation?: string
           focus_area?: string | null
@@ -144,6 +157,8 @@ export type Database = {
           goal?: string
           id?: string
           interests?: string
+          reviewed_at?: string | null
+          reviewed_by?: string | null
           status?: string
           strengths?: string | null
           user_id?: string | null
@@ -177,37 +192,89 @@ export type Database = {
       }
       contacts: {
         Row: {
+          admin_notes: string | null
           created_at: string
           email: string
           full_name: string
           id: string
           message: string
           phone: string
+          reviewed_at: string | null
+          reviewed_by: string | null
+          status: string
           subject: string
           whatsapp_opted_in: boolean
         }
         ComputedFields: never
         Insert: {
+          admin_notes?: string | null
           created_at?: string
           email: string
           full_name: string
           id?: string
           message: string
           phone: string
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: string
           subject: string
           whatsapp_opted_in?: boolean
         }
         Update: {
+          admin_notes?: string | null
           created_at?: string
           email?: string
           full_name?: string
           id?: string
           message?: string
           phone?: string
+          reviewed_at?: string | null
+          reviewed_by?: string | null
+          status?: string
           subject?: string
           whatsapp_opted_in?: boolean
         }
         Relationships: []
+      }
+      course_instructors: {
+        Row: {
+          course_id: string
+          created_at: string
+          display_order: number
+          instructor_id: string
+          is_primary: boolean
+        }
+        ComputedFields: never
+        Insert: {
+          course_id: string
+          created_at?: string
+          display_order?: number
+          instructor_id: string
+          is_primary?: boolean
+        }
+        Update: {
+          course_id?: string
+          created_at?: string
+          display_order?: number
+          instructor_id?: string
+          is_primary?: boolean
+        }
+        Relationships: [
+          {
+            foreignKeyName: "course_instructors_course_id_fkey"
+            columns: ["course_id"]
+            isOneToOne: false
+            referencedRelation: "courses"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "course_instructors_instructor_id_fkey"
+            columns: ["instructor_id"]
+            isOneToOne: false
+            referencedRelation: "instructors"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       course_lesson_content: {
         Row: {
@@ -215,6 +282,7 @@ export type Database = {
           content: string | null
           created_at: string
           lesson_id: string
+          thumbnail_url: string | null
           updated_at: string
           video_url: string | null
         }
@@ -224,6 +292,7 @@ export type Database = {
           content?: string | null
           created_at?: string
           lesson_id: string
+          thumbnail_url?: string | null
           updated_at?: string
           video_url?: string | null
         }
@@ -232,6 +301,7 @@ export type Database = {
           content?: string | null
           created_at?: string
           lesson_id?: string
+          thumbnail_url?: string | null
           updated_at?: string
           video_url?: string | null
         }
@@ -325,48 +395,75 @@ export type Database = {
       }
       courses: {
         Row: {
+          category: string | null
+          certificate_available: boolean
           created_at: string
           description: string
+          duration_label: string | null
+          featured: boolean
           id: string
           image_url: string | null
           instructor: string | null
+          language: string
+          learning_outcomes: string[]
           level: string | null
           published: boolean
           rating: number | null
+          requirements: string[]
           seats_left: number | null
+          short_description: string | null
           students_count: number | null
           subject: string | null
+          target_audience: string | null
           title: string
           updated_at: string
         }
         ComputedFields: never
         Insert: {
+          category?: string | null
+          certificate_available?: boolean
           created_at?: string
           description: string
+          duration_label?: string | null
+          featured?: boolean
           id?: string
           image_url?: string | null
           instructor?: string | null
+          language?: string
+          learning_outcomes?: string[]
           level?: string | null
           published?: boolean
           rating?: number | null
+          requirements?: string[]
           seats_left?: number | null
+          short_description?: string | null
           students_count?: number | null
           subject?: string | null
+          target_audience?: string | null
           title: string
           updated_at?: string
         }
         Update: {
+          category?: string | null
+          certificate_available?: boolean
           created_at?: string
           description?: string
+          duration_label?: string | null
+          featured?: boolean
           id?: string
           image_url?: string | null
           instructor?: string | null
+          language?: string
+          learning_outcomes?: string[]
           level?: string | null
           published?: boolean
           rating?: number | null
+          requirements?: string[]
           seats_left?: number | null
+          short_description?: string | null
           students_count?: number | null
           subject?: string | null
+          target_audience?: string | null
           title?: string
           updated_at?: string
         }
@@ -443,6 +540,88 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      instructors: {
+        Row: {
+          admin_notes: string | null
+          approved_at: string | null
+          avatar_url: string | null
+          bio: string
+          created_at: string
+          experience_years: number | null
+          full_name: string
+          headline: string | null
+          id: string
+          is_featured: boolean
+          linkedin_url: string | null
+          professional_title: string | null
+          public_email: string | null
+          public_phone: string | null
+          qualifications: string[]
+          reviewed_by: string | null
+          specializations: string[]
+          status: string
+          subjects: string[]
+          teaching_languages: string[]
+          updated_at: string
+          user_id: string
+          website_url: string | null
+          youtube_url: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          admin_notes?: string | null
+          approved_at?: string | null
+          avatar_url?: string | null
+          bio?: string
+          created_at?: string
+          experience_years?: number | null
+          full_name: string
+          headline?: string | null
+          id?: string
+          is_featured?: boolean
+          linkedin_url?: string | null
+          professional_title?: string | null
+          public_email?: string | null
+          public_phone?: string | null
+          qualifications?: string[]
+          reviewed_by?: string | null
+          specializations?: string[]
+          status?: string
+          subjects?: string[]
+          teaching_languages?: string[]
+          updated_at?: string
+          user_id: string
+          website_url?: string | null
+          youtube_url?: string | null
+        }
+        Update: {
+          admin_notes?: string | null
+          approved_at?: string | null
+          avatar_url?: string | null
+          bio?: string
+          created_at?: string
+          experience_years?: number | null
+          full_name?: string
+          headline?: string | null
+          id?: string
+          is_featured?: boolean
+          linkedin_url?: string | null
+          professional_title?: string | null
+          public_email?: string | null
+          public_phone?: string | null
+          qualifications?: string[]
+          reviewed_by?: string | null
+          specializations?: string[]
+          status?: string
+          subjects?: string[]
+          teaching_languages?: string[]
+          updated_at?: string
+          user_id?: string
+          website_url?: string | null
+          youtube_url?: string | null
+        }
+        Relationships: []
       }
       partnership_inquiries: {
         Row: {
@@ -608,6 +787,76 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      admin_list_instructors: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          admin_notes: string | null
+          approved_at: string | null
+          avatar_url: string | null
+          bio: string
+          created_at: string
+          experience_years: number | null
+          full_name: string
+          headline: string | null
+          id: string
+          is_featured: boolean
+          linkedin_url: string | null
+          professional_title: string | null
+          public_email: string | null
+          public_phone: string | null
+          qualifications: string[]
+          reviewed_by: string | null
+          specializations: string[]
+          status: string
+          subjects: string[]
+          teaching_languages: string[]
+          updated_at: string
+          user_id: string
+          website_url: string | null
+          youtube_url: string | null
+        }[]
+        SetofOptions: {
+          from: "*"
+          to: "instructors"
+          isOneToOne: false
+          isSetofReturn: true
+        }
+      }
+      get_my_instructor_profile: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          admin_notes: string | null
+          approved_at: string | null
+          avatar_url: string | null
+          bio: string
+          created_at: string
+          experience_years: number | null
+          full_name: string
+          headline: string | null
+          id: string
+          is_featured: boolean
+          linkedin_url: string | null
+          professional_title: string | null
+          public_email: string | null
+          public_phone: string | null
+          qualifications: string[]
+          reviewed_by: string | null
+          specializations: string[]
+          status: string
+          subjects: string[]
+          teaching_languages: string[]
+          updated_at: string
+          user_id: string
+          website_url: string | null
+          youtube_url: string | null
+        }[]
+        SetofOptions: {
+          from: "*"
+          to: "instructors"
+          isOneToOne: false
+          isSetofReturn: true
+        }
+      }
       get_user_role: { Args: { user_id: string }; Returns: string }
       insert_contact: {
         Args: {
@@ -622,6 +871,15 @@ export type Database = {
       }
       is_admin: { Args: { user_id: string }; Returns: boolean }
       is_super_admin: { Args: { user_id: string }; Returns: boolean }
+      review_instructor: {
+        Args: {
+          p_admin_notes?: string
+          p_instructor_id: string
+          p_is_featured?: boolean
+          p_status: string
+        }
+        Returns: undefined
+      }
     }
     Enums: {
       member_type_enum: "tutor" | "team_member"
