@@ -20,7 +20,6 @@ const Profile = lazy(() => import('./pages/Profile'));
 const Courses = lazy(() => import('./pages/Courses'));
 const Programs = lazy(() => import('./pages/Programs'));
 const CourseDetail = lazy(() => import('./pages/CourseDetail'));
-const InstructorDirectory = lazy(() => import('./pages/InstructorDirectory'));
 const InstructorProfile = lazy(() => import('./pages/InstructorProfile'));
 const InstructorDashboard = lazy(() => import('./pages/InstructorDashboard'));
 const Contact = lazy(() => import('./pages/Contact'));
