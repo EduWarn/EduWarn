@@ -67,7 +67,7 @@ const Signup = () => {
         password,
         options: {
           data: { full_name: sanitizedFullName, phone: sanitizedPhone },
-          emailRedirectTo: `${correctDomain}/login`,
+          emailRedirectTo: `${correctDomain}/login?redirect=${encodeURIComponent(redirectTo)}`,
         },
       });
 
@@ -76,7 +76,7 @@ const Signup = () => {
         toast({ title: "Signup Failed", description: error.message, variant: "destructive" });
       } else {
         toast({ title: "Signup Successful", description: "Please check your email to confirm your account." });
-        navigate('/login');
+        navigate('/login?redirect=' + encodeURIComponent(redirectTo));
       }
     } catch {
       setError("An unexpected error occurred. Please try again.");
