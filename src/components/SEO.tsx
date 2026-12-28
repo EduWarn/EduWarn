@@ -42,11 +42,12 @@ const SEO: React.FC<SEOProps> = ({
       <meta property="og:site_name" content="EduWarn Nepal" />
       <meta property="og:locale" content="en_NP" />
       <meta property="og:image" content={image} />
+      <meta property="og:image:alt" content="EduWarn Nepal educational learning platform" />
       <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:site" content="@EduWarnNepal" />
       <meta name="twitter:title" content={title} />
       <meta name="twitter:description" content={description} />
       <meta name="twitter:image" content={image} />
+      <meta name="twitter:image:alt" content="EduWarn Nepal educational learning platform" />
       {schemas.map((schema, index) => (
         <script key={index} type="application/ld+json">{JSON.stringify(schema)}</script>
       ))}
