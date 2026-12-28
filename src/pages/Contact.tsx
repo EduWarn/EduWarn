@@ -1,12 +1,11 @@
 import React, { useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import { MapPin, Phone, Mail, Clock, Send, MessageSquare } from 'lucide-react';
 import { submitContactForm, ContactFormData } from '../utils/contactHelpers';
 import { toast } from "sonner";
-import { Helmet } from "react-helmet-async";
+import SEO from '@/components/SEO';
 import { sanitizeInput, validateEmail, validatePhone, rateLimit } from '@/utils/security';
 import { useSectionContent } from '@/hooks/useSectionContent';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -65,14 +64,7 @@ const Contact = () => {
 
   return (
     <div className="min-h-screen flex flex-col">
-      <Helmet>
-        <title>Contact EduWarn Nepal | Team & Support</title>
-        <meta name="description" content="Contact the EduWarn Nepal team about courses, learning resources, corrections, partnerships and technical support." />
-        <link rel="canonical" href="https://www.eduwarnnepal.com/contact" />
-        <meta property="og:title" content="Contact EduWarn Nepal" />
-        <meta property="og:description" content="Reach the EduWarn team for learning support and collaboration." />
-        <meta property="og:url" content="https://www.eduwarnnepal.com/contact" />
-      </Helmet>
+      <SEO title="Contact EduWarn Nepal | Team & Support" description="Contact the EduWarn Nepal team about courses, learning resources, corrections, partnerships and technical support." path="/contact" keywords="contact EduWarn Nepal, education support Nepal, learning resource corrections, EduWarn team"/>
       <Navbar />
       <div className="bg-[#171B2A] text-white py-14 md:py-16">
         <div className="container mx-auto px-4">
