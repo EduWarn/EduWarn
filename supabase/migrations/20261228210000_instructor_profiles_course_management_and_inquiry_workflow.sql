@@ -64,6 +64,8 @@ alter table public.contacts
   add column if not exists reviewed_by uuid references auth.users(id) on delete set null;
 
 alter table public.career_planning_requests
+  add column if not exists contact_email text,
+  add column if not exists contact_phone text,
   add column if not exists admin_notes text,
   add column if not exists reviewed_at timestamptz,
   add column if not exists reviewed_by uuid references auth.users(id) on delete set null;
@@ -79,8 +81,17 @@ create policy "Admins can manage courses"
 -- Instructor profiles: public users see approved instructors only; applicants see their own row;
 -- administrators can inspect pending and rejected applications.
 alter table public.instructors enable row level security;
-grant select on public.instructors to anon, authenticated;
-grant insert on public.instructors to authenticated;
+revoke all on public.instructors from anon, authenticated;
+grant select (
+  id, full_name, professional_title, headline, bio, avatar_url, qualifications,
+  subjects, specializations, experience_years, teaching_languages, public_email,
+  public_phone, website_url, linkedin_url, youtube_url, status, is_featured
+) on public.instructors to anon, authenticated;
+grant insert (
+  user_id, full_name, professional_title, headline, bio, avatar_url, qualifications,
+  subjects, specializations, experience_years, teaching_languages, public_email,
+  public_phone, website_url, linkedin_url, youtube_url
+) on public.instructors to authenticated;
 grant update (
   full_name, professional_title, headline, bio, avatar_url, qualifications,
   subjects, specializations, experience_years, teaching_languages,
@@ -117,6 +128,43 @@ drop policy if exists "Admins can review all instructor profiles" on public.inst
 create policy "Admins can review all instructor profiles"
   on public.instructors for select to authenticated
   using (private.is_admin((select auth.uid())));
+
+
+-- Owners retrieve their own full application through a checked RPC so private
+-- ownership/moderation columns are never exposed by the public table grants.
+create or replace function public.get_my_instructor_profile()
+returns setof public.instructors
+language sql
+stable
+security definer
+set search_path = ''
+as $
+  select i.*
+    from public.instructors i
+   where i.user_id = (select auth.uid());
+$;
+
+revoke all on function public.get_my_instructor_profile() from public, anon;
+grant execute on function public.get_my_instructor_profile() to authenticated;
+
+-- Administrator list RPC returns moderation fields only after a database role check.
+create or replace function public.admin_list_instructors()
+returns setof public.instructors
+language plpgsql
+stable
+security definer
+set search_path = ''
+as $
+begin
+  if not private.is_admin((select auth.uid())) then
+    raise exception 'Administrator access required' using errcode = '42501';
+  end if;
+  return query select i.* from public.instructors i order by i.created_at desc;
+end;
+$;
+
+revoke all on function public.admin_list_instructors() from public, anon;
+grant execute on function public.admin_list_instructors() to authenticated;
 
 -- The profile owner has column-level UPDATE grants only for biography/contact fields.
 -- Moderation state and featured status are changed through this checked RPC.
@@ -185,6 +233,18 @@ create policy "Admins can manage course instructor assignments"
   on public.course_instructors for all to authenticated
   using (private.is_admin((select auth.uid())))
   with check (private.is_admin((select auth.uid())));
+
+-- Instructor image uploads are allowed only in the authenticated user's own folder.
+-- Existing admin-only image policies continue to govern all other folders.
+drop policy if exists "Instructors can upload their own profile images" on storage.objects;
+create policy "Instructors can upload their own profile images"
+  on storage.objects for insert to authenticated
+  with check (
+    bucket_id = 'images'
+    and (storage.foldername(name))[1] = 'tutors'
+    and (storage.foldername(name))[2] = (select auth.uid())::text
+    and storage.extension(name) = any (array['jpg','jpeg','png','gif','webp'])
+  );
 
 -- Contact inbox review actions are restricted to administrators.
 grant update (status, admin_notes, reviewed_at, reviewed_by) on public.contacts to authenticated;
