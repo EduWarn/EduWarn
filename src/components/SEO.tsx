@@ -29,9 +29,9 @@ const SEO: React.FC<SEOProps> = ({
   const canonicalPath = cleanPath.startsWith('/') ? cleanPath : '/' + cleanPath;
   const url = SITE_URL + canonicalPath;
   const schemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
-  const normalizedDescription = description.trim().replace(/\\s+/g, ' ');
+  const normalizedDescription = description.trim().replace(/\s+/g, ' ');
   const metaDescription = normalizedDescription.length > 160
-    ? normalizedDescription.slice(0, 157).replace(/\\s+\\S*$/, '') + '...'
+    ? normalizedDescription.slice(0, 157).replace(/\s+\S*$/, '') + '...'
     : normalizedDescription;
 
   return (
