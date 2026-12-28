@@ -42,7 +42,7 @@ const Profile: React.FC = () => {
 
   if (!user) return (
     <div className="flex min-h-screen flex-col bg-background">
-      <SEO title="My Account | EduWarn" description="Sign in to view your EduWarn account." path="/profile"/>
+      <SEO title="My Account | EduWarn" description="Sign in to view your EduWarn account." path="/profile" noindex/>
       <Navbar/>
       <main className="container mx-auto flex flex-1 items-center justify-center px-4 py-16">
         <Card className="w-full max-w-md border-border shadow-none"><CardContent className="p-8 text-center">
