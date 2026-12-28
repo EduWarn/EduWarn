@@ -28,7 +28,7 @@ const LibraryItemCard: React.FC<{ item: LibraryItem }> = ({ item }) => {
         <h3 className="text-lg font-semibold leading-snug text-foreground group-hover:text-secondary">{item.title}</h3>
         {item.summary && <p className="mt-2 line-clamp-3 text-sm leading-6 text-muted-foreground">{item.summary}</p>}
         <div className="mt-auto flex items-center justify-between pt-5 text-sm font-semibold text-secondary">
-          <span>Open resource</span>
+          <span>Open resource</span><ExternalLink className="h-4 w-4" aria-hidden="true"/>
         </div>
       </div>
     </>
