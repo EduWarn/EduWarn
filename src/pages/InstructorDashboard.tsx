@@ -185,7 +185,7 @@ const InstructorDashboard: React.FC = () => {
   if (!user || isError || !profile || profile.status !== 'approved') return <Navigate to="/profile" replace />;
   return (
     <div className="flex min-h-screen flex-col bg-background">
-      <SEO title="Instructor workspace | EduWarn Nepal" description="Manage the teaching profile assigned to your EduWarn account." path="/instructor/dashboard" />
+      <SEO title="Instructor workspace | EduWarn Nepal" description="Manage the teaching profile assigned to your EduWarn account." path="/instructor/dashboard" noindex />
       <Navbar />
       <main className="container mx-auto w-full max-w-5xl flex-1 px-4 py-10 md:py-14">
         <div className="mb-8">
