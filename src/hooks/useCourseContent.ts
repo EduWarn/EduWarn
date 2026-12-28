@@ -122,8 +122,8 @@ export const useDeleteModule = () => {
 export const useSaveLesson = () => {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: async (input: Partial<CourseLesson> & { course_id: string; module_id: string; title: string }) => {
-      const { course_id, content, video_url, attachment_url, thumbnail_url, ...meta } = input;
+    mutationFn: async (input: Partial<CourseLesson> & { course_id: string; module_id: string; title: string; youtube_video_id?: string }) => {
+      const { course_id, content, video_url, attachment_url, thumbnail_url, youtube_video_id, ...meta } = input;
       let lessonId = input.id as string | undefined;
 
       if (lessonId) {
@@ -164,11 +164,24 @@ export const useSaveLesson = () => {
           thumbnail_url: thumbnail_url ?? null,
         }, { onConflict: 'lesson_id' });
       if (ce) throw ce;
+
+      if (youtube_video_id) {
+        const { error: videoError } = await supabase.from('eduwarn_youtube_videos').update({
+          matched_lesson_id: lessonId!,
+          mapping_status: 'manual',
+          mapping_reason: 'Selected from the EduWarn YouTube library in the lesson editor',
+          mapping_score: null,
+        }).eq('video_id', youtube_video_id);
+        if (videoError) throw videoError;
+      }
+
+      return lessonId!;
     },
-    onSuccess: (_, v) => {
+    onSuccess: (lessonId, v) => {
       toast.success('Lesson saved');
       qc.invalidateQueries({ queryKey: ['course-content', v.course_id] });
-      if (v.id) qc.invalidateQueries({ queryKey: ['lesson-detail', v.id] });
+      qc.invalidateQueries({ queryKey: ['lesson-detail', lessonId] });
+      qc.invalidateQueries({ queryKey: ['admin-youtube-library'] });
     },
     onError: (e: any) => toast.error(e.message),
   });
