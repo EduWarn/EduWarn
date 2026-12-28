@@ -87,7 +87,7 @@ const AdminCourseContent: React.FC = () => {
 
   const handleBulkLessonSave = async () => {
     if (!bulkLessonForm || !courseId) return;
-    const titles = bulkLessonForm.titles.split(/\\r?\\n/).map(title => title.trim()).filter(Boolean);
+    const titles = bulkLessonForm.titles.split(/\r?\n/).map(title => title.trim()).filter(Boolean);
     if (!titles.length) {
       toast.error('Enter at least one lesson title.');
       return;
@@ -210,7 +210,7 @@ const AdminCourseContent: React.FC = () => {
             <div className="space-y-3">
               <p className="text-sm text-muted-foreground">Paste or type lesson titles. Put each lesson on a separate line. The order here becomes the order learners see.</p>
               <Textarea rows={9} value={bulkLessonForm.titles} onChange={e => setBulkLessonForm({ ...bulkLessonForm, titles: e.target.value })} placeholder={'Introduction to the topic\nKey concepts\nWorked examples\nPractice questions'} />
-              <p className="text-xs text-muted-foreground">{bulkLessonForm.titles.split(/\\r?\\n/).map(v => v.trim()).filter(Boolean).length} lesson titles detected · maximum 100 per batch</p>
+              <p className="text-xs text-muted-foreground">{bulkLessonForm.titles.split(/\r?\n/).map(v => v.trim()).filter(Boolean).length} lesson titles detected · maximum 100 per batch</p>
             </div>
           )}
           <DialogFooter>
