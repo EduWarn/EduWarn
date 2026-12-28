@@ -1,16 +1,12 @@
 import React from 'react';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
-import { Helmet } from 'react-helmet-async';
+import SEO from '@/components/SEO';
 
 const PrivacyPolicy = () => {
   return (
     <div className="min-h-screen flex flex-col">
-      <Helmet>
-        <title>Privacy Policy | EduWarn Nepal - Free Learning Platform</title>
-        <meta name="description" content="Read EduWarn Nepal's privacy policy. Learn how we collect, use, and protect your personal information while you access free learning resources." />
-        <link rel="canonical" href="https://eduwarnnepal.com/privacy-policy" />
-      </Helmet>
+      <SEO title="Privacy Policy | EduWarn Nepal" description="Read how EduWarn Nepal collects, uses and protects personal information when you use our website and learning services." path="/privacy" keywords="EduWarn Nepal privacy policy, data protection, website privacy"/>
       <Navbar />
       
       <main className="flex-grow bg-background py-12">
