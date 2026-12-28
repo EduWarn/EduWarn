@@ -1,41 +1,38 @@
-# EduWarn
+# EduWarn Nepal
 
-EduWarn is a learning and knowledge initiative from Nepal. Its purpose is to make high-quality learning accessible and understandable, and help people turn knowledge into capability.
+EduWarn is an independent education initiative from Nepal. The platform is designed to make reliable learning accessible, understandable and useful beyond examinations.
 
-The platform is being developed as a connected learning library and learning environment. Public learning resources should remain accessible without forced registration.
+## Product structure
 
-## Product direction
+The public website keeps four distinct content destinations:
 
-The institutional strategy is maintained in:
+- **Courses** — structured lessons and guided learning paths.
+- **Resources** — independent study materials such as model question sets, solved papers, formula sheets, exam kits, research papers, notes and worksheets.
+- **Articles** — editorial explanations, educational perspectives and ideas.
+- **Programs** — workshops and learning events, where available.
 
-- [EduWarn Master Strategy](docs/EDUWARN_MASTER_STRATEGY.md)
-- [Website Product Redesign Direction](docs/PRODUCT_REDESIGN_DIRECTION.md)
+Approved instructors have public profiles and can be assigned to courses and individual lessons. The private instructor workspace is separate from public instructor profiles.
 
-The strategy covers the institutional mission, learning method, academic quality, content production, Nepal and international audiences, educator collaboration, partnerships, sustainability, governance, technology and impact measurement.
+## Main public routes
 
-## Current application
+- `/` — homepage
+- `/courses` and `/course/:courseId` — structured learning
+- `/library` — published study resources
+- `/blog` and `/blog/:slug` — articles (the `/articles` routes are compatibility aliases)
+- `/instructors` and `/instructor/:instructorId` — approved instructor directory and profiles
+- `/programs` — active programs and events
+- `/about`, `/contact`, `/partnership`, `/career` — institutional and enquiry pages
 
-The existing application uses:
+Legacy routes such as `/explore` and `/search` redirect to the current course or resource destinations. They remain for URL compatibility.
 
-- React 18 and TypeScript
-- Vite
+## Technology
+
+- React 18, TypeScript and Vite
 - React Router
 - Tailwind CSS and Radix/shadcn-style components
 - TanStack Query
-- Supabase (PostgreSQL, Auth and Edge Functions)
-- TipTap for rich-text editing
-
-### Main public routes
-
-- `/` — homepage
-- `/explore` — discovery
-- `/library` — published resources
-- `/search` — search across the current library adapter
-- `/about` — institutional mission and values
-- `/blog` and `/blog/:slug` — existing article URLs
-- `/courses` and `/course/:courseId` — existing course URLs
-
-Existing contact, career, program, account and policy routes remain available during the transition.
+- Supabase PostgreSQL, Auth, Row Level Security and Edge Functions
+- TipTap rich-text editor
 
 ## Local development
 
@@ -56,39 +53,34 @@ Use Bun (the repository includes `bun.lock`).
    bun run dev
    ```
 
-Vite environment values beginning with `VITE_` are exposed to client-side code. They must contain only public configuration and publishable keys. **Never place a Supabase service-role key, database password or other server secret in a Vite variable.**
+Vite environment values beginning with `VITE_` are exposed to client-side code. They must contain only public configuration and publishable keys. Never place a Supabase service-role key, database password or other server secret in a Vite variable.
 
-The Supabase client retains the current project's public configuration as a fallback for the existing deployment while preferring environment variables when supplied.
-
-## Quality commands
+## Quality checks
 
 - `bun run lint` — ESLint
 - `bun run typecheck` — TypeScript application check
 - `bun run build` — production Vite build
-- `bun run check` — lint, typecheck and build in sequence
+- `bun run check` — all three checks in sequence
 
-The GitHub Actions workflow runs these checks on pushes and pull requests to `main`.
+GitHub Actions runs lint, typecheck and the production build for pushes and pull requests to `main`.
 
 ## Supabase and deployment
 
-- Supabase schema and function code are under `supabase/`.
-- The current migration history includes a consolidated legacy schema file. Do not assume it exactly matches the production database.
-- Inspect and back up the production database, storage and policies before applying schema changes.
-- Edge Functions that use service-role credentials must verify the caller and enforce the exact required role server-side.
-- Vercel currently uses an SPA rewrite. Preserve route compatibility when changing public URLs.
+- Database migrations and Edge Function source are under `supabase/`.
+- The production database may contain operational state not represented by local seed files. Review and back up production data, storage and policies before schema changes.
+- Enforce user ownership through RLS and admin permissions server-side.
+- Edge Functions using service-role credentials must verify the caller and enforce the required role.
+- Rich-text content must be sanitized before rendering.
+- Vercel serves the Vite application with an SPA rewrite. Preserve route compatibility when changing public URLs.
 
-## Important migration note
+## Search and content publishing
 
-The new Explore, Library and Search experience currently uses a **transition adapter** over the existing published `courses` and `blog_posts` tables. It is not yet the final unified content model and its search is not yet PostgreSQL full-text search.
+- Public resource pages read published rows from `resource_items`; drafts are available only to authorized content managers.
+- Public articles read published rows from `blog_posts`.
+- Courses and lessons are maintained separately from independent downloadable resources.
+- Keep the sitemap and `public/llms.txt` aligned with canonical public routes.
+- Do not publish placeholder resources, fabricated learner numbers, unsupported ratings or unverified testimonials.
 
-The planned content engine, bilingual content workflow, editorial review, revision history, related-topic graph, bookmarks, notes and learner progress require further schema and CMS work. That work must be staged, backed up and tested before production rollout.
+## Educational quality
 
-## Security and editorial principles
-
-- No service-role key in frontend code or Vite environment variables.
-- Enforce user ownership through Supabase RLS.
-- Enforce admin permissions on the server, not only by hiding UI controls.
-- Sanitize authored rich text before rendering.
-- Review educational claims, calculations, references and translations before publication.
-- Do not invent learner numbers, course ratings, limited-seat counts or testimonials.
-- Preserve existing public URLs or provide tested redirects.
+Review educational claims, calculations, references and translations before publication. Preserve scientific and academic accuracy while making explanations accessible. Align exam materials with the relevant curriculum and specification grid.
