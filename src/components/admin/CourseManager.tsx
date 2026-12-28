@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Check, Edit, Loader2, Plus, Search, Trash2, X, BookOpen } from 'lucide-react';
 import { useAdminCourses } from '@/hooks/useAdminCourses';
@@ -41,6 +41,7 @@ const formatList = (value?: string[] | null) => (value || []).join('\\n');
 const CourseManager: React.FC = () => {
   const { courses, isLoading, createCourse, updateCourse, deleteCourse } = useAdminCourses();
   const queryClient = useQueryClient();
+  const navigate = useNavigate();
   const [searchQuery, setSearchQuery] = useState('');
   const [activeTab, setActiveTab] = useState('list');
   const [saving, setSaving] = useState(false);
@@ -104,8 +105,8 @@ const CourseManager: React.FC = () => {
 
   const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
-    if (!formData.title?.trim() || !formData.description?.trim()) {
-      toast.error('Course title and description are required.');
+    if (!formData.title?.trim()) {
+      toast.error('Enter a course title to continue.');
       return;
     }
     setSaving(true);
@@ -113,7 +114,7 @@ const CourseManager: React.FC = () => {
       const assigned = instructors.filter(item => formData.instructor_ids.includes(item.id));
       const payload: Record<string, unknown> = {
         title: formData.title.trim(),
-        description: formData.description.trim(),
+        description: formData.description?.trim() || formData.short_description?.trim() || `Learning materials for ${formData.title.trim()} are being prepared.`,
         short_description: formData.short_description?.trim() || null,
         image_url: formData.image_url || null,
         level: formData.level || null,
@@ -130,8 +131,9 @@ const CourseManager: React.FC = () => {
         published: !!formData.published,
         updated_at: new Date().toISOString(),
       };
-      const saved = editingCourse
-        ? await updateCourse(editingCourse.id, payload as any)
+      const wasEditing = !!editingCourse;
+      const saved = wasEditing
+        ? await updateCourse(editingCourse!.id, payload as any)
         : await createCourse(payload as any);
       if (!saved?.id) throw new Error('Course was saved but its identifier was not returned.');
 
@@ -151,8 +153,12 @@ const CourseManager: React.FC = () => {
       await queryClient.invalidateQueries({ queryKey: ['course-instructors', saved.id] });
       await queryClient.invalidateQueries({ queryKey: ['courses-published'] });
 
-      toast.success(editingCourse ? 'Course details updated.' : 'Course created.');
+      toast.success(wasEditing ? 'Course details updated.' : 'Course created as a draft. Add its chapters and lessons next.');
       resetForm();
+      if (!wasEditing) {
+        navigate(`/admin/courses/${saved.id}/content`);
+        return;
+      }
       setActiveTab('list');
     } catch (error) {
       toast.error(error instanceof Error ? error.message : 'Could not save this course.');
@@ -173,7 +179,7 @@ const CourseManager: React.FC = () => {
   return (
     <div className="space-y-6">
       <header className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
-        <div><p className="text-xs font-semibold uppercase tracking-[0.18em] text-secondary">Administration / Learning</p><h1 className="mt-2 text-3xl font-bold text-foreground">Course management</h1><p className="mt-2 text-sm text-muted-foreground">Create, edit, publish and maintain every course detail from this workspace.</p></div>
+        <div><p className="text-xs font-semibold uppercase tracking-[0.18em] text-secondary">Administration / Learning</p><h1 className="mt-2 text-3xl font-bold text-foreground">Course management</h1><p className="mt-2 text-sm text-muted-foreground">Start with a title, build the curriculum, then publish when it is ready.</p></div>
         <Button onClick={() => { resetForm(); setActiveTab('form'); }}><Plus className="mr-2 h-4 w-4" /> New course</Button>
       </header>
 
@@ -211,11 +217,11 @@ const CourseManager: React.FC = () => {
         <TabsContent value="form">
           <form onSubmit={handleSubmit} className="space-y-6">
             <Card className="border-border shadow-none">
-              <CardHeader><CardTitle>Course overview</CardTitle></CardHeader>
+              <CardHeader><CardTitle>1. Start your course</CardTitle><p className="text-sm text-muted-foreground">Only the course title is required now. You can complete the other details later.</p></CardHeader>
               <CardContent className="grid gap-5 md:grid-cols-2">
                 <label className="space-y-2 text-sm font-medium md:col-span-2">Course title *<Input value={formData.title || ''} onChange={e => setField('title', e.target.value)} required maxLength={180} placeholder="e.g. Conceptual Science for Class 10" /></label>
                 <label className="space-y-2 text-sm font-medium md:col-span-2">Short description<Input value={formData.short_description || ''} onChange={e => setField('short_description', e.target.value)} maxLength={260} placeholder="A clear one- or two-sentence course summary" /></label>
-                <label className="space-y-2 text-sm font-medium md:col-span-2">Full course description *<Textarea rows={6} value={formData.description || ''} onChange={e => setField('description', e.target.value)} required placeholder="Explain what this course covers, how it is taught and what learners should expect." /></label>
+                
                 <label className="space-y-2 text-sm font-medium">Subject<Input value={formData.subject || ''} onChange={e => setField('subject', e.target.value)} placeholder="Science, Mathematics, Computer…" /></label>
                 <label className="space-y-2 text-sm font-medium">Category<Input value={formData.category || ''} onChange={e => setField('category', e.target.value)} placeholder="School, foundational, skills…" /></label>
                 <label className="space-y-2 text-sm font-medium">Level<Input value={formData.level || ''} onChange={e => setField('level', e.target.value)} placeholder="Class 10, beginner, intermediate…" /></label>
@@ -225,15 +231,22 @@ const CourseManager: React.FC = () => {
                 <div className="space-y-2 text-sm font-medium md:col-span-2"><span>Course cover image</span><ImageUploader type="course" currentImage={formData.image_url} onImageUploaded={url => setField('image_url', url || null)} /></div>
               </CardContent>
             </Card>
-            <Card className="border-border shadow-none">
-              <CardHeader><CardTitle>Learning design</CardTitle></CardHeader>
+            <details className="group rounded-2xl border border-border bg-card p-5">
+              <summary className="cursor-pointer list-none text-sm font-semibold text-foreground">More course details <span className="ml-2 text-xs font-normal text-muted-foreground">Description, outcomes, requirements and instructors</span></summary>
+              <div className="mt-5 space-y-5">
+                <Card className="border-border shadow-none">
+                  <CardHeader><CardTitle>Course description</CardTitle></CardHeader>
+                  <CardContent><Textarea rows={5} value={formData.description || ''} onChange={e => setField('description', e.target.value)} placeholder="Explain what this course covers, how it is taught and what learners should expect." /></CardContent>
+                </Card>
+                <Card className="border-border shadow-none">
+                  <CardHeader><CardTitle>Learning design</CardTitle></CardHeader>
               <CardContent className="grid gap-5 md:grid-cols-2">
                 <label className="space-y-2 text-sm font-medium">Learning outcomes<Textarea rows={5} value={formatList(formData.learning_outcomes)} onChange={e => setField('learning_outcomes', parseList(e.target.value))} placeholder="One outcome per line" /></label>
                 <label className="space-y-2 text-sm font-medium">Prerequisites / requirements<Textarea rows={5} value={formatList(formData.requirements)} onChange={e => setField('requirements', parseList(e.target.value))} placeholder="One requirement per line" /></label>
               </CardContent>
             </Card>
-            <Card className="border-border shadow-none">
-              <CardHeader><CardTitle>Instructor assignment</CardTitle><p className="text-sm text-muted-foreground">Only approved instructor profiles can be assigned. The first selected instructor is the primary instructor.</p></CardHeader>
+                <Card className="border-border shadow-none">
+                  <CardHeader><CardTitle>Instructor assignment</CardTitle><p className="text-sm text-muted-foreground">Only approved instructor profiles can be assigned. The first selected instructor is the primary instructor.</p></CardHeader>
               <CardContent>
                 {instructors.length === 0 ? <p className="text-sm text-muted-foreground">No approved instructors yet. Review instructor applications first.</p> : <div className="grid gap-3 sm:grid-cols-2">{instructors.map(instructor => {
                   const checked = formData.instructor_ids.includes(instructor.id);
@@ -245,15 +258,17 @@ const CourseManager: React.FC = () => {
                 })}</div>}
               </CardContent>
             </Card>
-            <Card className="border-border shadow-none">
-              <CardHeader><CardTitle>Publishing</CardTitle></CardHeader>
+                <Card className="border-border shadow-none">
+                  <CardHeader><CardTitle>Publishing</CardTitle></CardHeader>
               <CardContent className="space-y-4">
                 <label className="flex items-start gap-3 text-sm"><input type="checkbox" checked={!!formData.certificate_available} onChange={e => setField('certificate_available', e.target.checked)} className="mt-0.5 h-4 w-4 rounded border-input" /><span><strong>Certificate available</strong><span className="mt-1 block text-muted-foreground">Indicate whether learners receive a certificate for this course.</span></span></label>
                 <label className="flex items-start gap-3 text-sm"><input type="checkbox" checked={!!formData.featured} onChange={e => setField('featured', e.target.checked)} className="mt-0.5 h-4 w-4 rounded border-input" /><span><strong>Feature this course</strong><span className="mt-1 block text-muted-foreground">Mark this course as a featured item in future discovery sections.</span></span></label>
                 <label className="flex items-start gap-3 text-sm"><input type="checkbox" checked={!!formData.published} onChange={e => setField('published', e.target.checked)} className="mt-0.5 h-4 w-4 rounded border-input" /><span><strong>Publish course</strong><span className="mt-1 block text-muted-foreground">Published courses are visible to learners.</span></span></label>
               </CardContent>
-            </Card>
-            <div className="flex flex-wrap justify-end gap-3"><Button type="button" variant="outline" onClick={() => { resetForm(); setActiveTab('list'); }}>Cancel</Button><Button type="submit" disabled={saving || isLoading}>{saving && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}{editingCourse ? 'Save course changes' : 'Create course'}</Button></div>
+                </Card>
+              </div>
+            </details>
+            <div className="flex flex-wrap items-center justify-between gap-3"><p className="text-xs text-muted-foreground">New courses are saved as drafts. You will go straight to the curriculum editor.</p><div className="flex gap-3"><Button type="button" variant="outline" onClick={() => { resetForm(); setActiveTab('list'); }}>Cancel</Button><Button type="submit" disabled={saving || isLoading}>{saving && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}{editingCourse ? 'Save course changes' : 'Create course & add lessons'}</Button></div></div>
           </form>
         </TabsContent>
       </Tabs>
