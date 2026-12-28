@@ -74,7 +74,7 @@ const Contact = () => {
         <meta property="og:url" content="https://www.eduwarnnepal.com/contact" />
       </Helmet>
       <Navbar />
-      <div className="bg-primary text-white py-12">
+      <div className="bg-[#171B2A] text-white py-14 md:py-16">
         <div className="container mx-auto px-4">
           <h1 className="text-3xl md:text-4xl font-bold mb-4">Contact EduWarn</h1>
           <p className="text-lg max-w-2xl">Send a message about learning resources, corrections, contributions or institutional collaboration.</p>
@@ -85,8 +85,8 @@ const Contact = () => {
         <div className="container mx-auto px-4">
           <div className="bg-card rounded-xl shadow-lg overflow-hidden border">
             <div className="grid grid-cols-1 md:grid-cols-2">
-              <div className="p-8 md:p-12 bg-primary text-white">
-                <h2 className="text-2xl font-bold mb-6">Contact Information</h2>
+              <div className="relative overflow-hidden p-8 md:p-12 bg-[#171B2A] text-white"><div className="pointer-events-none absolute -right-12 -top-12 h-44 w-44 rounded-full border-[24px] border-[#8DCBC0]/15"/>
+                <p className="mb-2 text-[10px] font-bold uppercase tracking-[.2em] text-[#8DCBC0]">A direct line to the team</p><h2 className="text-2xl font-bold mb-6">Contact information</h2>
                 {contentLoading ? (
                   <div className="space-y-6">{[1,2,3,4].map(i => <Skeleton key={i} className="h-16 w-full bg-white/20" />)}</div>
                 ) : (
