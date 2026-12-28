@@ -20,6 +20,9 @@ const Profile = lazy(() => import('./pages/Profile'));
 const Courses = lazy(() => import('./pages/Courses'));
 const Programs = lazy(() => import('./pages/Programs'));
 const CourseDetail = lazy(() => import('./pages/CourseDetail'));
+const InstructorDirectory = lazy(() => import('./pages/InstructorDirectory'));
+const InstructorProfile = lazy(() => import('./pages/InstructorProfile'));
+const InstructorDashboard = lazy(() => import('./pages/InstructorDashboard'));
 const Contact = lazy(() => import('./pages/Contact'));
 const PartnershipForm = lazy(() => import('./pages/PartnershipForm'));
 const Login = lazy(() => import('./pages/Login'));
@@ -36,6 +39,7 @@ const AdminInsights = lazy(() => import('./pages/AdminInsights'));
 const AdminUsers = lazy(() => import('./pages/AdminUsers'));
 const AdminPrograms = lazy(() => import('./pages/AdminPrograms'));
 const AdminCourseContent = lazy(() => import('./pages/AdminCourseContent'));
+const AdminInstructors = lazy(() => import('./pages/AdminInstructors'));
 const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'));
 const TermsOfService = lazy(() => import('./pages/TermsOfService'));
 const CookiePolicy = lazy(() => import('./pages/CookiePolicy'));
@@ -75,6 +79,10 @@ const App: React.FC = () => (
                   <Route path="/courses" element={<Courses />} />
                   <Route path="/programs" element={<Programs />} />
                   <Route path="/course/:courseId" element={<CourseDetail />} />
+                  <Route path="/instructors" element={<InstructorDirectory />} />
+                  <Route path="/instructor/dashboard" element={<InstructorDashboard />} />
+                  <Route path="/instructor/apply" element={<Navigate to="/instructor/dashboard" replace />} />
+                  <Route path="/instructor/:instructorId" element={<InstructorProfile />} />
                   <Route path="/contact" element={<Contact />} />
                   <Route path="/partnership" element={<PartnershipForm />} />
                   <Route path="/login" element={<Login />} />
@@ -89,6 +97,7 @@ const App: React.FC = () => (
                   <Route path="/admin/setup" element={<Navigate to="/admin/users" replace />} />
                   <Route path="/admin" element={<AdminLayout allowedRoles={['super_admin', 'content_editor', 'analytics_viewer']}><AdminDashboard /></AdminLayout>} />
                   <Route path="/admin/courses" element={<AdminLayout allowedRoles={['super_admin', 'content_editor']}><AdminCourses /></AdminLayout>} />
+                  <Route path="/admin/instructors" element={<AdminLayout allowedRoles={['super_admin']}><AdminInstructors /></AdminLayout>} />
                   <Route path="/admin/youtube" element={<AdminLayout allowedRoles={['super_admin', 'content_editor']}><AdminYouTube /></AdminLayout>} />
                   <Route path="/admin/blog" element={<AdminLayout allowedRoles={['super_admin', 'content_editor']}><AdminBlog /></AdminLayout>} />
                   <Route path="/admin/contacts" element={<AdminLayout allowedRoles={['super_admin']}><AdminContacts /></AdminLayout>} />
