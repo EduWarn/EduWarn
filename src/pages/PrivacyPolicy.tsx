@@ -20,7 +20,7 @@ const PrivacyPolicy = () => {
           <div className="bg-card rounded-lg shadow-md p-6 md:p-8 space-y-6 border">
             <section>
               <h2 className="text-xl font-bold text-primary mb-3">Introduction</h2>
-              <p className="text-muted-foreground">Last updated: February 27, 2026</p>
+              <p className="text-muted-foreground">Last updated: December 28, 2026</p>
               <p className="text-muted-foreground mt-3">
                 EduWarn Nepal ("we," "our," or "us") is committed to protecting your privacy. This Privacy Policy explains how your personal information is collected, used, and disclosed by EduWarn Nepal when you use our website (eduwarnnepal.com) and our services.
               </p>
@@ -38,7 +38,9 @@ const PrivacyPolicy = () => {
                 <li>Contact information (such as name, email address, phone number)</li>
                 <li>Account information (such as educational background, login credentials)</li>
                 <li>Course preferences and educational interests</li>
-                <li>Communications you send to us</li>
+                <li>Communications and enquiries you send through contact and partnership forms</li>
+                <li>Information you choose to provide in the career and learning planning worksheet, including interests, strengths, goals and the circumstances you select</li>
+                <li>The draft learning plan produced from your worksheet answers</li>
               </ul>
             </section>
             
@@ -46,11 +48,10 @@ const PrivacyPolicy = () => {
               <h2 className="text-xl font-bold text-primary mb-3">How We Use Your Information</h2>
               <ul className="list-disc pl-6 mt-2 text-muted-foreground">
                 <li>Provide, maintain, and improve our services</li>
-                <li>Process transactions and send related information</li>
                 <li>Send administrative information, such as updates, security alerts, and support messages</li>
-                <li>Respond to your comments, questions, and requests</li>
+                <li>Respond to your comments, questions, partnership proposals and requests</li>
+                <li>Review and manage submitted partnership enquiries and career-planning worksheets</li>
                 <li>Monitor and analyze trends, usage, and activities</li>
-                <li>Detect, investigate, and prevent fraudulent transactions</li>
                 <li>Personalize your experience</li>
               </ul>
             </section>

@@ -31,7 +31,7 @@ const AdminSubmissions: React.FC = () => {
 
   const updateStatus = async (id: string, status: PartnershipStatus) => {
     const { error } = await supabase.from('partnership_inquiries')
-      .update({ status, reviewed_at: new Date().toISOString() }).eq('id', id);
+      .update({ status, reviewed_at: new Date().toISOString(), updated_at: new Date().toISOString() }).eq('id', id);
     if (error) throw error;
     await queryClient.invalidateQueries({ queryKey: ['admin-partnership-inquiries'] });
   };
