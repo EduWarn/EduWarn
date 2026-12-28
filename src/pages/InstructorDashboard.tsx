@@ -80,8 +80,23 @@ const InstructorDashboard: React.FC = () => {
       setForm(initial);
       return;
     }
-    const { id, user_id, status, admin_notes, ...editable } = profile;
-    setForm(editable);
+    setForm({
+      full_name: profile.full_name,
+      professional_title: profile.professional_title,
+      headline: profile.headline,
+      bio: profile.bio,
+      avatar_url: profile.avatar_url,
+      qualifications: profile.qualifications || [],
+      subjects: profile.subjects || [],
+      specializations: profile.specializations || [],
+      experience_years: profile.experience_years,
+      teaching_languages: profile.teaching_languages || [],
+      public_email: profile.public_email,
+      public_phone: profile.public_phone,
+      website_url: profile.website_url,
+      linkedin_url: profile.linkedin_url,
+      youtube_url: profile.youtube_url,
+    });
   }, [profile, initial]);
 
   const setField = <K extends keyof FormState>(key: K, value: FormState[K]) => {
