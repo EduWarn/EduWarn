@@ -51,7 +51,7 @@ const SEO: React.FC<SEOProps> = ({
       <meta name="twitter:image" content={image} />
       <meta name="twitter:image:alt" content="EduWarn Nepal educational learning platform" />
       {schemas.map((schema, index) => (
-        <script key={index} type="application/ld+json">{JSON.stringify(schema)}</script>
+        <script key={index} type="application/ld+json">{JSON.stringify(schema).replace(/<\//g, '<\\/') }</script>
       ))}
     </Helmet>
   );
