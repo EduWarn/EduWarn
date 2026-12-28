@@ -18,6 +18,7 @@ type CourseItem = {
   duration?: string;
   students_count?: number;
   rating?: number;
+  instructors?: Array<{ id: string; full_name: string; avatar_url: string | null; professional_title: string | null }>;
 };
 
 const Courses: React.FC = () => {
@@ -39,7 +40,23 @@ const Courses: React.FC = () => {
         .eq('published', true)
         .order('created_at', { ascending: false });
       if (error) throw error;
-      return (data || []) as CourseItem[];
+      const rows = (data || []) as CourseItem[];
+      if (!rows.length) return rows;
+
+      const { data: assignments, error: instructorError } = await (supabase as any)
+        .from('course_instructors')
+        .select('course_id,is_primary,display_order,instructors(id,full_name,avatar_url,professional_title)')
+        .in('course_id', rows.map(course => course.id))
+        .order('display_order', { ascending: true });
+      if (instructorError) throw instructorError;
+
+      return rows.map(course => ({
+        ...course,
+        instructors: (assignments ?? [])
+          .filter((assignment: any) => assignment.course_id === course.id && assignment.instructors)
+          .sort((a: any, b: any) => Number(b.is_primary) - Number(a.is_primary) || a.display_order - b.display_order)
+          .map((assignment: any) => assignment.instructors),
+      }));
     },
   });
 
@@ -200,6 +217,22 @@ const Courses: React.FC = () => {
                         </h3>
 
                         <p className="text-muted-foreground text-sm mb-4 line-clamp-2">{course.description}</p>
+
+                        {course.instructors && course.instructors.length > 0 && (
+                          <div className="mb-4 flex items-center gap-2.5">
+                            <div className="flex -space-x-2">
+                              {course.instructors.slice(0, 3).map(instructor => (
+                                instructor.avatar_url
+                                  ? <img key={instructor.id} src={instructor.avatar_url} alt="" className="h-8 w-8 rounded-full border-2 border-card object-cover" />
+                                  : <span key={instructor.id} className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-card bg-subtle text-[10px] font-semibold text-secondary">{instructor.full_name.split(' ').map(part => part[0]).join('').slice(0,2)}</span>
+                              ))}
+                            </div>
+                            <div className="min-w-0">
+                              <p className="text-xs font-semibold text-foreground">{course.instructors.map(person => person.full_name).join(', ')}</p>
+                              <p className="text-[11px] text-muted-foreground">Verified course instructors</p>
+                            </div>
+                          </div>
+                        )}
 
                         <div className="mb-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted-foreground">
                           {course.duration && <span className="inline-flex items-center gap-1.5"><Clock size={16} />{course.duration}</span>}

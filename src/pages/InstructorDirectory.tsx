@@ -1,0 +1,98 @@
+import React from 'react';
+import { Link } from 'react-router-dom';
+import { useQuery } from '@tanstack/react-query';
+import { BookOpen, GraduationCap } from 'lucide-react';
+import Navbar from '@/components/Navbar';
+import Footer from '@/components/Footer';
+import SEO from '@/components/SEO';
+import InstructorBadge from '@/components/InstructorBadge';
+import { Skeleton } from '@/components/ui/skeleton';
+import { supabase } from '@/integrations/supabase/client';
+
+type Instructor = {
+  id: string;
+  full_name: string;
+  professional_title: string | null;
+  headline: string | null;
+  bio: string;
+  avatar_url: string | null;
+  subjects: string[];
+  experience_years: number | null;
+  is_featured: boolean;
+};
+
+const InstructorDirectory: React.FC = () => {
+  const { data: instructors = [], isLoading, isError } = useQuery<Instructor[]>({
+    queryKey: ['public-instructors'],
+    queryFn: async () => {
+      const { data, error } = await (supabase as any).from('instructors')
+        .select('id,full_name,professional_title,headline,bio,avatar_url,subjects,experience_years,is_featured')
+        .eq('status', 'approved')
+        .order('is_featured', { ascending: false })
+        .order('full_name', { ascending: true });
+      if (error) throw error;
+      return (data ?? []) as Instructor[];
+    },
+  });
+
+  return (
+    <div className="flex min-h-screen flex-col bg-background">
+      <SEO title="Our Instructors | EduWarn Nepal" description="Meet the verified educators who teach and guide learners at EduWarn Nepal." path="/instructors" />
+      <Navbar />
+      <main className="flex-1">
+        <section className="border-b border-[#E5E2DB] bg-[#F5F4F0] py-14 md:py-20">
+          <div className="container mx-auto max-w-7xl px-4 sm:px-8">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#7375D8]">Our educators</p>
+            <h1 className="mt-4 max-w-3xl font-heading text-4xl font-extrabold tracking-[-.06em] text-[#171B2A] md:text-6xl">Learn with people who care about understanding.</h1>
+            <div className="mt-5 flex flex-col gap-4 sm:flex-row sm:items-center">
+              <p className="max-w-2xl text-base leading-7 text-[#697080]">Explore instructor backgrounds, teaching areas and experience before choosing a course.</p>
+              <Link to="/instructor/dashboard" className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-full bg-[#171B2A] px-5 text-sm font-semibold text-white transition hover:bg-[#30364A]">Become an instructor</Link>
+            </div>
+          </div>
+        </section>
+        <section className="container mx-auto max-w-7xl px-4 py-12 sm:px-8">
+          {isLoading ? (
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{[1,2,3].map(n => <Skeleton key={n} className="h-80 rounded-2xl" />)}</div>
+          ) : isError ? (
+            <div className="rounded-2xl border border-border p-8 text-center text-sm text-muted-foreground">Instructor profiles could not be loaded. Please refresh the page.</div>
+          ) : instructors.length === 0 ? (
+            <div className="rounded-2xl border border-dashed border-border px-6 py-16 text-center">
+              <GraduationCap className="mx-auto h-9 w-9 text-secondary" />
+              <h2 className="mt-4 text-xl font-semibold text-foreground">Instructor profiles are being prepared</h2>
+              <p className="mt-2 text-sm text-muted-foreground">Verified instructor profiles will appear here once approved.</p>
+            </div>
+          ) : (
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {instructors.map(instructor => (
+                <Link key={instructor.id} to={'/instructor/' + instructor.id} className="group overflow-hidden rounded-2xl border border-border bg-card transition-colors hover:border-[#7375D8]">
+                  <div className="flex items-center gap-4 p-5">
+                    {instructor.avatar_url ? <img src={instructor.avatar_url} alt={instructor.full_name} loading="lazy" className="h-20 w-20 shrink-0 rounded-2xl object-cover" /> : <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl bg-[#F0EFFA] text-[#7375D8]"><GraduationCap className="h-8 w-8" /></div>}
+                    <div className="min-w-0">
+                      <h2 className="truncate text-lg font-semibold text-[#171B2A] group-hover:underline">{instructor.full_name}</h2>
+                      <p className="mt-1 line-clamp-2 text-sm text-muted-foreground">{instructor.professional_title || 'EduWarn Instructor'}</p>
+                      <div className="mt-2"><InstructorBadge /></div>
+                    </div>
+                  </div>
+                  <div className="px-5 pb-5">
+                    {instructor.headline && <p className="mb-2 text-sm font-medium text-foreground">{instructor.headline}</p>}
+                    <p className="line-clamp-3 text-sm leading-6 text-muted-foreground">{instructor.bio || 'Instructor profile.'}</p>
+                    <div className="mt-4 flex flex-wrap gap-2">
+                      {(instructor.subjects ?? []).slice(0,3).map(subject => <span key={subject} className="rounded-full bg-subtle px-2.5 py-1 text-xs text-muted-foreground">{subject}</span>)}
+                    </div>
+                    <div className="mt-5 flex items-center justify-between border-t border-border pt-4 text-xs text-muted-foreground">
+                      <span>{instructor.experience_years === null ? 'Experience not listed' : instructor.experience_years + ' years teaching'}</span>
+                      <span className="inline-flex items-center gap-1 font-semibold text-[#7375D8]"><BookOpen className="h-3.5 w-3.5" /> View profile</span>
+                    </div>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          )}
+        </section>
+      </main>
+      <Footer />
+    </div>
+  );
+};
+
+export default InstructorDirectory;

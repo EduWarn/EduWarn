@@ -8,10 +8,10 @@ import { Button } from '@/components/ui/button';
 
 type RoadmapItem = { phase: string; focus: string; actions: string[]; outcome: string };
 type CareerPlan = { headline: string; fit: string; objective: string; roadmap: RoadmapItem[]; nextSteps: string[]; recommendedPath: string[] };
-type ProfileState = { fullName: string; focusArea: string; interests: string; strengths: string; financialSituation: string; goal: string };
+type ProfileState = { fullName: string; contactEmail: string; contactPhone: string; focusArea: string; interests: string; strengths: string; financialSituation: string; goal: string };
 
 const initialProfile: ProfileState = {
-  fullName: '', focusArea: '', interests: '', strengths: '', financialSituation: 'Balanced', goal: '',
+  fullName: '', contactEmail: '', contactPhone: '', focusArea: '', interests: '', strengths: '', financialSituation: 'Balanced', goal: '',
 };
 
 const buildPlan = (profile: ProfileState): CareerPlan => {
@@ -66,9 +66,11 @@ const Career: React.FC = () => {
     try {
       const generatedPlan = buildPlan(profile);
       const { data: { user } } = await supabase.auth.getUser();
-      const { error } = await supabase.from('career_planning_requests').insert({
+      const { error } = await (supabase as any).from('career_planning_requests').insert({
         user_id: user?.id ?? null,
         full_name: profile.fullName.trim() || null,
+        contact_email: profile.contactEmail.trim() || null,
+        contact_phone: profile.contactPhone.trim() || null,
         focus_area: profile.focusArea.trim() || null,
         interests: profile.interests.trim(),
         strengths: profile.strengths.trim() || null,
@@ -121,6 +123,12 @@ const Career: React.FC = () => {
                 <label className="block text-sm font-semibold">Full name <span className="font-normal text-[#969AA3]">(optional)</span>
                   <input value={profile.fullName} onChange={(e) => handleChange('fullName', e.target.value)} className={fieldClass} maxLength={120} placeholder="Your name"/>
                 </label>
+                <label className="block text-sm font-semibold">Email for follow-up <span className="font-normal text-[#969AA3]">(optional)</span>
+                  <input type="email" value={profile.contactEmail} onChange={(e) => handleChange('contactEmail', e.target.value)} className={fieldClass} maxLength={254} placeholder="you@example.com"/>
+                </label>
+                <label className="block text-sm font-semibold">Phone number for follow-up <span className="font-normal text-[#969AA3]">(optional)</span>
+                  <input type="tel" value={profile.contactPhone} onChange={(e) => handleChange('contactPhone', e.target.value)} className={fieldClass} maxLength={30} placeholder="+977 98XXXXXXXX"/>
+                </label>
                 <label className="block text-sm font-semibold">Current area of study or work <span className="font-normal text-[#969AA3]">(optional)</span>
                   <input value={profile.focusArea} onChange={(e) => handleChange('focusArea', e.target.value)} className={fieldClass} maxLength={180} placeholder="For example, science, design, business or technology"/>
                 </label>
@@ -139,7 +147,7 @@ const Career: React.FC = () => {
                   <textarea value={profile.goal} onChange={(e) => handleChange('goal', e.target.value)} className={fieldClass} rows={3} maxLength={3000} required placeholder="Describe the outcome you want, and why it matters."/>
                 </label>
               </div>
-              <p className="mt-5 border-t border-[#E9E6DF] pt-4 text-xs leading-5 text-[#777D88]">Your answers and the resulting draft are stored securely so the EduWarn team can review and improve this planning resource. Avoid entering private information that is not needed for your plan.</p>
+              <p className="mt-5 border-t border-[#E9E6DF] pt-4 text-xs leading-5 text-[#777D88]">Your answers and the resulting draft are stored securely so the EduWarn team can review and improve this planning resource. Contact details are optional and are used only if the team needs to follow up. Avoid entering private information that is not needed for your plan.</p>
               <Button type="submit" disabled={isLoading} className="mt-5 h-12 w-full rounded-lg bg-[#171B2A] font-semibold text-white hover:bg-[#30364A]">{isLoading ? 'Preparing and saving…' : 'Create my starting plan'}</Button>
             </form>
           </div>

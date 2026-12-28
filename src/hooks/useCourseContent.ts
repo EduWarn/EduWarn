@@ -12,6 +12,7 @@ export interface CourseLesson {
   content?: string | null;
   video_url?: string | null;
   attachment_url?: string | null;
+  thumbnail_url?: string | null;
 }
 
 export interface CourseModule {
@@ -42,9 +43,23 @@ export const useCourseContent = (courseId?: string) => {
         .in('module_id', moduleIds)
         .order('sort_order', { ascending: true });
       if (le) throw le;
+
+      const lessonIds = (lessons ?? []).map(lesson => lesson.id);
+      const { data: lessonContent, error: contentError } = lessonIds.length
+        ? await supabase
+            .from('course_lesson_content')
+            .select('lesson_id,content,video_url,attachment_url,thumbnail_url')
+            .in('lesson_id', lessonIds)
+        : { data: [], error: null };
+      if (contentError) throw contentError;
+
+      const contentByLesson = new Map((lessonContent ?? []).map(content => [content.lesson_id, content]));
       return modules.map((m: any) => ({
         ...m,
-        lessons: (lessons ?? []).filter((l: any) => l.module_id === m.id),
+        lessons: (lessons ?? []).filter((l: any) => l.module_id === m.id).map(lesson => ({
+          ...lesson,
+          ...(contentByLesson.get(lesson.id) || {}),
+        })),
       }));
     },
   });
@@ -58,7 +73,7 @@ export const useLessonDetail = (lessonId?: string, enabled = true) => {
     queryFn: async () => {
       const { data, error } = await supabase
         .from('course_lesson_content')
-        .select('lesson_id, video_url, content, attachment_url')
+        .select('lesson_id, video_url, content, attachment_url, thumbnail_url')
         .eq('lesson_id', lessonId!)
         .maybeSingle();
       if (error) throw error;
@@ -108,7 +123,7 @@ export const useSaveLesson = () => {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: async (input: Partial<CourseLesson> & { course_id: string; module_id: string; title: string }) => {
-      const { course_id, content, video_url, attachment_url, ...meta } = input;
+      const { course_id, content, video_url, attachment_url, thumbnail_url, ...meta } = input;
       let lessonId = input.id as string | undefined;
 
       if (lessonId) {
@@ -146,6 +161,7 @@ export const useSaveLesson = () => {
           content: content ?? null,
           video_url: video_url ?? null,
           attachment_url: attachment_url ?? null,
+          thumbnail_url: thumbnail_url ?? null,
         }, { onConflict: 'lesson_id' });
       if (ce) throw ce;
     },

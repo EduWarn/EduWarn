@@ -19,6 +19,15 @@ export interface Course {
   level?: string;
   instructor?: string;
   subject?: string | null;
+  short_description?: string | null;
+  category?: string | null;
+  duration_label?: string | null;
+  language?: string | null;
+  target_audience?: string | null;
+  learning_outcomes?: string[];
+  requirements?: string[];
+  featured?: boolean;
+  certificate_available?: boolean;
   rating?: number | null;
   students_count?: number | null;
   seats_left?: number | null;
@@ -49,6 +58,10 @@ export interface Contact {
   subject: string;
   message: string;
   whatsapp_opted_in: boolean;
+  status?: "new" | "reviewing" | "contacted" | "resolved" | "archived";
+  admin_notes?: string | null;
+  reviewed_at?: string | null;
+  reviewed_by?: string | null;
   created_at: string;
 }
 
@@ -84,4 +97,33 @@ export interface TeamMember {
   };
   rating?: number;
   reviewCount?: number;
+}
+
+export type InstructorStatus = "pending" | "approved" | "rejected" | "suspended";
+
+export interface InstructorProfile {
+  id: string;
+  user_id: string;
+  full_name: string;
+  professional_title: string | null;
+  headline: string | null;
+  bio: string;
+  avatar_url: string | null;
+  qualifications: string[];
+  subjects: string[];
+  specializations: string[];
+  experience_years: number | null;
+  teaching_languages: string[];
+  public_email: string | null;
+  public_phone: string | null;
+  website_url: string | null;
+  linkedin_url: string | null;
+  youtube_url: string | null;
+  status: InstructorStatus;
+  is_featured: boolean;
+  admin_notes: string | null;
+  approved_at: string | null;
+  reviewed_by: string | null;
+  created_at: string;
+  updated_at: string;
 }
