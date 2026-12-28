@@ -36,6 +36,11 @@ const InstructorDirectory: React.FC = () => {
       return (data ?? []) as Instructor[];
     },
   });
+  const subjects = Array.from(new Set(instructors.flatMap(item => item.subjects ?? []))).sort();
+  const visible = useMemo(() => instructors.filter(item =>
+    (subject === 'all' || (item.subjects ?? []).includes(subject)) &&
+    (!search.trim() || [item.full_name, item.professional_title, item.headline, item.bio, ...(item.subjects ?? [])].join(' ').toLowerCase().includes(search.toLowerCase()))
+  ), [instructors, search, subject]);
 
   return (
     <div className="flex min-h-screen flex-col bg-background">
@@ -90,6 +95,8 @@ const InstructorDirectory: React.FC = () => {
               ))}
             </div>
           )}
+          {!isLoading && !isError && instructors.length > 0 && visible.length === 0 && <p className="mt-5 rounded-xl border border-dashed border-border p-8 text-center text-sm text-muted-foreground">No instructors match these filters. Clear your search or choose another subject.</p>}
+          <div className="mt-12 flex flex-col justify-between gap-5 rounded-2xl bg-[#171B2A] p-6 text-white md:flex-row md:items-center md:p-8"><div><p className="text-[10px] font-bold uppercase tracking-[.18em] text-[#8DCBC0]">For educators</p><h2 className="mt-2 text-2xl font-bold">Want to contribute to better learning?</h2><p className="mt-2 max-w-xl text-sm leading-6 text-white/65">Tell us what you teach and how you would like to support learners.</p></div><Link to="/contact?subject=contribution" className="inline-flex min-h-11 items-center justify-center rounded-lg bg-[#8DCBC0] px-5 text-sm font-bold text-[#171B2A]">Talk to EduWarn</Link></div>
         </section>
       </main>
       <Footer />
