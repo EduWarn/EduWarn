@@ -23,7 +23,7 @@
     <meta property="og:title" content="EduWarn | Learn. Grow. Decide." />
     <meta property="og:description" content="Free learning courses and practical study resources from EduWarn Nepal, including SEE model questions, solutions, formula sheets and exam kits." />
     <meta property="og:image" content="https://www.eduwarnnepal.com/team-members/eduwarn-logo.jpeg" />
-    <meta property="og:site_name" content="EduWarn" />
+    <meta property="og:site_name" content="EduWarn Nepal" />
     <meta property="og:locale" content="en_NP" />
 
     <meta name="twitter:card" content="summary_large_image" />
@@ -40,15 +40,36 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "EducationalOrganization",
-        "name": "EduWarn Nepal",
-        "alternateName": "EduWarn Nepal",
-        "description": "EduWarn Nepal makes learning accessible through structured courses and practical study resources, including SEE model questions, solved papers, formula sheets and exam kits.",
-        "inLanguage": ["en", "ne"],
-        "knowsAbout": ["Science", "Mathematics", "Computer Science", "Exam Preparation", "Educational Research"],
-        "url": "https://www.eduwarnnepal.com/",
-        "logo": "https://www.eduwarnnepal.com/team-members/eduwarn-logo.jpeg",
-        "areaServed": { "@type": "Place", "name": "Nepal" }
+        "@graph": [
+          {
+            "@type": "EducationalOrganization",
+            "@id": "https://www.eduwarnnepal.com/#organization",
+            "name": "EduWarn Nepal",
+            "alternateName": "EduWarn",
+            "description": "EduWarn Nepal makes learning accessible through structured courses and practical study resources, including SEE model questions, solved papers, formula sheets and exam kits.",
+            "inLanguage": ["en", "ne"],
+            "knowsAbout": ["Science", "Mathematics", "Computer Science", "Exam Preparation", "Educational Research"],
+            "url": "https://www.eduwarnnepal.com/",
+            "logo": "https://www.eduwarnnepal.com/team-members/eduwarn-logo.jpeg",
+            "email": "team.eduwarn@gmail.com",
+            "areaServed": { "@type": "Country", "name": "Nepal" }
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://www.eduwarnnepal.com/#website",
+            "url": "https://www.eduwarnnepal.com/",
+            "name": "EduWarn Nepal",
+            "publisher": { "@id": "https://www.eduwarnnepal.com/#organization" },
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://www.eduwarnnepal.com/library?search={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          }
+        ]
       }
     </script>
 
