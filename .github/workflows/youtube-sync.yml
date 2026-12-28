@@ -16,14 +16,14 @@ jobs:
       - name: Import all public channel uploads and map course topics
         env:
           SYNC_SECRET: ${{ secrets.EDUWARN_YOUTUBE_SYNC_SECRET }}
-          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+          SUPABASE_PUBLISHABLE_KEY: sb_publishable_7MQSpwbSHDsSI-HnGDNtJQ_MsrPAmM6
         run: |
           test -n "$SYNC_SECRET" || (echo "Missing EDUWARN_YOUTUBE_SYNC_SECRET repository secret" && exit 1)
-          test -n "$SUPABASE_ANON_KEY" || (echo "Missing SUPABASE_ANON_KEY repository secret" && exit 1)
+          test -n "$SUPABASE_PUBLISHABLE_KEY" || (echo "Missing Supabase publishable key" && exit 1)
           curl --fail-with-body --silent --show-error \
             --max-time 1100 \
             -X POST "https://lutjmweoivggmwqskdtk.supabase.co/functions/v1/youtube-videos" \
             -H "Content-Type: application/json" \
-            -H "apikey: $SUPABASE_ANON_KEY" \
+            -H "apikey: $SUPABASE_PUBLISHABLE_KEY" \
             -H "x-youtube-sync-secret: $SYNC_SECRET" \
             --data '{"action":"sync"}'
