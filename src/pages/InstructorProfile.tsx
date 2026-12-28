@@ -77,7 +77,7 @@ const InstructorProfile: React.FC = () => {
 
   return (
     <div className="flex min-h-screen flex-col bg-background">
-      <SEO title={instructor ? instructor.full_name + ' | EduWarn Nepal' : 'Instructor Profile | EduWarn Nepal'} description={instructor?.headline || 'Learn about an EduWarn instructor.'} path={'/instructor/' + (instructorId || '')} />
+      <SEO title={instructor ? instructor.full_name + ' | EduWarn Nepal' : 'Instructor Profile | EduWarn Nepal'} description={instructor?.headline || 'Learn about an EduWarn instructor.'} path={'/instructor/' + (instructorId || '')} image={instructor?.avatar_url || undefined} keywords={instructor ? [instructor.full_name, ...(instructor.subjects || []), ...(instructor.specializations || []), 'EduWarn Nepal instructor'].join(', ') : 'EduWarn Nepal instructor'} jsonLd={instructor ? {'@context':'https://schema.org','@type':'Person','name':instructor.full_name,'jobTitle':instructor.professional_title || 'Educator','description':instructor.headline || instructor.bio,'image':instructor.avatar_url || undefined,'knowsAbout':[...(instructor.subjects || []),...(instructor.specializations || [])],'worksFor':{'@type':'Organization','name':'EduWarn Nepal','url':'https://www.eduwarnnepal.com'}} : undefined} />
       <Navbar />
       <main className="container mx-auto w-full max-w-6xl flex-1 px-4 py-10 md:py-14">
         <Link to="/instructors" className="mb-8 inline-flex items-center gap-2 text-sm font-semibold text-muted-foreground hover:text-foreground"><ArrowLeft className="h-4 w-4" /> All instructors</Link>
