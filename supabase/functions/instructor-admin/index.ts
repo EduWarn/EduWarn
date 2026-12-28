@@ -9,7 +9,7 @@ function json(body: unknown, status = 200) {
 }
 
 async function requireSuperAdmin(req: Request, admin: ReturnType<typeof createClient>) {
-  const token = req.headers.get('Authorization')?.replace(/^Bearer\\s+/i, '');
+  const token = req.headers.get('Authorization')?.replace(/^Bearer\s+/i, '');
   if (!token) throw new Response(JSON.stringify({ error: 'Sign in with a super administrator account.' }), { status: 401, headers });
 
   const { data: userData, error: userError } = await admin.auth.getUser(token);
