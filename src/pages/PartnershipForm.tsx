@@ -106,7 +106,12 @@ const PartnershipForm = () => {
     <div className="min-h-screen flex flex-col">
       <Helmet>
         <title>Collaborate with EduWarn | Education Partnerships</title>
-        <meta name="description" content="Explore a practical education partnership with EduWarn. Share your organisation's goals and the learner benefits you hope to create." />
+        <meta name="description" content="Partner with EduWarn Nepal to build accessible learning programmes, contribute educational content and support students and educators." />
+        <link rel="canonical" href="https://www.eduwarnnepal.com/partnership" />
+        <meta name="keywords" content="education partnership Nepal, collaborate with EduWarn, school partnerships, educational content contributors" />
+        <meta property="og:title" content="Partner with EduWarn Nepal" />
+        <meta property="og:description" content="Build accessible learning programmes and meaningful educational collaborations with EduWarn Nepal." />
+        <meta property="og:url" content="https://www.eduwarnnepal.com/partnership" />
       </Helmet>
       <Navbar />
 
