@@ -1,16 +1,12 @@
 import React from 'react';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
-import { Helmet } from 'react-helmet-async';
+import SEO from '@/components/SEO';
 
 const TermsOfService = () => {
   return (
     <div className="min-h-screen flex flex-col">
-      <Helmet>
-        <title>Terms of Service | EduWarn Nepal - Free Learning Platform</title>
-        <meta name="description" content="Read the terms of service for EduWarn Nepal. Understand our policies for free learning resources, open courses, and community use." />
-        <link rel="canonical" href="https://eduwarnnepal.com/terms-of-service" />
-      </Helmet>
+      <SEO title="Terms of Service | EduWarn Nepal" description="Read the terms that apply when you access EduWarn Nepal courses, resources, articles and other website services." path="/terms" keywords="EduWarn Nepal terms of service, website terms, learning platform terms"/>
       <Navbar />
       
       <main className="flex-grow bg-background py-12">

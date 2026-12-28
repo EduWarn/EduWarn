@@ -1,5 +1,5 @@
 import React from 'react';
-import { Helmet } from 'react-helmet-async';
+import SEO from '@/components/SEO';
 import { Link } from 'react-router-dom';
 import { Calendar, MapPin, CalendarDays } from 'lucide-react';
 import Navbar from '@/components/Navbar';
@@ -12,14 +12,7 @@ const Programs: React.FC = () => {
 
   return (
     <div className="min-h-screen flex flex-col">
-      <Helmet>
-        <title>Programs & Learning Systems | EduWarn Nepal</title>
-        <meta
-          name="description"
-          content="Explore EduWarn Nepal’s concept-first learning programs, learning systems, and exam preparation frameworks for students who want clarity and direction."
-        />
-        <link rel="canonical" href="https://eduwarnnepal.com/programs" />
-      </Helmet>
+      <SEO title="Educational Programs & Events | EduWarn Nepal" description="Explore EduWarn Nepal workshops, learning events and educational programs that take ideas beyond the page." path="/programs" keywords="educational programs Nepal, workshops Nepal, student learning events, EduWarn programs" jsonLd={{"@context":"https://schema.org","@type":"CollectionPage","name":"EduWarn Nepal Programs","description":"Workshops, learning events and educational programs.","url":"https://www.eduwarnnepal.com/programs"}}/>
 
       <Navbar />
 

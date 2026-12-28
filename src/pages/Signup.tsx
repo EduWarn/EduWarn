@@ -1,5 +1,6 @@
 
 import React, { useState, useEffect } from 'react';
+import SEO from '@/components/SEO';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { User, Mail, Lock, Phone, AlertCircle, Loader2, GraduationCap, BookOpen, Users } from 'lucide-react';
 import { supabase } from "@/integrations/supabase/client";
@@ -101,6 +102,7 @@ const Signup = () => {
 
   return (
     <div className="min-h-screen flex">
+      <SEO title="Create an account | EduWarn Nepal" description="Create an EduWarn Nepal account to access your learner profile and learning features." path="/signup" noindex/>
       {/* Left side - Branding */}
       <div className="hidden lg:flex lg:w-1/2 bg-primary relative overflow-hidden">
         

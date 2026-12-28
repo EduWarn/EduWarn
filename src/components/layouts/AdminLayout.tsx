@@ -1,4 +1,5 @@
 import React from 'react';
+import { Helmet } from 'react-helmet-async';
 import { Navigate, useLocation } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
 import { useAdminCheck } from '@/hooks/useAdminCheck';
@@ -45,6 +46,8 @@ const AdminLayout: React.FC<AdminLayoutProps> = ({
 
   return (
     <SidebarProvider>
+      <>
+      <Helmet><meta name="robots" content="noindex, nofollow" /></Helmet>
       <div className="flex min-h-screen w-full flex-col">
         <Navbar />
         <div className="flex flex-1">
@@ -53,6 +56,7 @@ const AdminLayout: React.FC<AdminLayoutProps> = ({
         </div>
         <Footer />
       </div>
+      </>
     </SidebarProvider>
   );
 };

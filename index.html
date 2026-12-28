@@ -8,7 +8,7 @@
     <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin" />
     <meta name="google-site-verification" content="8Bmyss0nXbyxAGC5ct7DkGfQ3_XkHbkfaYlhrPqpdxU" />
 
-    <title>EduWarn | Learn. Grow. Decide.</title>
+    <title>EduWarn Nepal | Free Courses & Study Resources</title>
     <meta name="description" content="EduWarn Nepal makes learning accessible through structured courses and practical study resources, including SEE model questions, solutions, formula sheets and exam kits." />
     <link rel="canonical" href="https://www.eduwarnnepal.com/" />
     <meta name="keywords" content="EduWarn Nepal, free education Nepal, online learning Nepal, SEE model questions, science and mathematics resources, study materials" />
@@ -21,14 +21,14 @@
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://www.eduwarnnepal.com/" />
     <meta property="og:title" content="EduWarn | Learn. Grow. Decide." />
-    <meta property="og:description" content="Explore ideas, understand the world and put knowledge to work." />
+    <meta property="og:description" content="Free learning courses and practical study resources from EduWarn Nepal, including SEE model questions, solutions, formula sheets and exam kits." />
     <meta property="og:image" content="https://www.eduwarnnepal.com/team-members/eduwarn-logo.jpeg" />
-    <meta property="og:site_name" content="EduWarn" />
+    <meta property="og:site_name" content="EduWarn Nepal" />
     <meta property="og:locale" content="en_NP" />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="EduWarn | Learn. Grow. Decide." />
-    <meta name="twitter:description" content="Understand ideas, build useful skills and put knowledge to work." />
+    <meta name="twitter:description" content="Learn with structured courses and practical study resources from EduWarn Nepal." />
     <meta name="twitter:image" content="https://www.eduwarnnepal.com/team-members/eduwarn-logo.jpeg" />
 
     <link rel="manifest" href="/manifest.json" />
@@ -40,15 +40,36 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "EducationalOrganization",
-        "name": "EduWarn",
-        "alternateName": "EduWarn Nepal",
-        "description": "EduWarn Nepal makes learning accessible through structured courses and practical study resources, including SEE model questions, solved papers, formula sheets and exam kits.",
-        "inLanguage": ["en", "ne"],
-        "knowsAbout": ["Science", "Mathematics", "Computer Science", "Exam Preparation", "Educational Research"],
-        "url": "https://www.eduwarnnepal.com/",
-        "logo": "https://www.eduwarnnepal.com/team-members/eduwarn-logo.jpeg",
-        "areaServed": { "@type": "Place", "name": "Nepal" }
+        "@graph": [
+          {
+            "@type": "EducationalOrganization",
+            "@id": "https://www.eduwarnnepal.com/#organization",
+            "name": "EduWarn Nepal",
+            "alternateName": "EduWarn",
+            "description": "EduWarn Nepal makes learning accessible through structured courses and practical study resources, including SEE model questions, solved papers, formula sheets and exam kits.",
+            "inLanguage": ["en", "ne"],
+            "knowsAbout": ["Science", "Mathematics", "Computer Science", "Exam Preparation", "Educational Research"],
+            "url": "https://www.eduwarnnepal.com/",
+            "logo": "https://www.eduwarnnepal.com/team-members/eduwarn-logo.jpeg",
+            "email": "team.eduwarn@gmail.com",
+            "areaServed": { "@type": "Country", "name": "Nepal" }
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://www.eduwarnnepal.com/#website",
+            "url": "https://www.eduwarnnepal.com/",
+            "name": "EduWarn Nepal",
+            "publisher": { "@id": "https://www.eduwarnnepal.com/#organization" },
+            "potentialAction": {
+              "@type": "SearchAction",
+              "target": {
+                "@type": "EntryPoint",
+                "urlTemplate": "https://www.eduwarnnepal.com/library?search={search_term_string}"
+              },
+              "query-input": "required name=search_term_string"
+            }
+          }
+        ]
       }
     </script>
 

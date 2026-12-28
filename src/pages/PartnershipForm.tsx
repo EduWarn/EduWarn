@@ -4,7 +4,7 @@ import Footer from '../components/Footer';
 import { Handshake, Mail, Phone, MapPin, Send } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
-import { Helmet } from 'react-helmet-async';
+import SEO from '@/components/SEO';
 import { sanitizeInput, validateEmail, validatePhone } from '@/utils/security';
 
 interface PartnershipFormData {
@@ -104,15 +104,7 @@ const PartnershipForm = () => {
 
   return (
     <div className="min-h-screen flex flex-col">
-      <Helmet>
-        <title>Collaborate with EduWarn | Education Partnerships</title>
-        <meta name="description" content="Partner with EduWarn Nepal to build accessible learning programmes, contribute educational content and support students and educators." />
-        <link rel="canonical" href="https://www.eduwarnnepal.com/partnership" />
-        <meta name="keywords" content="education partnership Nepal, collaborate with EduWarn, school partnerships, educational content contributors" />
-        <meta property="og:title" content="Partner with EduWarn Nepal" />
-        <meta property="og:description" content="Build accessible learning programmes and meaningful educational collaborations with EduWarn Nepal." />
-        <meta property="og:url" content="https://www.eduwarnnepal.com/partnership" />
-      </Helmet>
+      <SEO title="Education Partnerships | Collaborate with EduWarn Nepal" description="Partner with EduWarn Nepal to build accessible learning programmes, contribute educational content and support students and educators." path="/partnership" keywords="education partnership Nepal, collaborate with EduWarn, school partnerships, educational content contributors" jsonLd={{"@context":"https://schema.org","@type":"ContactPage","name":"Partner with EduWarn Nepal","url":"https://www.eduwarnnepal.com/partnership"}}/>
       <Navbar />
 
       {/* Hero Section */}

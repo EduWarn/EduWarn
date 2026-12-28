@@ -1,12 +1,11 @@
 import React, { useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import { MapPin, Phone, Mail, Clock, Send, MessageSquare } from 'lucide-react';
 import { submitContactForm, ContactFormData } from '../utils/contactHelpers';
 import { toast } from "sonner";
-import { Helmet } from "react-helmet-async";
+import SEO from '@/components/SEO';
 import { sanitizeInput, validateEmail, validatePhone, rateLimit } from '@/utils/security';
 import { useSectionContent } from '@/hooks/useSectionContent';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -17,25 +16,20 @@ const Contact = () => {
   const [searchParams] = useSearchParams();
   const initialSubject = searchParams.get('subject') || '';
   const [formData, setFormData] = useState<ContactFormData>({
-    fullName: '', email: '', phone: '', subject: initialSubject, message: '', whatsappOptIn: false
+    fullName: '', email: '', phone: '', subject: initialSubject, message: ''
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const { data: contactContent, isLoading: contentLoading } = useSectionContent('contact_info_content');
   const info = contactContent?.content as {
     address?: string; address_detail?: string; phone?: string; whatsapp?: string;
-    email?: string; support_email?: string; office_hours_weekday?: string;
-    office_hours_weekend?: string; map_embed_url?: string;
+    support_email?: string; office_hours_weekday?: string;
+    office_hours_weekend?: string;
   } | undefined;
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
     setFormData(prev => ({ ...prev, [name]: value }));
-  };
-
-  const handleCheckboxChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const { name, checked } = e.target;
-    setFormData(prev => ({ ...prev, [name]: checked }));
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -57,7 +51,7 @@ const Contact = () => {
     if (!validatePhone(sanitizedData.phone)) { toast.error('Please enter a valid phone number.'); setIsSubmitting(false); return; }
     try {
       await submitContactForm(sanitizedData);
-      setFormData({ fullName: '', email: '', phone: '', subject: initialSubject, message: '', whatsappOptIn: false });
+      setFormData({ fullName: '', email: '', phone: '', subject: initialSubject, message: '' });
     } catch (error) {
       if (import.meta.env.DEV) console.error("Form submission failed:", error);
     } finally { setIsSubmitting(false); }
@@ -65,14 +59,7 @@ const Contact = () => {
 
   return (
     <div className="min-h-screen flex flex-col">
-      <Helmet>
-        <title>Contact EduWarn Nepal | Team & Support</title>
-        <meta name="description" content="Contact the EduWarn Nepal team about courses, learning resources, corrections, partnerships and technical support." />
-        <link rel="canonical" href="https://www.eduwarnnepal.com/contact" />
-        <meta property="og:title" content="Contact EduWarn Nepal" />
-        <meta property="og:description" content="Reach the EduWarn team for learning support and collaboration." />
-        <meta property="og:url" content="https://www.eduwarnnepal.com/contact" />
-      </Helmet>
+      <SEO title="Contact EduWarn Nepal | Team & Support" description="Contact the EduWarn Nepal team about courses, learning resources, corrections, partnerships and technical support." path="/contact" keywords="contact EduWarn Nepal, education support Nepal, learning resource corrections, EduWarn team"/>
       <Navbar />
       <div className="bg-[#171B2A] text-white py-14 md:py-16">
         <div className="container mx-auto px-4">
@@ -91,12 +78,10 @@ const Contact = () => {
                   <div className="space-y-6">{[1,2,3,4].map(i => <Skeleton key={i} className="h-16 w-full bg-white/20" />)}</div>
                 ) : (
                   <div className="space-y-6">
-                    {(CONTACT_EMAIL || info?.email) && (
-                      <div className="flex items-start">
+                    <div className="flex items-start">
                         <Mail size={22} className="mr-4 mt-0.5 flex-shrink-0" />
                         <div><h3 className="font-semibold mb-1">Email</h3><a href={'mailto:' + CONTACT_EMAIL} className="break-all text-white/90 underline-offset-4 hover:underline">{CONTACT_EMAIL}</a></div>
-                      </div>
-                    )}
+                    </div>
                     {info?.support_email && info.support_email !== CONTACT_EMAIL && (
                       <div className="flex items-start">
                         <Mail size={22} className="mr-4 mt-0.5 flex-shrink-0" />
@@ -123,12 +108,6 @@ const Contact = () => {
                       <div className="flex items-start">
                         <Clock size={22} className="mr-4 mt-0.5 flex-shrink-0" />
                         <div><h3 className="font-semibold mb-1">Contact hours</h3>{info?.office_hours_weekday && <p className="text-white/90">{info.office_hours_weekday}</p>}{info?.office_hours_weekend && <p className="text-white/90">{info.office_hours_weekend}</p>}</div>
-                      </div>
-                    )}
-                    {!CONTACT_EMAIL && !info?.support_email && !info?.phone && !info?.whatsapp && !info?.address && !info?.address_detail && (
-                      <div className="rounded-xl border border-white/20 bg-white/5 p-4">
-                        <h3 className="font-semibold">Use the message form</h3>
-                        <p className="mt-2 text-sm leading-6 text-white/75">EduWarn is currently displaying only verified contact details. Send a message using the form and include the best way to reach you.</p>
                       </div>
                     )}
                   </div>

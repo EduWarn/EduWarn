@@ -1,34 +1,33 @@
-# EduWarn
+# EduWarn Nepal
 
-> A learning and knowledge initiative from Nepal, built around understanding, access and practical application.
+> An independent education initiative making reliable learning easier to access, understand and apply.
 
-EduWarn creates learning resources and experiences that help people understand ideas, build knowledge, practise skills and apply what they learn throughout life. The platform begins with the needs of learners and educators in Nepal and is designed to be useful internationally.
+EduWarn Nepal provides structured courses and practical study resources for learners and educators. The platform prioritises conceptual understanding, academic accuracy, accessible explanations and learning beyond examinations.
 
-## Main learning destinations
+## Public destinations
 
-- [Home](/): Purpose and current learning discovery.
-- [Explore](/explore): Discover subjects and available learning areas.
-- [Library](/library): Browse published learning resources.
-- [Search](/search): Search resources by subject, topic and question.
-- [Articles](/blog): Read articles and educational insights.
+- [Home](/): Introduction to EduWarn and featured learning resources.
+- [Courses](/courses): Structured courses and guided learning paths.
+- [Resources](/library): Downloadable study materials, including model question sets, solved papers, formula sheets, exam kits, worksheets, notes and research papers.
+- [Articles](/blog): Educational explanations, perspectives and ideas.
+- [Instructors](/instructors): Public profiles of approved EduWarn educators.
+- [Programs](/programs): Workshops, learning events and programs, where available.
+- [About](/about): Mission, educational principles and team.
+- [Contact](/contact): Contact the EduWarn team.
+- [Partnerships](/partnership): Institutional and educator collaboration enquiries.
+- [Career planner](/career): A practical learning and career planning worksheet.
 
-## About EduWarn
+## Editorial and learning principles
 
-- [About](/about): Mission, vision and institutional commitments.
-- [Contact](/contact): Contact and collaboration enquiries.
+- Explain concepts before asking learners to memorise them.
+- Preserve scientific and academic accuracy while making explanations accessible.
+- Align exam resources with relevant curricula and specifications.
+- Distinguish structured courses from independent study resources.
+- Review and correct published material when needed.
 
-## Existing learning and support pages
+## Organisation
 
-- [Courses](/courses): Existing structured courses and learning pathways.
-- [Programs](/programs): Workshops and educational programs, where available.
-- [Career guidance](/career): Academic and career information.
-
-## Policies
-
-- [Privacy](/privacy)
-- [Terms](/terms)
-- [Cookie policy](/cookies)
-
-## Editorial principles
-
-EduWarn values clear explanations, accurate information, appropriate references, human academic review, accessible language and learning that leads to understanding and application.
+- Name: EduWarn Nepal
+- Website: https://www.eduwarnnepal.com/
+- Contact: team.eduwarn@gmail.com
+- Primary audience: learners and educators in Nepal, with resources intended to be useful more broadly.
