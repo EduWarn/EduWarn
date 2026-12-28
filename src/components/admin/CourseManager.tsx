@@ -223,17 +223,22 @@ const CourseManager: React.FC = () => {
                 <label className="space-y-2 text-sm font-medium md:col-span-2">Short description<Input value={formData.short_description || ''} onChange={e => setField('short_description', e.target.value)} maxLength={260} placeholder="A clear one- or two-sentence course summary" /></label>
                 
                 <label className="space-y-2 text-sm font-medium">Subject<Input value={formData.subject || ''} onChange={e => setField('subject', e.target.value)} placeholder="Science, Mathematics, Computer…" /></label>
-                <label className="space-y-2 text-sm font-medium">Category<Input value={formData.category || ''} onChange={e => setField('category', e.target.value)} placeholder="School, foundational, skills…" /></label>
                 <label className="space-y-2 text-sm font-medium">Level<Input value={formData.level || ''} onChange={e => setField('level', e.target.value)} placeholder="Class 10, beginner, intermediate…" /></label>
-                <label className="space-y-2 text-sm font-medium">Estimated duration<Input value={formData.duration_label || ''} onChange={e => setField('duration_label', e.target.value)} placeholder="e.g. 8 weeks · 24 lessons" /></label>
-                <label className="space-y-2 text-sm font-medium">Teaching language<Input value={formData.language || ''} onChange={e => setField('language', e.target.value)} placeholder="Nepali and English" /></label>
-                <label className="space-y-2 text-sm font-medium">Intended learners<Input value={formData.target_audience || ''} onChange={e => setField('target_audience', e.target.value)} placeholder="Who should take this course?" /></label>
                 <div className="space-y-2 text-sm font-medium md:col-span-2"><span>Course cover image</span><ImageUploader type="course" currentImage={formData.image_url} onImageUploaded={url => setField('image_url', url || null)} /></div>
               </CardContent>
             </Card>
             <details className="group rounded-2xl border border-border bg-card p-5">
               <summary className="cursor-pointer list-none text-sm font-semibold text-foreground">More course details <span className="ml-2 text-xs font-normal text-muted-foreground">Description, outcomes, requirements and instructors</span></summary>
               <div className="mt-5 space-y-5">
+                <Card className="border-border shadow-none">
+                  <CardHeader><CardTitle>Course information</CardTitle></CardHeader>
+                  <CardContent className="grid gap-4 sm:grid-cols-2">
+                    <label className="space-y-2 text-sm font-medium">Category<Input value={formData.category || ''} onChange={e => setField('category', e.target.value)} placeholder="School, foundational, skills…" /></label>
+                    <label className="space-y-2 text-sm font-medium">Estimated duration<Input value={formData.duration_label || ''} onChange={e => setField('duration_label', e.target.value)} placeholder="e.g. 8 weeks · 24 lessons" /></label>
+                    <label className="space-y-2 text-sm font-medium">Teaching language<Input value={formData.language || ''} onChange={e => setField('language', e.target.value)} placeholder="Nepali and English" /></label>
+                    <label className="space-y-2 text-sm font-medium">Intended learners<Input value={formData.target_audience || ''} onChange={e => setField('target_audience', e.target.value)} placeholder="Who should take this course?" /></label>
+                  </CardContent>
+                </Card>
                 <Card className="border-border shadow-none">
                   <CardHeader><CardTitle>Course description</CardTitle></CardHeader>
                   <CardContent><Textarea rows={5} value={formData.description || ''} onChange={e => setField('description', e.target.value)} placeholder="Explain what this course covers, how it is taught and what learners should expect." /></CardContent>
