@@ -121,6 +121,18 @@ const CoursePlayer: React.FC<{ courseId: string; courseImageUrl?: string | null 
     },
   });
 
+  const { data: lessonInstructors = [] } = useQuery<{ instructor_id: string; instructors: { id: string; full_name: string; professional_title: string | null; avatar_url: string | null } | null }[]>({
+    queryKey: ['lesson-instructors-public', activeLessonId],
+    enabled: !!activeLessonId,
+    queryFn: async () => {
+      const { data, error } = await supabase.from('course_lesson_instructors')
+        .select('instructor_id,instructors(id,full_name,professional_title,avatar_url)')
+        .eq('lesson_id', activeLessonId!);
+      if (error) throw error;
+      return (data ?? []) as any;
+    },
+  });
+
   const modules = data?.modules ?? [];
   const allLessons = useMemo(() => modules.flatMap(module => module.lessons), [modules]);
   const activeLesson = allLessons.find(lesson => lesson.id === activeLessonId) ?? null;
@@ -323,6 +335,17 @@ const CoursePlayer: React.FC<{ courseId: string; courseImageUrl?: string | null 
             </div>
             <span className="shrink-0 rounded-full bg-white/10 px-2.5 py-1 text-[10px] font-semibold text-white/75">Lesson {lessonIndex} of {totalLessons}</span>
           </div>
+        {lessonInstructors.length > 0 && (
+          <div className="flex flex-wrap items-center gap-2 border-t border-white/10 px-3 py-2.5 sm:px-4">
+            <span className="mr-1 text-[10px] font-semibold uppercase tracking-wider text-white/55">Lesson instructor</span>
+            {lessonInstructors.filter(item=>item.instructors).map(item=>(
+              <a key={item.instructor_id} href={'/instructor/' + item.instructors!.id} className="inline-flex items-center gap-2 rounded-full bg-white/10 py-1 pl-1 pr-3 text-xs text-white transition hover:bg-white/20">
+                {item.instructors!.avatar_url ? <img src={item.instructors!.avatar_url} alt="" className="h-6 w-6 rounded-full object-cover"/> : <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white/15"><BookOpen className="h-3 w-3"/></span>}
+                <span>{item.instructors!.full_name}</span>
+              </a>
+            ))}
+          </div>
+        )}
         </div>
 
         {activeContent?.content?.trim() && (
