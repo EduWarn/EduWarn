@@ -148,7 +148,7 @@ const InstructorDashboard: React.FC = () => {
 
   // The workspace route is not a public entry point. Only accounts provisioned by an administrator can reach it.
   if (authLoading || (user && isLoading)) return null;
-  if (!user || isError || !profile || profile.status === 'suspended') return <Navigate to="/profile" replace />;
+  if (!user || isError || !profile || profile.status !== 'approved') return <Navigate to="/profile" replace />;
   return (
     <div className="flex min-h-screen flex-col bg-background">
       <SEO title="Instructor workspace | EduWarn Nepal" description="Manage the teaching profile assigned to your EduWarn account." path="/instructor/dashboard" />
