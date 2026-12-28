@@ -10,6 +10,7 @@ export const useAdminCourses = () => {
   const [isUpdating, setIsUpdating] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
   const queryClient = useQueryClient();
+  const client = supabase as any;
 
   const fetchCourses = async (): Promise<Course[]> => {
     const { data, error } = await supabase
@@ -28,7 +29,7 @@ export const useAdminCourses = () => {
   const createCourse = async (courseData: Omit<Course, 'id' | 'created_at' | 'updated_at'>) => {
     setIsCreating(true);
     try {
-      const { data, error } = await supabase
+      const { data, error } = await client
         .from('courses')
         .insert([courseData])
         .select()
@@ -52,7 +53,7 @@ export const useAdminCourses = () => {
   const updateCourse = async (id: string, courseData: Partial<Omit<Course, 'id' | 'created_at' | 'updated_at'>>) => {
     setIsUpdating(true);
     try {
-      const { data, error } = await supabase
+      const { data, error } = await client
         .from('courses')
         .update(courseData)
         .eq('id', id)
@@ -77,7 +78,7 @@ export const useAdminCourses = () => {
   const deleteCourse = async (id: string) => {
     setIsDeleting(true);
     try {
-      const { error } = await supabase
+      const { error } = await client
         .from('courses')
         .delete()
         .eq('id', id);
