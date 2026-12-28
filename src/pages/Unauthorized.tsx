@@ -10,6 +10,7 @@ import { Button } from '@/components/ui/button';
 const Unauthorized = () => {
   return (
     <div className="min-h-screen flex flex-col">
+      <SEO title="Access restricted | EduWarn Nepal" description="This EduWarn Nepal page is restricted to authorized accounts." path="/unauthorized" noindex/>
       <Navbar />
       <div className="flex-grow flex items-center justify-center">
         <div className="text-center p-8 max-w-md">
