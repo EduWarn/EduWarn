@@ -1,16 +1,12 @@
 import React from 'react';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
-import { Helmet } from 'react-helmet-async';
+import SEO from '@/components/SEO';
 
 const CookiePolicy = () => {
   return (
     <div className="min-h-screen flex flex-col">
-      <Helmet>
-        <title>Cookie Policy | EduWarn Nepal - Free Learning Platform</title>
-        <meta name="description" content="Learn about how EduWarn Nepal uses cookies to support a smoother free learning experience on our website." />
-        <link rel="canonical" href="https://eduwarnnepal.com/cookie-policy" />
-      </Helmet>
+      <SEO title="Cookie Policy | EduWarn Nepal" description="Learn how EduWarn Nepal uses cookies and similar technologies to support website functionality and improve your browsing experience." path="/cookies" keywords="EduWarn Nepal cookie policy, website cookies, privacy settings"/>
       <Navbar />
       
       <main className="flex-grow bg-background py-12">
