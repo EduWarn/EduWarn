@@ -46,3 +46,13 @@ export const submitContactForm = async (formData: ContactFormData) => {
     throw error;
   }
 };
+
+export const initiateWhatsAppChat = (phone: string, message: string) => {
+  const formattedPhone = phone.replace(/\D/g, '');
+  if (!formattedPhone) {
+    toast.error('This contact has no valid phone number.');
+    return;
+  }
+  const whatsappUrl = `https://wa.me/${formattedPhone}?text=${encodeURIComponent(message)}`;
+  window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+};
