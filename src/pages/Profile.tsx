@@ -29,6 +29,16 @@ const Profile: React.FC = () => {
 
   const displayName = user?.user_metadata?.full_name || user?.email?.split('@')[0] || 'Learner';
   const avatarUrl = typeof user?.user_metadata?.avatar_url === 'string' ? user.user_metadata.avatar_url : undefined;
+  const { data: instructorProfile = null } = useQuery({
+    queryKey: ['my-instructor-profile', user?.id],
+    enabled: !!user,
+    retry: false,
+    queryFn: async () => {
+      const { data, error } = await (supabase as any).rpc('get_my_instructor_profile');
+      if (error) throw error;
+      return (data ?? [])[0] ?? null;
+    },
+  });
 
   if (!user) return (
     <div className="flex min-h-screen flex-col bg-background">
@@ -65,7 +75,7 @@ const Profile: React.FC = () => {
                 <div className="min-w-0"><h2 className="truncate font-semibold text-foreground">{displayName}</h2><p className="break-all text-sm text-muted-foreground">{user.email}</p></div>
               </div>
               <div className="mt-6 flex items-center gap-3 border-t border-border pt-5 text-sm text-muted-foreground"><CalendarDays className="h-4 w-4 shrink-0 text-secondary" aria-hidden="true"/><span>Member since {new Date(user.created_at).toLocaleDateString(undefined,{year:'numeric',month:'long'})}</span></div>
-              <Link to="/instructor/dashboard" className="mt-5 inline-flex min-h-10 items-center justify-center rounded-lg border border-border px-4 py-2 text-sm font-semibold text-secondary hover:bg-subtle">Teach with EduWarn / Manage instructor profile</Link>
+              {instructorProfile && <Link to="/instructor/dashboard" className="mt-5 inline-flex min-h-10 items-center justify-center rounded-lg border border-border px-4 py-2 text-sm font-semibold text-secondary hover:bg-subtle">Instructor workspace</Link>}
             </CardContent>
           </Card>
           <Card className="border-border shadow-none">
