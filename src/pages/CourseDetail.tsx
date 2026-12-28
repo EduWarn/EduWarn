@@ -31,13 +31,13 @@ const CourseDetail: React.FC = () => {
   const { courseId } = useParams<{ courseId: string }>();
   const navigate = useNavigate();
 
-  const { data: course, isLoading } = useQuery({
+  const { data: course, isLoading, isError, refetch } = useQuery({
     queryKey: ['course-detail', courseId],
     queryFn: async () => {
-      const { data, error } = await (supabase as any)
+      const { data, error } = await supabase
         .from('courses')
         .select('*')
-        .eq('id', courseId)
+        .eq('id', courseId!)
         .single();
       if (error) throw error;
       return data;
@@ -48,9 +48,9 @@ const CourseDetail: React.FC = () => {
   const { data: instructorAssignments = [] } = useQuery<CourseInstructor[]>({
     queryKey: ['course-instructors', courseId],
     queryFn: async () => {
-      const { data, error } = await (supabase as any).from('course_instructors')
+      const { data, error } = await supabase.from('course_instructors')
         .select('instructor_id,is_primary,display_order,instructors(id,full_name,professional_title,headline,bio,avatar_url,subjects,experience_years)')
-        .eq('course_id', courseId)
+        .eq('course_id', courseId!)
         .order('display_order', { ascending: true });
       if (error) throw error;
       return (data ?? []) as CourseInstructor[];
@@ -65,18 +65,13 @@ const CourseDetail: React.FC = () => {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen flex flex-col">
-        <Navbar />
-        <div className="bg-primary py-12"><div className="container mx-auto px-4"><Skeleton className="mb-4 h-10 w-2/3" /><Skeleton className="h-6 w-1/2" /></div></div>
-        <div className="flex-grow bg-background py-12"><div className="container mx-auto max-w-4xl space-y-6 px-4">{[1,2,3].map(i => <Skeleton key={i} className="h-24 w-full" />)}</div></div>
-        <Footer />
-      </div>
+      <div className="flex min-h-screen flex-col"><Navbar /><main className="container mx-auto flex-1 max-w-6xl space-y-4 px-4 py-10"><Skeleton className="h-36 w-full rounded-2xl" /><Skeleton className="aspect-video w-full rounded-2xl" /><Skeleton className="h-40 w-full rounded-2xl" /></main><Footer /></div>
     );
   }
 
-  if (!course) {
+  if (isError || !course) {
     return (
-      <div className="flex min-h-screen flex-col"><Navbar /><div className="flex flex-grow items-center justify-center bg-background py-12"><div className="text-center"><h2 className="mb-4 text-2xl font-bold text-primary">Course Not Found</h2><Button onClick={() => navigate('/courses')}>Browse Courses</Button></div></div><Footer /></div>
+      <div className="flex min-h-screen flex-col"><Navbar /><main className="flex flex-1 items-center justify-center px-4 py-12"><div className="max-w-md rounded-2xl border border-border bg-card p-8 text-center"><h2 className="text-xl font-bold text-foreground">Course could not be loaded</h2><p className="mt-2 text-sm text-muted-foreground">The course may have moved or the connection may have failed.</p><div className="mt-5 flex justify-center gap-2"><Button variant="outline" onClick={() => refetch()}>Try again</Button><Button onClick={() => navigate('/courses')}>Browse courses</Button></div></div></main><Footer /></div>
     );
   }
 
@@ -97,84 +92,82 @@ const CourseDetail: React.FC = () => {
         }}
       />
       <Navbar />
-      <section className="bg-primary py-12 text-primary-foreground">
+      <section className="border-b border-[#E5E2DB] bg-[#F5F4F0] py-7 md:py-10">
         <div className="container mx-auto max-w-7xl px-4">
-          <Button variant="outline" onClick={() => navigate('/courses')} className="mb-5 border-primary-foreground/20 bg-primary-foreground/10 text-primary-foreground hover:bg-primary-foreground/20">
-            <ArrowLeft size={16} className="mr-2" /> Back to Courses
-          </Button>
-          <div className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-[0.15em] text-primary-foreground/70">
+          <Button variant="ghost" size="sm" onClick={() => navigate('/courses')} className="-ml-2 mb-4 text-muted-foreground"><ArrowLeft className="mr-2 h-4 w-4" /> Back to courses</Button>
+          <div className="flex flex-wrap items-center gap-2 text-[10px] font-bold uppercase tracking-[.16em] text-[#7375D8]">
             {course.category && <span>{course.category}</span>}
-            {course.subject && <><span>·</span><span>{course.subject}</span></>}
-            {course.level && <><span>·</span><span>{course.level}</span></>}
+            {course.subject && <><span className="text-[#B8B4AA]">/</span><span>{course.subject}</span></>}
+            {course.level && <><span className="text-[#B8B4AA]">/</span><span>{course.level}</span></>}
           </div>
-          <h1 className="mt-3 max-w-4xl text-3xl font-bold md:text-5xl">{course.title}</h1>
-          <p className="mt-4 max-w-3xl text-base leading-7 opacity-90 md:text-lg">{description}</p>
-          <div className="mt-6 flex flex-wrap gap-3 text-sm">
-            {course.duration_label && <span className="inline-flex items-center gap-2 rounded-full bg-primary-foreground/10 px-4 py-2"><Clock3 size={16}/>{course.duration_label}</span>}
-            {course.language && <span className="inline-flex items-center gap-2 rounded-full bg-primary-foreground/10 px-4 py-2"><Languages size={16}/>{course.language}</span>}
-            {typeof course.students_count === 'number' && course.students_count > 0 && <span className="inline-flex items-center gap-2 rounded-full bg-primary-foreground/10 px-4 py-2"><Users size={16}/>{course.students_count} learners</span>}
-            {typeof course.rating === 'number' && course.rating > 0 && <span className="inline-flex items-center gap-2 rounded-full bg-primary-foreground/10 px-4 py-2"><Star size={16} fill="#D8C49A" stroke="#D8C49A"/>{course.rating.toFixed(1)} rating</span>}
-            {course.certificate_available && <span className="inline-flex items-center gap-2 rounded-full bg-primary-foreground/10 px-4 py-2"><Award size={16}/>Certificate available</span>}
+          <h1 className="mt-2 max-w-4xl font-heading text-3xl font-extrabold leading-[1.04] tracking-[-.055em] text-[#171B2A] md:text-5xl">{course.title}</h1>
+          <p className="mt-3 max-w-3xl text-sm leading-6 text-[#697080] md:text-base">{description}</p>
+          <div className="mt-5 flex flex-wrap gap-2 text-xs">
+            {course.duration_label && <span className="inline-flex items-center gap-1.5 rounded-full border border-[#DDD9D0] bg-white px-3 py-1.5 text-[#626A79]"><Clock3 className="h-3.5 w-3.5"/>{course.duration_label}</span>}
+            {course.language && <span className="inline-flex items-center gap-1.5 rounded-full border border-[#DDD9D0] bg-white px-3 py-1.5 text-[#626A79]"><Languages className="h-3.5 w-3.5"/>{course.language}</span>}
+            {typeof course.students_count === 'number' && course.students_count > 0 && <span className="inline-flex items-center gap-1.5 rounded-full border border-[#DDD9D0] bg-white px-3 py-1.5 text-[#626A79]"><Users className="h-3.5 w-3.5"/>{course.students_count} learners</span>}
+            {typeof course.rating === 'number' && course.rating > 0 && <span className="inline-flex items-center gap-1.5 rounded-full border border-[#DDD9D0] bg-white px-3 py-1.5 text-[#626A79]"><Star className="h-3.5 w-3.5" fill="#D8C49A" stroke="#A88743"/>{course.rating.toFixed(1)} rating</span>}
+            {course.certificate_available && <span className="inline-flex items-center gap-1.5 rounded-full border border-[#DDD9D0] bg-white px-3 py-1.5 text-[#626A79]"><Award className="h-3.5 w-3.5"/>Certificate available</span>}
           </div>
         </div>
       </section>
 
-      <main className="flex-grow py-10 md:py-14">
+      <main className="flex-grow py-6 md:py-10">
         <div className="container mx-auto max-w-7xl px-4">
-          <div className="grid gap-8 lg:grid-cols-[1.35fr_.65fr]">
-            <div className="space-y-7">
-              {course.image_url && <img src={course.image_url} alt={course.title} className="max-h-[420px] w-full rounded-2xl border border-border/60 object-cover" />}
-              <section className="rounded-2xl border border-border/60 bg-card p-6 md:p-8">
-                <div className="mb-3 flex items-center gap-2"><BookOpen size={18} className="text-secondary"/><h2 className="text-2xl font-bold text-foreground">About this course</h2></div>
-                <p className="whitespace-pre-wrap text-base leading-7 text-muted-foreground">{course.description}</p>
-              </section>
+          <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
+            <div><p className="text-[10px] font-bold uppercase tracking-[.18em] text-secondary">Your learning space</p><h2 className="mt-1 text-xl font-bold text-foreground md:text-2xl">Choose a lesson. Start learning.</h2></div>
+            <p className="text-xs text-muted-foreground">Video first · Notes below · Curriculum beside it</p>
+          </div>
+
+          <CoursePlayer courseId={courseId!} />
+
+          <section className="mt-10 grid gap-6 lg:grid-cols-[1fr_340px]">
+            <div className="space-y-6">
+              <article className="rounded-2xl border border-border bg-card p-5 md:p-7">
+                <div className="flex items-center gap-2"><BookOpen className="h-5 w-5 text-secondary"/><h2 className="text-xl font-bold text-foreground">About this course</h2></div>
+                {course.image_url && <img src={course.image_url} alt={course.title} loading="lazy" className="mt-5 max-h-72 w-full rounded-xl object-cover" />}
+                <p className="mt-4 whitespace-pre-wrap text-sm leading-7 text-muted-foreground">{course.description}</p>
+              </article>
 
               {(course.learning_outcomes?.length > 0 || course.requirements?.length > 0) && (
-                <section className="grid gap-5 md:grid-cols-2">
-                  {course.learning_outcomes?.length > 0 && <div className="rounded-2xl border border-border/60 bg-card p-6"><h2 className="text-lg font-semibold">What you will learn</h2><ul className="mt-4 space-y-3">{course.learning_outcomes.map((item: string, index: number) => <li key={index} className="flex gap-2 text-sm leading-6 text-muted-foreground"><CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-secondary"/>{item}</li>)}</ul></div>}
-                  {course.requirements?.length > 0 && <div className="rounded-2xl border border-border/60 bg-card p-6"><h2 className="text-lg font-semibold">Before you begin</h2><ul className="mt-4 space-y-3">{course.requirements.map((item: string, index: number) => <li key={index} className="flex gap-2 text-sm leading-6 text-muted-foreground"><CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-secondary"/>{item}</li>)}</ul></div>}
+                <section className="grid gap-4 sm:grid-cols-2">
+                  {course.learning_outcomes?.length > 0 && <article className="rounded-2xl border border-border bg-card p-5"><h2 className="text-base font-bold text-foreground">What you will learn</h2><ul className="mt-4 space-y-3">{course.learning_outcomes.map((item, index) => <li key={index} className="flex gap-2 text-sm leading-6 text-muted-foreground"><CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-secondary"/>{item}</li>)}</ul></article>}
+                  {course.requirements?.length > 0 && <article className="rounded-2xl border border-border bg-card p-5"><h2 className="text-base font-bold text-foreground">Before you begin</h2><ul className="mt-4 space-y-3">{course.requirements.map((item, index) => <li key={index} className="flex gap-2 text-sm leading-6 text-muted-foreground"><CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-secondary"/>{item}</li>)}</ul></article>}
                 </section>
               )}
+            </div>
+
+            <aside className="space-y-5">
+              <section className="rounded-2xl border border-border bg-card p-5">
+                <h2 className="text-base font-bold text-foreground">Course information</h2>
+                <dl className="mt-4 space-y-3 text-sm">
+                  <div className="flex justify-between gap-4"><dt className="text-muted-foreground">Subject</dt><dd className="text-right font-medium text-foreground">{course.subject || 'General'}</dd></div>
+                  <div className="flex justify-between gap-4"><dt className="text-muted-foreground">Level</dt><dd className="text-right font-medium text-foreground">{course.level || 'All levels'}</dd></div>
+                  <div className="flex justify-between gap-4"><dt className="text-muted-foreground">Duration</dt><dd className="text-right font-medium text-foreground">{course.duration_label || 'Self-paced'}</dd></div>
+                  <div className="flex justify-between gap-4"><dt className="text-muted-foreground">Language</dt><dd className="text-right font-medium text-foreground">{course.language || 'Not specified'}</dd></div>
+                  {course.target_audience && <div className="border-t border-border pt-3"><dt className="text-muted-foreground">Designed for</dt><dd className="mt-1 font-medium text-foreground">{course.target_audience}</dd></div>}
+                </dl>
+              </section>
 
               {assignedInstructors.length > 0 ? (
-                <section className="rounded-2xl border border-border/60 bg-card p-6 md:p-8">
-                  <div className="mb-5"><p className="text-xs font-bold uppercase tracking-[0.16em] text-secondary">Meet your educators</p><h2 className="mt-2 text-2xl font-bold text-foreground">Your instructors</h2></div>
-                  <div className="grid gap-4 sm:grid-cols-2">
+                <section className="rounded-2xl border border-border bg-card p-5">
+                  <div className="mb-4"><p className="text-[10px] font-bold uppercase tracking-[.15em] text-secondary">Your educators</p><h2 className="mt-1 text-base font-bold text-foreground">Meet your instructors</h2></div>
+                  <div className="space-y-3">
                     {assignedInstructors.map(instructor => (
-                      <Link key={instructor.id} to={'/instructor/' + instructor.id} className="group flex gap-4 rounded-xl border border-border p-4 transition-colors hover:border-secondary">
-                        {instructor.avatar_url ? <img src={instructor.avatar_url} alt={instructor.full_name} className="h-20 w-20 shrink-0 rounded-xl object-cover"/> : <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-xl bg-subtle text-secondary"><GraduationCap className="h-8 w-8"/></div>}
-                        <div className="min-w-0">
-                          <h3 className="font-semibold text-foreground group-hover:underline">{instructor.full_name}</h3>
-                          <p className="mt-1 text-sm text-muted-foreground">{instructor.professional_title || 'EduWarn Instructor'}</p>
-                          <div className="mt-2"><InstructorBadge /></div>
-                          {instructor.is_primary && <p className="mt-2 text-xs font-medium text-secondary">Lead instructor</p>}
-                        </div>
+                      <Link key={instructor.id} to={'/instructor/' + instructor.id} className="group flex gap-3 rounded-xl border border-border p-3 transition-colors hover:border-secondary">
+                        {instructor.avatar_url ? <img src={instructor.avatar_url} alt={instructor.full_name} loading="lazy" className="h-14 w-14 shrink-0 rounded-xl object-cover"/> : <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-[#F0EFFA] text-secondary"><GraduationCap className="h-7 w-7"/></span>}
+                        <span className="min-w-0 flex-1">
+                          <span className="block truncate text-sm font-semibold text-foreground group-hover:underline">{instructor.full_name}</span>
+                          <span className="mt-1 block truncate text-xs text-muted-foreground">{instructor.professional_title || 'EduWarn Instructor'}</span>
+                          <span className="mt-2 block"><InstructorBadge /></span>
+                        </span>
                       </Link>
                     ))}
                   </div>
+                  <Link to="/instructors" className="mt-4 inline-block text-xs font-semibold text-secondary hover:underline">See all instructors</Link>
                 </section>
-              ) : course.instructor ? (
-                <section className="rounded-2xl border border-border/60 bg-card p-6">
-                  <h2 className="text-xl font-bold text-foreground">Course instructor</h2>
-                  <p className="mt-2 text-sm text-muted-foreground">{course.instructor}</p>
-                </section>
-              ) : null}
-            </div>
-            <aside className="h-fit rounded-2xl border border-border/60 bg-card p-6 shadow-sm lg:sticky lg:top-24">
-              <h2 className="text-lg font-bold text-foreground">Course details</h2>
-              <dl className="mt-5 space-y-4 text-sm">
-                <div className="flex justify-between gap-4"><dt className="text-muted-foreground">Subject</dt><dd className="text-right font-medium">{course.subject || 'General'}</dd></div>
-                <div className="flex justify-between gap-4"><dt className="text-muted-foreground">Level</dt><dd className="text-right font-medium">{course.level || 'All levels'}</dd></div>
-                <div className="flex justify-between gap-4"><dt className="text-muted-foreground">Duration</dt><dd className="text-right font-medium">{course.duration_label || 'Self-paced'}</dd></div>
-                <div className="flex justify-between gap-4"><dt className="text-muted-foreground">Language</dt><dd className="text-right font-medium">{course.language || 'Not specified'}</dd></div>
-                {course.target_audience && <div className="border-t border-border pt-4"><dt className="text-muted-foreground">Designed for</dt><dd className="mt-1 font-medium">{course.target_audience}</dd></div>}
-              </dl>
-              <div className="mt-6 border-t border-border pt-5"><Link to="/instructors" className="text-sm font-semibold text-secondary hover:underline">Meet all EduWarn instructors</Link></div>
+              ) : course.instructor ? <section className="rounded-2xl border border-border bg-card p-5"><h2 className="text-base font-bold">Course instructor</h2><p className="mt-2 text-sm text-muted-foreground">{course.instructor}</p></section> : null}
             </aside>
-          </div>
-          <section className="mt-12">
-            <h2 className="mb-5 text-2xl font-bold text-foreground">Curriculum</h2>
-            <CoursePlayer courseId={courseId!} />
           </section>
         </div>
       </main>
