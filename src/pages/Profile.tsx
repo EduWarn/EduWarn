@@ -58,7 +58,7 @@ const Profile: React.FC = () => {
 
   return (
     <div className="flex min-h-screen flex-col bg-background">
-      <SEO title="My Account | EduWarn" description="View your EduWarn account and learning resources." path="/profile"/>
+      <SEO title="My Account | EduWarn" description="View your EduWarn account and learning resources." path="/profile" noindex/>
       <Navbar/>
       <main className="container mx-auto w-full max-w-6xl flex-1 px-4 py-10 md:py-14">
         <div className="mb-8">
