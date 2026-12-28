@@ -166,6 +166,12 @@ const InstructorDashboard: React.FC = () => {
             <p className="mt-2 text-sm text-muted-foreground">This workspace is available only to instructors added by the EduWarn team.</p>
             <Button asChild variant="outline" className="mt-5"><Link to="/profile">Return to account</Link></Button>
           </div>
+        ) : profile.status === 'suspended' ? (
+          <div className="rounded-2xl border border-border p-8 text-center">
+            <h2 className="text-xl font-semibold">Instructor access is currently suspended</h2>
+            <p className="mt-2 text-sm text-muted-foreground">This workspace is unavailable. Contact the EduWarn team if you believe this is an error.</p>
+            <Button asChild variant="outline" className="mt-5"><Link to="/profile">Return to account</Link></Button>
+          </div>
         ) : (
           <div className="space-y-6">
             {profile && (
