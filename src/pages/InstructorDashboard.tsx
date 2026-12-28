@@ -79,8 +79,8 @@ const InstructorDashboard: React.FC = () => {
       const linkedCourseIds = [...new Set((modulesResult.data ?? []).map((row: any) => row.course_id))];
       const linkedCoursesResult = linkedCourseIds.length ? await (supabase as any).from('courses').select('id,title').in('id', linkedCourseIds) : {data:[],error:null};
       if (linkedCoursesResult.error) throw linkedCoursesResult.error;
-      const courseNames = new Map((linkedCoursesResult.data ?? []).map((row: any) => [row.id,row.title]));
-      const moduleMap = new Map((modulesResult.data ?? []).map((row: any) => [row.id,row]));
+      const courseNames = new Map<string, string>((linkedCoursesResult.data ?? []).map((row: any) => [row.id, row.title] as [string, string]));
+      const moduleMap = new Map<string, { id: string; title: string; course_id: string }>((modulesResult.data ?? []).map((row: any) => [row.id, row] as [string, { id: string; title: string; course_id: string }]));
       return {
         courses: coursesResult.data ?? [],
         lessons: (lessonsResult.data ?? []).map((lesson: any) => {
