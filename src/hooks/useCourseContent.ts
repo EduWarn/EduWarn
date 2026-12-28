@@ -165,6 +165,16 @@ export const useSaveLesson = () => {
         }, { onConflict: 'lesson_id' });
       if (ce) throw ce;
 
+      if (youtube_video_id !== undefined && !youtube_video_id) {
+        const { error: unmapError } = await supabase.from('eduwarn_youtube_videos').update({
+          matched_lesson_id: null,
+          mapping_status: 'unmatched',
+          mapping_reason: 'Manual lesson assignment removed in the lesson editor',
+          mapping_score: null,
+        }).eq('matched_lesson_id', lessonId!).eq('mapping_status', 'manual');
+        if (unmapError) throw unmapError;
+      }
+
       if (youtube_video_id) {
         const { error: videoError } = await supabase.from('eduwarn_youtube_videos').update({
           matched_lesson_id: lessonId!,
