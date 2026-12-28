@@ -63,7 +63,7 @@ serve(async (req) => {
       return respond({ error: "Please check the required contact details and try again" }, 400, headers);
     }
 
-    // The database RPC enforces validation and per-email rate limiting.
+    // The database function validates the submission and writes it under the contact table's INSERT-only RLS policy.
     // This endpoint uses only the public anonymous key, never a service-role key.
     const supabaseClient = createClient(supabaseUrl, anonKey, {
       auth: { autoRefreshToken: false, persistSession: false },
