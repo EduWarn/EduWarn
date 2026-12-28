@@ -55,6 +55,42 @@ const InstructorDashboard: React.FC = () => {
     },
   });
 
+  const { data: teachingAssignments } = useQuery({
+    queryKey: ['instructor-teaching-assignments', profile?.id],
+    enabled: !!profile?.id && profile.status === 'approved',
+    queryFn: async () => {
+      const [courseResult, lessonResult] = await Promise.all([
+        (supabase as any).from('course_instructors').select('course_id,is_primary').eq('instructor_id', profile!.id),
+        (supabase as any).from('course_lesson_instructors').select('lesson_id,is_primary').eq('instructor_id', profile!.id),
+      ]);
+      if (courseResult.error) throw courseResult.error;
+      if (lessonResult.error) throw lessonResult.error;
+      const courseIds = [...new Set((courseResult.data ?? []).map((row: any) => row.course_id))];
+      const lessonIds = [...new Set((lessonResult.data ?? []).map((row: any) => row.lesson_id))];
+      const [coursesResult, lessonsResult] = await Promise.all([
+        courseIds.length ? (supabase as any).from('courses').select('id,title,subject,image_url').in('id', courseIds) : Promise.resolve({data:[],error:null}),
+        lessonIds.length ? (supabase as any).from('course_lessons').select('id,title,module_id').in('id', lessonIds) : Promise.resolve({data:[],error:null}),
+      ]);
+      if (coursesResult.error) throw coursesResult.error;
+      if (lessonsResult.error) throw lessonsResult.error;
+      const moduleIds = [...new Set((lessonsResult.data ?? []).map((row: any) => row.module_id))];
+      const modulesResult = moduleIds.length ? await (supabase as any).from('course_modules').select('id,title,course_id').in('id', moduleIds) : {data:[],error:null};
+      if (modulesResult.error) throw modulesResult.error;
+      const linkedCourseIds = [...new Set((modulesResult.data ?? []).map((row: any) => row.course_id))];
+      const linkedCoursesResult = linkedCourseIds.length ? await (supabase as any).from('courses').select('id,title').in('id', linkedCourseIds) : {data:[],error:null};
+      if (linkedCoursesResult.error) throw linkedCoursesResult.error;
+      const courseNames = new Map((linkedCoursesResult.data ?? []).map((row: any) => [row.id,row.title]));
+      const moduleMap = new Map((modulesResult.data ?? []).map((row: any) => [row.id,row]));
+      return {
+        courses: coursesResult.data ?? [],
+        lessons: (lessonsResult.data ?? []).map((lesson: any) => {
+          const module = moduleMap.get(lesson.module_id);
+          return {...lesson,module_title:module?.title ?? 'Course module',course_title:module ? courseNames.get(module.course_id) ?? 'Course' : 'Course'};
+        }),
+      };
+    },
+  });
+
   const initial = useMemo<FormState>(() => ({
     full_name: user?.user_metadata?.full_name || user?.email?.split('@')[0] || '',
     professional_title: '',
