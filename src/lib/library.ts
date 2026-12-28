@@ -14,6 +14,7 @@ export type LibraryItem = {
   href: string;
   tags: string[];
   featured: boolean;
+  external?: boolean;
 };
 
 export const resourceLabels: Record<ResourceKind,string> = {
@@ -47,6 +48,7 @@ export async function fetchLibraryItems(): Promise<LibraryItem[]> {
     href: String(item.file_url ?? ''),
     tags: Array.isArray(item.tags) ? item.tags.map(String) : [],
     featured: Boolean(item.featured),
+    external: true,
   })).filter((item: LibraryItem) => item.href.startsWith('https://') || item.href.startsWith('http://'));
 }
 
