@@ -58,6 +58,7 @@ const Blog = () => {
         description="Read educational articles and insights from EduWarn, with a focus on clear understanding, useful knowledge and lifelong learning."
         path="/blog"
         keywords="EduWarn Nepal articles, education insights, learning strategies, science explanations, study advice"
+        jsonLd={{"@context":"https://schema.org","@type":"Blog","name":"EduWarn Nepal Articles","description":"Educational perspectives, explanations and ideas from EduWarn Nepal.","url":"https://www.eduwarnnepal.com/blog"}}
       />
       <Navbar />
       
