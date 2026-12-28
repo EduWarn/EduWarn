@@ -3,6 +3,7 @@ import { ImagePlus, Loader2, UploadCloud, X } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { Button } from '@/components/ui/button';
 import { toast } from 'sonner';
+import { useAuth } from '@/contexts/AuthContext';
 
 type ImageUploaderProps = {
   onImageUploaded: (imageUrl: string) => void;
@@ -21,6 +22,7 @@ const ImageUploader: React.FC<ImageUploaderProps> = ({
   disabled = false,
 }) => {
   const inputRef = useRef<HTMLInputElement>(null);
+  const { user } = useAuth();
   const [isUploading, setIsUploading] = useState(false);
   const [preview, setPreview] = useState<string | null>(currentImage ?? null);
 
@@ -41,13 +43,18 @@ const ImageUploader: React.FC<ImageUploaderProps> = ({
       return;
     }
 
+    if (type === 'tutor' && !user) {
+      toast.error('Sign in before uploading an instructor profile image.');
+      return;
+    }
+
     const previewUrl = URL.createObjectURL(file);
     setPreview(previewUrl);
     setIsUploading(true);
 
     try {
       const extension = file.type === 'image/jpeg' ? 'jpg' : file.type.split('/')[1];
-      const folder = type === 'team' ? 'team-members' : type === 'tutor' ? 'tutors' : 'resources';
+      const folder = type === 'team' ? 'team-members' : type === 'tutor' ? 'tutors/' + user!.id : type === 'course' ? 'courses' : 'resources';
       const objectPath = folder + '/' + crypto.randomUUID() + '.' + extension;
 
       const { error: uploadError } = await supabase.storage
