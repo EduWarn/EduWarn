@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import DOMPurify from 'dompurify';
 import { useQuery } from '@tanstack/react-query';
 import {
-  BookOpen, ChevronDown, Clock3, ExternalLink, FileText, ListVideo,
+  BookOpen, ChevronDown, ExternalLink, FileText, ListVideo,
   PlayCircle, Video, X,
 } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
@@ -355,7 +355,7 @@ const CoursePlayer: React.FC<{ courseId: string }> = ({ courseId }) => {
           </section>
         )}
 
-        {matchedVideos.length > 0 && activeContent?.video_url && (
+        {matchedVideos.length > 1 || (matchedVideos.length > 0 && !!activeContent?.video_url) ? (
           <section className="rounded-2xl border border-border bg-card p-4 sm:p-5">
             <div className="mb-3 flex items-center justify-between gap-3">
               <div><p className="text-xs font-bold uppercase tracking-[.14em] text-secondary">More from EduWarn</p><h3 className="mt-1 text-sm font-semibold text-foreground">Other videos for this lesson</h3></div>
@@ -373,7 +373,7 @@ const CoursePlayer: React.FC<{ courseId: string }> = ({ courseId }) => {
               ))}
             </div>
           </section>
-        )}
+        ) : null}
 
         <div className="flex items-center justify-between gap-3 rounded-xl border border-border bg-card px-3 py-3">
           <button type="button" disabled={lessonIndex <= 1} onClick={() => selectLesson(allLessons[lessonIndex - 2]?.id)} className="inline-flex min-h-9 items-center gap-1.5 rounded-lg px-3 text-xs font-semibold text-muted-foreground hover:bg-subtle disabled:opacity-35">
