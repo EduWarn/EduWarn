@@ -245,7 +245,6 @@ const About: React.FC = () => {
                   <h2 className="mt-4 font-heading text-4xl font-extrabold tracking-[-.065em] text-[#171B2A] md:text-5xl">Education is built by people.</h2>
                   <p className="mt-3 max-w-xl text-sm leading-7 text-[#697080]">Teachers, subject specialists, reviewers and collaborators all have a role in making learning meaningful.</p>
                 </div>
-                <Link to="/instructors" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#5658BC] hover:underline">Meet our instructors <ArrowUpRight className="h-4 w-4" /></Link>
               </div>
               {teamLoading ? (
                 <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{[1,2,3].map(n => <div key={n} className="h-52 animate-pulse rounded-2xl bg-[#F0EFEA]" />)}</div>
@@ -282,10 +281,9 @@ const About: React.FC = () => {
               <div className="max-w-3xl">
                 <p className="text-[10px] font-bold uppercase tracking-[.22em] text-[#8DCBC0]">06 / Build with us</p>
                 <h2 className="mt-4 font-heading text-4xl font-extrabold leading-[.98] tracking-[-.065em] md:text-6xl">Better education is work worth sharing.</h2>
-                <p className="mt-5 max-w-2xl text-sm leading-7 text-white/65">Join as an educator, contribute knowledge, review learning material or explore a partnership that helps more people learn well.</p>
+                <p className="mt-5 max-w-2xl text-sm leading-7 text-white/65">We work with people and organisations to improve learning materials, widen access and strengthen education.</p>
               </div>
-              <div className="flex flex-col gap-2 sm:flex-row md:flex-col">
-                <Link to="/instructor/dashboard" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#8DCBC0] px-5 text-sm font-bold text-[#17252D] transition hover:bg-[#A4D8CF]">Teach with EduWarn <ArrowUpRight className="h-4 w-4" /></Link>
+              <div>
                 <Link to="/partnership" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/20 px-5 text-sm font-semibold text-white transition hover:bg-white/10">Discuss a partnership <ArrowUpRight className="h-4 w-4" /></Link>
               </div>
             </div>
