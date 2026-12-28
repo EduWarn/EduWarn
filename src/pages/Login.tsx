@@ -92,6 +92,7 @@ const Login = () => {
 
   return (
     <div className="min-h-screen flex">
+      <SEO title="Sign in | EduWarn Nepal" description="Sign in to your EduWarn Nepal account to access your learning profile and saved progress." path="/login" noindex/>
       {/* Left side - Branding */}
       <div className="hidden lg:flex lg:w-1/2 bg-primary relative overflow-hidden">
         
