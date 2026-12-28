@@ -146,16 +146,18 @@ const InstructorDashboard: React.FC = () => {
 
   const status = profile?.status;
 
-  if (!authLoading && !user) return <Navigate to="/profile" replace />;
+  // The workspace route is not a public entry point. Only accounts provisioned by an administrator can reach it.
+  if (authLoading || (user && isLoading)) return null;
+  if (!user || isError || !profile || profile.status === 'suspended') return <Navigate to="/profile" replace />;
   return (
     <div className="flex min-h-screen flex-col bg-background">
-      <SEO title="Instructor workspace | EduWarn Nepal" description="Create and manage your EduWarn instructor profile." path="/instructor/dashboard" />
+      <SEO title="Instructor workspace | EduWarn Nepal" description="Manage the teaching profile assigned to your EduWarn account." path="/instructor/dashboard" />
       <Navbar />
       <main className="container mx-auto w-full max-w-5xl flex-1 px-4 py-10 md:py-14">
         <div className="mb-8">
           <p className="text-xs font-bold uppercase tracking-[0.18em] text-secondary">Instructor workspace</p>
           <h1 className="mt-2 text-3xl font-bold text-foreground">Your teaching profile</h1>
-          <p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground">Build a complete public profile. EduWarn reviews new instructor applications before the verified instructor badge and public profile are activated.</p>
+          <p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground">Maintain the public teaching profile assigned to your account by the EduWarn team.</p>
         </div>
         {authLoading || isLoading ? <div className="rounded-2xl border border-border p-8 text-sm text-muted-foreground">Loading your account…</div>
         : isError ? (
