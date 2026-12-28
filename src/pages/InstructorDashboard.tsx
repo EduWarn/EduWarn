@@ -193,6 +193,20 @@ const InstructorDashboard: React.FC = () => {
           <h1 className="mt-2 text-3xl font-bold text-foreground">Your teaching profile</h1>
           <p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground">Maintain the public teaching profile assigned to your account by the EduWarn team.</p>
         </div>
+        <section className="mb-7 grid gap-5 md:grid-cols-2">
+          <div className="rounded-2xl border border-[#DCE7E2] bg-[#F1F7F4] p-5">
+            <p className="text-[10px] font-bold uppercase tracking-[.16em] text-[#397C70]">Course responsibilities</p>
+            <p className="mt-2 font-heading text-3xl font-extrabold text-[#171B2A]">{teachingAssignments?.courses.length ?? 0}</p>
+            <p className="mt-1 text-sm text-[#66736F]">Courses assigned to you</p>
+            <div className="mt-4 space-y-2">{(teachingAssignments?.courses ?? []).map((course: any)=><Link key={course.id} to={'/course/'+course.id} className="flex items-center justify-between gap-3 border-t border-[#DCE7E2] py-2 text-sm font-semibold text-[#171B2A] hover:text-[#397C70]"><span className="min-w-0 truncate">{course.title}</span><span className="shrink-0 text-[10px] text-[#397C70]">View course →</span></Link>)}{teachingAssignments && teachingAssignments.courses.length===0&&<p className="border-t border-[#DCE7E2] pt-3 text-xs text-[#66736F]">No course-level assignments yet.</p>}</div>
+          </div>
+          <div className="rounded-2xl border border-[#E8DFD1] bg-[#FBF6EF] p-5">
+            <p className="text-[10px] font-bold uppercase tracking-[.16em] text-[#A66D38]">Lesson responsibilities</p>
+            <p className="mt-2 font-heading text-3xl font-extrabold text-[#171B2A]">{teachingAssignments?.lessons.length ?? 0}</p>
+            <p className="mt-1 text-sm text-[#827363]">Individual lessons assigned to you</p>
+            <div className="mt-4 max-h-44 space-y-2 overflow-y-auto">{(teachingAssignments?.lessons ?? []).map((lesson: any)=><div key={lesson.id} className="border-t border-[#E8DFD1] py-2"><p className="truncate text-sm font-semibold text-[#171B2A]">{lesson.title}</p><p className="mt-0.5 text-[11px] text-[#827363]">{lesson.course_title} · {lesson.module_title}</p></div>)}{teachingAssignments && teachingAssignments.lessons.length===0&&<p className="border-t border-[#E8DFD1] pt-3 text-xs text-[#827363]">No lesson-level assignments yet.</p>}</div>
+          </div>
+        </section>
         <div className="space-y-6">
           <div className="flex flex-col justify-between gap-4 rounded-2xl border border-border bg-card p-5 sm:flex-row sm:items-center">
             <div>
