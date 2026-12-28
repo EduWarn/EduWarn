@@ -74,12 +74,12 @@ const AdminSubmissions: React.FC = () => {
               <article key={item.id} className="rounded-xl border border-border bg-card p-5 md:p-6">
                 <div className="flex flex-col justify-between gap-4 md:flex-row md:items-start">
                   <div className="min-w-0">
-                    <p className="text-xs uppercase tracking-[0.15em] text-muted-foreground">{item.partnership_type.replaceAll('-', ' ')} · {format(new Date(item.created_at), 'dd MMM yyyy')}</p>
+                    <p className="text-xs uppercase tracking-[0.15em] text-muted-foreground">{item.partnership_type.replace(/-/g, ' ')} · {format(new Date(item.created_at), 'dd MMM yyyy')}</p>
                     <h2 className="mt-2 text-xl font-semibold text-foreground">{item.organization_name}</h2>
                     <p className="mt-1 text-sm text-muted-foreground">{item.contact_person} · {item.location}</p>
                   </div>
                   <select aria-label={'Status for ' + item.organization_name} value={item.status} onChange={(event) => updateStatus(item.id, event.target.value as PartnershipStatus)} className="h-10 rounded-lg border border-input bg-background px-3 text-sm">
-                    {['new','reviewing','contacted','accepted','declined','archived'].map((status) => <option key={status} value={status}>{status.replaceAll('_', ' ')}</option>)}
+                    {['new','reviewing','contacted','accepted','declined','archived'].map((status) => <option key={status} value={status}>{status.replace(/_/g, ' ')}</option>)}
                   </select>
                 </div>
                 <div className="mt-5 grid gap-3 text-sm sm:grid-cols-2">
