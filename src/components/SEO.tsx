@@ -29,11 +29,15 @@ const SEO: React.FC<SEOProps> = ({
   const canonicalPath = cleanPath.startsWith('/') ? cleanPath : '/' + cleanPath;
   const url = SITE_URL + canonicalPath;
   const schemas = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+  const normalizedDescription = description.trim().replace(/\\s+/g, ' ');
+  const metaDescription = normalizedDescription.length > 160
+    ? normalizedDescription.slice(0, 157).replace(/\\s+\\S*$/, '') + '...'
+    : normalizedDescription;
 
   return (
     <Helmet>
       <title>{title}</title>
-      <meta name="description" content={description.slice(0, 160)} />
+      <meta name="description" content={metaDescription} />
       {keywords && <meta name="keywords" content={keywords} />}
       <meta name="robots" content={noindex ? "noindex, nofollow" : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"} />
       <link rel="canonical" href={url} />
