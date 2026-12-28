@@ -38,7 +38,7 @@ const CourseInstructorAssignment: React.FC<CourseInstructorAssignmentProps> = ({
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [saving, setSaving] = useState(false);
 
-  const { data: instructors = [], isLoading: instructorsLoading } = useQuery<InstructorOption[]>({
+  const { data: instructors = [], isLoading: instructorsLoading, isError: instructorsError } = useQuery<InstructorOption[]>({
     queryKey: ['approved-instructors-for-course-editor'],
     queryFn: async () => {
       const { data, error } = await (supabase as any).from('instructors')
@@ -54,6 +54,8 @@ const CourseInstructorAssignment: React.FC<CourseInstructorAssignmentProps> = ({
     data: assignments = [],
     isLoading: assignmentsLoading,
     isFetching: assignmentsFetching,
+    isError: assignmentsError,
+    refetch: refetchAssignments,
   } = useQuery<CourseInstructorRow[]>({
     queryKey: ['admin-course-instructor-assignment', courseId],
     queryFn: async () => {
@@ -77,16 +79,26 @@ const CourseInstructorAssignment: React.FC<CourseInstructorAssignmentProps> = ({
 
   const saveAssignments = async () => {
     if (saving) return;
-    const selectedInstructors = selectedIds.map(id => instructors.find(item => item.id === id));
-    if (selectedInstructors.some(item => !item)) {
-      toast.error('An instructor is no longer available. Refresh the list and try again.');
-      await queryClient.invalidateQueries({ queryKey: ['approved-instructors-for-course-editor'] });
-      return;
-    }
-
     setSaving(true);
     try {
       const client = supabase as any;
+      if (selectedIds.length) {
+        const { data: approvedRows, error: approvedError } = await client.from('instructors')
+          .select('id')
+          .eq('status', 'approved')
+          .in('id', selectedIds);
+        if (approvedError) throw approvedError;
+        const approvedIds = new Set((approvedRows ?? []).map((row: { id: string }) => row.id));
+        if (selectedIds.some(id => !approvedIds.has(id))) {
+          throw new Error('An instructor is no longer approved. Refresh the list and select from the available instructors.');
+        }
+      }
+
+      const selectedInstructors = selectedIds.map(id => instructors.find(item => item.id === id));
+      if (selectedInstructors.some(item => !item)) {
+        throw new Error('An instructor is no longer available. Refresh the list and try again.');
+      }
+
       const { error: deleteError } = await client.from('course_instructors')
         .delete()
         .eq('course_id', courseId);
@@ -160,7 +172,15 @@ const CourseInstructorAssignment: React.FC<CourseInstructorAssignmentProps> = ({
           </DialogHeader>
 
           <div className="max-h-[56vh] space-y-2 overflow-y-auto pr-1">
-            {loading ? (
+            {assignmentsError ? (
+              <div className="rounded-xl border border-dashed border-border px-4 py-8 text-center">
+                <p className="text-sm font-medium text-foreground">Could not load the current course assignments.</p>
+                <p className="mt-1 text-xs text-muted-foreground">No changes have been made. Retry before saving.</p>
+                <Button type="button" size="sm" variant="outline" className="mt-4" onClick={() => void refetchAssignments()}>Retry</Button>
+              </div>
+            ) : instructorsError ? (
+              <p className="py-8 text-center text-sm text-muted-foreground">Approved instructors could not be loaded. Close this window and try again.</p>
+            ) : loading ? (
               <div className="flex items-center justify-center gap-2 py-10 text-sm text-muted-foreground">
                 <Loader2 className="h-4 w-4 animate-spin" /> Loading instructor list…
               </div>
@@ -218,7 +238,7 @@ const CourseInstructorAssignment: React.FC<CourseInstructorAssignmentProps> = ({
             </p>
             <DialogFooter className="sm:space-x-2">
               <Button type="button" variant="outline" onClick={() => setOpen(false)} disabled={saving}>Cancel</Button>
-              <Button type="button" onClick={saveAssignments} disabled={loading || saving}>
+              <Button type="button" onClick={saveAssignments} disabled={loading || saving || assignmentsError || instructorsError}>
                 {saving && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                 Save instructors
               </Button>
