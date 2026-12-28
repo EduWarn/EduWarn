@@ -1,0 +1,103 @@
+import React from 'react';
+import { Link, useParams } from 'react-router-dom';
+import { useQuery } from '@tanstack/react-query';
+import { ArrowLeft, BookOpen, BriefcaseBusiness, Globe, GraduationCap, Mail, Youtube } from 'lucide-react';
+import Navbar from '@/components/Navbar';
+import Footer from '@/components/Footer';
+import SEO from '@/components/SEO';
+import InstructorBadge from '@/components/InstructorBadge';
+import { Button } from '@/components/ui/button';
+import { Skeleton } from '@/components/ui/skeleton';
+import { supabase } from '@/integrations/supabase/client';
+
+type Instructor = {
+  id: string;
+  full_name: string;
+  professional_title: string | null;
+  headline: string | null;
+  bio: string;
+  avatar_url: string | null;
+  qualifications: string[];
+  subjects: string[];
+  specializations: string[];
+  experience_years: number | null;
+  teaching_languages: string[];
+  public_email: string | null;
+  public_phone: string | null;
+  website_url: string | null;
+  linkedin_url: string | null;
+  youtube_url: string | null;
+};
+
+const InstructorProfile: React.FC = () => {
+  const { instructorId } = useParams<{ instructorId: string }>();
+  const { data: instructor, isLoading, isError } = useQuery<Instructor | null>({
+    queryKey: ['public-instructor', instructorId],
+    enabled: !!instructorId,
+    queryFn: async () => {
+      const { data, error } = await (supabase as any).from('instructors')
+        .select('id,full_name,professional_title,headline,bio,avatar_url,qualifications,subjects,specializations,experience_years,teaching_languages,public_email,public_phone,website_url,linkedin_url,youtube_url')
+        .eq('id', instructorId)
+        .eq('status', 'approved')
+        .maybeSingle();
+      if (error) throw error;
+      return data as Instructor | null;
+    },
+  });
+
+  return (
+    <div className="flex min-h-screen flex-col bg-background">
+      <SEO title={instructor ? instructor.full_name + ' | EduWarn Nepal' : 'Instructor Profile | EduWarn Nepal'} description={instructor?.headline || 'Learn about an EduWarn instructor.'} path={'/instructor/' + (instructorId || '')} />
+      <Navbar />
+      <main className="container mx-auto w-full max-w-6xl flex-1 px-4 py-10 md:py-14">
+        <Link to="/instructors" className="mb-8 inline-flex items-center gap-2 text-sm font-semibold text-muted-foreground hover:text-foreground"><ArrowLeft className="h-4 w-4" /> All instructors</Link>
+        {isLoading ? <div className="space-y-5"><Skeleton className="h-56 w-full rounded-2xl" /><Skeleton className="h-32 w-full rounded-2xl" /></div>
+        : isError ? <div className="rounded-xl border border-border p-8 text-center text-sm text-muted-foreground">This instructor profile could not be loaded.</div>
+        : !instructor ? <div className="rounded-xl border border-border p-8 text-center"><h1 className="text-xl font-semibold">Instructor not found</h1><p className="mt-2 text-sm text-muted-foreground">This profile may not be public or may have been removed.</p><Button asChild className="mt-5"><Link to="/instructors">Browse instructors</Link></Button></div>
+        : (
+          <div className="space-y-6">
+            <section className="grid gap-7 rounded-3xl border border-border bg-card p-6 md:grid-cols-[240px_1fr] md:p-9">
+              <div className="mx-auto w-full max-w-[240px]">
+                {instructor.avatar_url ? <img src={instructor.avatar_url} alt={instructor.full_name} className="aspect-square w-full rounded-2xl object-cover" /> : <div className="flex aspect-square items-center justify-center rounded-2xl bg-subtle text-secondary"><GraduationCap className="h-16 w-16" /></div>}
+              </div>
+              <div className="flex flex-col justify-center">
+                <InstructorBadge />
+                <h1 className="mt-4 text-3xl font-bold tracking-tight text-foreground md:text-4xl">{instructor.full_name}</h1>
+                <p className="mt-2 text-lg font-medium text-secondary">{instructor.professional_title || 'EduWarn Instructor'}</p>
+                {instructor.headline && <p className="mt-4 max-w-3xl text-base leading-7 text-foreground">{instructor.headline}</p>}
+                <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted-foreground">
+                  {instructor.experience_years !== null && <span className="inline-flex items-center gap-2"><BriefcaseBusiness className="h-4 w-4" /> {instructor.experience_years} years of experience</span>}
+                  {instructor.teaching_languages?.length > 0 && <span className="inline-flex items-center gap-2"><Globe className="h-4 w-4" /> {instructor.teaching_languages.join(', ')}</span>}
+                </div>
+                <div className="mt-6 flex flex-wrap gap-3">
+                  {instructor.public_email && <a href={'mailto:' + instructor.public_email} className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-primary px-4 text-sm font-semibold text-white"><Mail className="h-4 w-4" /> Contact instructor</a>}
+                  {instructor.website_url && <a href={instructor.website_url} target="_blank" rel="noreferrer" className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-border px-4 text-sm font-semibold text-foreground">Website</a>}
+                  {instructor.youtube_url && <a href={instructor.youtube_url} target="_blank" rel="noreferrer" className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-border px-4 text-sm font-semibold text-foreground"><Youtube className="h-4 w-4" /> YouTube</a>}
+                </div>
+              </div>
+            </section>
+            <section className="grid gap-6 md:grid-cols-[1.2fr_.8fr]">
+              <article className="rounded-2xl border border-border bg-card p-6">
+                <h2 className="text-xl font-semibold text-foreground">About the instructor</h2>
+                <p className="mt-4 whitespace-pre-wrap text-sm leading-7 text-muted-foreground">{instructor.bio || 'No biography has been added yet.'}</p>
+              </article>
+              <div className="space-y-6">
+                <section className="rounded-2xl border border-border bg-card p-6">
+                  <h2 className="flex items-center gap-2 text-lg font-semibold"><GraduationCap className="h-5 w-5 text-secondary" /> Qualifications</h2>
+                  {instructor.qualifications?.length ? <ul className="mt-4 space-y-2 text-sm text-muted-foreground">{instructor.qualifications.map(item => <li key={item}>{item}</li>)}</ul> : <p className="mt-3 text-sm text-muted-foreground">Not listed.</p>}
+                </section>
+                <section className="rounded-2xl border border-border bg-card p-6">
+                  <h2 className="flex items-center gap-2 text-lg font-semibold"><BookOpen className="h-5 w-5 text-secondary" /> Teaching areas</h2>
+                  <div className="mt-4 flex flex-wrap gap-2">{[...(instructor.subjects || []), ...(instructor.specializations || [])].map(item => <span key={item} className="rounded-full bg-subtle px-3 py-1.5 text-xs text-muted-foreground">{item}</span>)}</div>
+                </section>
+              </div>
+            </section>
+          </div>
+        )}
+      </main>
+      <Footer />
+    </div>
+  );
+};
+
+export default InstructorProfile;
