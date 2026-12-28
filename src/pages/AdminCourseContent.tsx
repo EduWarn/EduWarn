@@ -25,7 +25,7 @@ const AdminCourseContent: React.FC = () => {
   const { data: course } = useQuery({
     queryKey: ['course', courseId],
     queryFn: async () => {
-      const { data, error } = await supabase.from('courses').select('id,title').eq('id', courseId!).single();
+      const { data, error } = await supabase.from('courses').select('id,title,published').eq('id', courseId!).single();
       if (error) throw error;
       return data;
     },
@@ -53,6 +53,7 @@ const AdminCourseContent: React.FC = () => {
   const [lessonForm, setLessonForm] = useState<LessonEditor | null>(null);
   const [bulkLessonForm, setBulkLessonForm] = useState<BulkLessonForm | null>(null);
   const [bulkSaving, setBulkSaving] = useState(false);
+  const [publishing, setPublishing] = useState(false);
   const [youtubeSearch, setYoutubeSearch] = useState('');
 
   const filteredYoutubeVideos = useMemo(() => {
@@ -119,6 +120,31 @@ const AdminCourseContent: React.FC = () => {
 
   const totalLessons = modules?.reduce((count, module) => count + module.lessons.length, 0) ?? 0;
 
+  const handlePublishToggle = async () => {
+    if (!course) return;
+    const nextPublished = !course.published;
+    if (nextPublished && totalLessons === 0) {
+      toast.error('Add at least one lesson before publishing this course.');
+      return;
+    }
+    setPublishing(true);
+    try {
+      const { error } = await supabase.from('courses').update({ published: nextPublished, updated_at: new Date().toISOString() }).eq('id', courseId);
+      if (error) throw error;
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: ['course', courseId] }),
+        queryClient.invalidateQueries({ queryKey: ['admin-courses'] }),
+        queryClient.invalidateQueries({ queryKey: ['courses-published'] }),
+        queryClient.invalidateQueries({ queryKey: ['courses-count'] }),
+      ]);
+      toast.success(nextPublished ? 'Course published. It is now visible to learners.' : 'Course unpublished.');
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : 'Could not update course publishing status.');
+    } finally {
+      setPublishing(false);
+    }
+  };
+
   return (
     <div className="space-y-6">
       <header className="flex flex-col justify-between gap-4 border-b border-border pb-5 sm:flex-row sm:items-end">
@@ -126,9 +152,13 @@ const AdminCourseContent: React.FC = () => {
           <Link to="/admin/courses" className="mb-3 inline-flex items-center gap-1.5 text-xs font-semibold text-muted-foreground hover:text-foreground"><ArrowLeft className="h-3.5 w-3.5" /> Back to courses</Link>
           <p className="text-xs font-bold uppercase tracking-[.16em] text-secondary">Course editor / Curriculum</p>
           <h1 className="mt-2 truncate text-2xl font-bold text-foreground md:text-3xl">{course?.title || 'Course curriculum'}</h1>
-          <p className="mt-2 text-sm text-muted-foreground">{modules?.length ?? 0} chapters · {totalLessons} lessons</p>
+          <p className="mt-2 text-sm text-muted-foreground">{modules?.length ?? 0} chapters · {totalLessons} lessons · {course?.published ? 'Live for learners' : 'Draft — only editors can see it'}</p>
         </div>
-        <Button onClick={() => setModuleForm({ title: '', description: '' })}><Plus className="mr-1.5 h-4 w-4" /> Add chapter</Button>
+        <div className="flex flex-wrap items-center gap-2">
+          <Link to="/admin/courses" className="inline-flex min-h-10 items-center justify-center rounded-lg border border-border px-3 text-xs font-semibold text-muted-foreground hover:bg-subtle">Course settings</Link>
+          <Button variant={course?.published ? 'outline' : 'default'} onClick={handlePublishToggle} disabled={publishing || !course || (!course.published && totalLessons === 0)}>{publishing ? 'Saving…' : course?.published ? 'Unpublish' : 'Publish course'}</Button>
+          <Button onClick={() => setModuleForm({ title: '', description: '' })}><Plus className="mr-1.5 h-4 w-4" /> Add chapter</Button>
+        </div>
       </header>
 
       {isLoading && <div className="space-y-4">{[1,2].map(i => <Skeleton key={i} className="h-40 w-full rounded-2xl" />)}</div>}
