@@ -12,7 +12,7 @@ import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '@/components/ui/dialog';
 import { Skeleton } from '@/components/ui/skeleton';
-import { ArrowLeft, BookOpen, Clock3, Image as ImageIcon, Pencil, PlayCircle, Plus, Trash2, Video, ListPlus, Youtube, X } from 'lucide-react';
+import { ArrowLeft, BookOpen, Clock3, Image as ImageIcon, Pencil, PlayCircle, Plus, Trash2, Video, ListPlus, Youtube, X, CheckCircle2 } from 'lucide-react';
 import { toast } from 'sonner';
 
 type ModuleForm = { id?: string; title: string; description: string };
@@ -209,7 +209,7 @@ const AdminCourseContent: React.FC = () => {
           {bulkLessonForm && (
             <div className="space-y-3">
               <p className="text-sm text-muted-foreground">Paste or type lesson titles. Put each lesson on a separate line. The order here becomes the order learners see.</p>
-              <Textarea autoResize rows={9} value={bulkLessonForm.titles} onChange={e => setBulkLessonForm({ ...bulkLessonForm, titles: e.target.value })} placeholder={'Introduction to the topic\nKey concepts\nWorked examples\nPractice questions'} />
+              <Textarea rows={9} value={bulkLessonForm.titles} onChange={e => setBulkLessonForm({ ...bulkLessonForm, titles: e.target.value })} placeholder={'Introduction to the topic\nKey concepts\nWorked examples\nPractice questions'} />
               <p className="text-xs text-muted-foreground">{bulkLessonForm.titles.split(/\\r?\\n/).map(v => v.trim()).filter(Boolean).length} lesson titles detected · maximum 100 per batch</p>
             </div>
           )}
@@ -251,7 +251,7 @@ const AdminCourseContent: React.FC = () => {
                         <span className="block line-clamp-2 text-xs font-medium">{video.title}</span>
                         <span className="mt-1 block text-[10px] text-muted-foreground">{video.mapping_status === 'manual' || video.mapping_status === 'matched' ? 'Already mapped · can be reassigned' : 'Available to assign'}</span>
                       </span>
-                      {lessonForm.youtube_video_id === video.video_id && <CheckCircle2Icon />}
+                      {lessonForm.youtube_video_id === video.video_id && <CheckCircle2 className="h-4 w-4 shrink-0 text-primary" />}
                     </button>
                   ))}
                 </div>
