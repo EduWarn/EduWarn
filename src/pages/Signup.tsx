@@ -1,5 +1,6 @@
 
 import React, { useState, useEffect } from 'react';
+import SEO from '@/components/SEO';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { User, Mail, Lock, Phone, AlertCircle, Loader2, GraduationCap, BookOpen, Users } from 'lucide-react';
 import { supabase } from "@/integrations/supabase/client";
