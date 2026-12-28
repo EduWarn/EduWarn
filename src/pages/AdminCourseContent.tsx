@@ -235,7 +235,7 @@ const AdminCourseContent: React.FC = () => {
                 {lessonForm.youtube_video_id && (
                   <div className="mt-3 flex items-center justify-between gap-3 rounded-lg border border-border bg-card p-2">
                     <span className="min-w-0 truncate text-xs font-medium">{youtubeVideos.find(video => video.video_id === lessonForm.youtube_video_id)?.title || 'Selected YouTube video'}</span>
-                    <Button type="button" size="sm" variant="ghost" onClick={() => setLessonForm({ ...lessonForm, youtube_video_id: '' })}><X className="mr-1 h-3.5 w-3.5" /> Clear</Button>
+                    <Button type="button" size="sm" variant="ghost" onClick={() => setLessonForm({ ...lessonForm, youtube_video_id: '', video_url: '', thumbnail_url: '' })}><X className="mr-1 h-3.5 w-3.5" /> Clear video</Button>
                   </div>
                 )}
                 <Input className="mt-3 bg-background" value={youtubeSearch} onChange={e => setYoutubeSearch(e.target.value)} placeholder="Search channel videos by title…" />
