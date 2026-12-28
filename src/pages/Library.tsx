@@ -21,7 +21,7 @@ const Library: React.FC = () => {
   const subjects=Array.from(new Set(items.map(item=>item.subject).filter(Boolean))).sort();
   const kinds=Object.keys(resourceLabels) as ResourceKind[];
   return <div className="flex min-h-screen flex-col bg-[#F5F4F0]">
-    <SEO title="Free Study Resources, Model Questions & Exam Kits | EduWarn Nepal" description="Find curated study resources from EduWarn Nepal: SEE model question sets, solved papers, formula sheets, exam kits, worksheets, research papers and notes." path="/library" keywords="SEE model questions Nepal, solved question papers, formula sheets, exam preparation, study notes, research papers, EduWarn resources"/>
+    <SEO title="Free Study Resources, Model Questions & Exam Kits | EduWarn Nepal" description="Find curated study resources from EduWarn Nepal: SEE model question sets, solved papers, formula sheets, exam kits, worksheets, research papers and notes." path="/library" keywords="SEE model questions Nepal, solved question papers, formula sheets, exam preparation, study notes, research papers, EduWarn resources" jsonLd={{"@context":"https://schema.org","@type":"CollectionPage","name":"EduWarn Nepal Study Resources","description":"Curated model question sets, solved papers, formula sheets, research papers and exam kits.","url":"https://www.eduwarnnepal.com/library","inLanguage":["en","ne"]}}/>
     <Navbar/>
     <main className="flex-1">
       <section className="relative overflow-hidden bg-[#171B2A] text-white">
