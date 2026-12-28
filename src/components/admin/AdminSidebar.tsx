@@ -19,6 +19,7 @@ import {
   FileEdit,
   BarChart2,
   MessageSquare,
+  Inbox,
   Users,
   CalendarDays,
   Youtube,
@@ -36,6 +37,7 @@ const AdminSidebar: React.FC = () => {
     { name: 'Articles', href: '/admin/blog', icon: FileEdit, roles: ['super_admin', 'content_editor'] },
     { name: 'Insights', href: '/admin/insights', icon: BarChart2, roles: ['super_admin', 'analytics_viewer'] },
     { name: 'Contacts', href: '/admin/contacts', icon: MessageSquare, roles: ['super_admin'] },
+    { name: 'Submissions', href: '/admin/submissions', icon: Inbox, roles: ['super_admin'] },
     { name: 'Admin users', href: '/admin/users', icon: Users, roles: ['super_admin'] },
   ];
 

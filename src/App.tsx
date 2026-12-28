@@ -31,6 +31,7 @@ const AdminCourses = lazy(() => import('./pages/AdminCourses'));
 const AdminYouTube = lazy(() => import('./pages/AdminYouTube'));
 const AdminBlog = lazy(() => import('./pages/AdminBlog'));
 const AdminContacts = lazy(() => import('./pages/AdminContacts'));
+const AdminSubmissions = lazy(() => import('./pages/AdminSubmissions'));
 const AdminInsights = lazy(() => import('./pages/AdminInsights'));
 const AdminUsers = lazy(() => import('./pages/AdminUsers'));
 const AdminPrograms = lazy(() => import('./pages/AdminPrograms'));
@@ -91,6 +92,7 @@ const App: React.FC = () => (
                   <Route path="/admin/youtube" element={<AdminLayout allowedRoles={['super_admin', 'content_editor']}><AdminYouTube /></AdminLayout>} />
                   <Route path="/admin/blog" element={<AdminLayout allowedRoles={['super_admin', 'content_editor']}><AdminBlog /></AdminLayout>} />
                   <Route path="/admin/contacts" element={<AdminLayout allowedRoles={['super_admin']}><AdminContacts /></AdminLayout>} />
+                  <Route path="/admin/submissions" element={<AdminLayout allowedRoles={['super_admin']}><AdminSubmissions /></AdminLayout>} />
                   <Route path="/admin/insights" element={<AdminLayout allowedRoles={['super_admin', 'analytics_viewer']}><AdminInsights /></AdminLayout>} />
                   <Route path="/admin/users" element={<AdminLayout allowedRoles={['super_admin']}><AdminUsers /></AdminLayout>} />
                   <Route path="/admin/programs" element={<AdminLayout allowedRoles={['super_admin', 'content_editor']}><AdminPrograms /></AdminLayout>} />

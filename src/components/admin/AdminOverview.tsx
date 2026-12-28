@@ -55,6 +55,12 @@ const AdminOverview: React.FC = () => {
       Icon: MessageSquare,
     },
     {
+      title: 'Form submissions',
+      description: 'Review partnership proposals and learner career-planning requests.',
+      href: '/admin/submissions',
+      Icon: ClipboardCheck,
+    },
+    {
       title: 'Administrator access',
       description: 'Manage administrator accounts and assigned roles.',
       href: '/admin/users',
