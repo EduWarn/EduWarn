@@ -4,7 +4,7 @@ import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import SEO from '../components/SEO';
 import { Button } from '../components/ui/button';
-import { Star, Clock, Users, BookOpen, Filter, ArrowRight } from 'lucide-react';
+import { Star, Clock, Users, BookOpen, Filter } from 'lucide-react';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -211,7 +211,7 @@ const Courses: React.FC = () => {
                             <p className="text-sm text-muted-foreground">Browse lessons instantly</p>
                           </div>
                           <div className="flex items-center text-sm font-medium text-primary">
-                            Explore <ArrowRight size={16} className="ml-1 transition-transform group-hover:translate-x-1" />
+                            Explore 
                           </div>
                         </div>
                       </div>

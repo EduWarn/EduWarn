@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
-import { ArrowUpRight, Atom, Calculator, Code2, Globe2, Languages, Microscope, Palette } from 'lucide-react';
+import { Atom, Calculator, Code2, Globe2, Languages, Microscope, Palette } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import Hero from '@/components/Hero';
 import Footer from '@/components/Footer';
@@ -53,7 +53,7 @@ const Index: React.FC = () => {
                       <span className="mt-1 block text-sm text-[#7A7F89]">{area.note}</span>
                     </span>
                     <span className="text-xs font-semibold tabular-nums text-[#A1A3AA]">0{index + 1}</span>
-                    <ArrowUpRight className="h-4 w-4 text-[#7375D8] opacity-0 transition-all group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:opacity-100"/>
+                    
                   </Link>
                 );
               })}

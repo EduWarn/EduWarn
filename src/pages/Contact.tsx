@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { Link } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
@@ -11,8 +12,10 @@ import { useSectionContent } from '@/hooks/useSectionContent';
 import { Skeleton } from '@/components/ui/skeleton';
 
 const Contact = () => {
+  const [searchParams] = useSearchParams();
+  const initialSubject = searchParams.get('subject') || '';
   const [formData, setFormData] = useState<ContactFormData>({
-    fullName: '', email: '', phone: '', subject: '', message: '', whatsappOptIn: false
+    fullName: '', email: '', phone: '', subject: initialSubject, message: '', whatsappOptIn: false
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -52,7 +55,7 @@ const Contact = () => {
     if (!validatePhone(sanitizedData.phone)) { toast.error('Please enter a valid phone number.'); setIsSubmitting(false); return; }
     try {
       await submitContactForm(sanitizedData);
-      setFormData({ fullName: '', email: '', phone: '', subject: '', message: '', whatsappOptIn: false });
+      setFormData({ fullName: '', email: '', phone: '', subject: initialSubject, message: '', whatsappOptIn: false });
     } catch (error) {
       if (import.meta.env.DEV) console.error("Form submission failed:", error);
     } finally { setIsSubmitting(false); }
@@ -135,7 +138,7 @@ const Contact = () => {
                   </div>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div><label htmlFor="phone" className="block text-sm font-medium text-muted-foreground mb-1">Phone Number</label><input type="tel" id="phone" name="phone" value={formData.phone} onChange={handleInputChange} placeholder="Your phone number" className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary bg-background" required /></div>
-                    <div><label htmlFor="subject" className="block text-sm font-medium text-muted-foreground mb-1">Subject</label><select id="subject" name="subject" value={formData.subject} onChange={handleInputChange} className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary bg-background" required><option value="">Select an option</option><option value="inquiry">General Inquiry</option><option value="admission">Admission Information</option><option value="courses">Course Details</option><option value="feedback">Feedback</option><option value="support">Technical Support</option></select></div>
+                    <div><label htmlFor="subject" className="block text-sm font-medium text-muted-foreground mb-1">Subject</label><select id="subject" name="subject" value={formData.subject} onChange={handleInputChange} className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary bg-background" required><option value="">Select an option</option><option value="inquiry">General Inquiry</option><option value="admission">Admission Information</option><option value="courses">Course Details</option><option value="feedback">Feedback</option><option value="support">Technical Support</option><option value="program">Program inquiry</option></select></div>
                   </div>
                   <div><label htmlFor="message" className="block text-sm font-medium text-muted-foreground mb-1">Message</label><textarea id="message" name="message" value={formData.message} onChange={handleInputChange} rows={5} placeholder="Your message..." className="w-full px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary bg-background" required></textarea></div>
                   <button type="submit" className="btn-primary flex items-center justify-center gap-2" disabled={isSubmitting}><Send size={18} />{isSubmitting ? 'Sending...' : 'Send Message'}</button>

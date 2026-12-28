@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
-import { Award, ArrowRight, BookOpen, Globe2, ShieldCheck } from 'lucide-react';
+import { Award, BookOpen, Globe2, ShieldCheck } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -190,7 +190,7 @@ const About: React.FC = () => {
               <p className="mt-3 text-sm leading-6 text-white/80">Connect with us about contributing, reviewing resources or building an educational partnership.</p>
             </div>
             <Link to="/contact" className="inline-flex min-h-12 shrink-0 items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-semibold text-primary hover:bg-ivory">
-              Contact EduWarn <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              Contact EduWarn 
             </Link>
           </div>
         </section>

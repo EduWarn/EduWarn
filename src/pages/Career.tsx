@@ -1,123 +1,70 @@
-
 import React, { useState } from 'react';
 import { Helmet } from 'react-helmet-async';
-import { ArrowRight, BookOpen, BrainCircuit, Briefcase, Loader2, Sparkles, Target, TrendingUp } from 'lucide-react';
-import { useToast } from '@/hooks/use-toast';
 import { supabase } from '@/integrations/supabase/client';
-import Navbar from '../components/Navbar';
-import Footer from '../components/Footer';
-import { Button } from '../components/ui/button';
+import { useToast } from '@/hooks/use-toast';
+import Navbar from '@/components/Navbar';
+import Footer from '@/components/Footer';
+import { Button } from '@/components/ui/button';
 
-type RoadmapItem = {
-  phase: string;
-  focus: string;
-  actions: string[];
-  outcome: string;
-};
-
-type CareerPlan = {
-  headline: string;
-  fit: string;
-  objective: string;
-  roadmap: RoadmapItem[];
-  nextSteps: string[];
-  recommendedPath: string[];
-};
-
-type ProfileState = {
-  fullName: string;
-  focusArea: string;
-  interests: string;
-  strengths: string;
-  financialSituation: string;
-  goal: string;
-};
+type RoadmapItem = { phase: string; focus: string; actions: string[]; outcome: string };
+type CareerPlan = { headline: string; fit: string; objective: string; roadmap: RoadmapItem[]; nextSteps: string[]; recommendedPath: string[] };
+type ProfileState = { fullName: string; focusArea: string; interests: string; strengths: string; financialSituation: string; goal: string };
 
 const initialProfile: ProfileState = {
-  fullName: '',
-  focusArea: '',
-  interests: '',
-  strengths: '',
-  financialSituation: 'Balanced',
-  goal: '',
+  fullName: '', focusArea: '', interests: '', strengths: '', financialSituation: 'Balanced', goal: '',
 };
 
-const buildFallbackPlan = (profile: ProfileState): CareerPlan => {
-  const focusArea = profile.focusArea || 'your area of interest';
-  const focus = profile.interests || 'problem solving and growth';
-  const goal = profile.goal || 'build clarity and momentum';
-
+const buildPlan = (profile: ProfileState): CareerPlan => {
+  const focusArea = profile.focusArea.trim() || 'your area of interest';
   return {
-    headline: `${profile.fullName || 'Learner'} should build a path connecting ${focusArea.toLowerCase()}, ${focus}, and long-term goals in Nepal.`,
-    fit: 'Your interests and strengths provide a starting point for a practical plan that can adapt as you learn and grow.',
-    objective: `Aim to build useful knowledge, consistent habits, and decision-making skills while keeping ${goal.toLowerCase()} realistic for your financial situation.`,
+    headline: 'A practical direction for ' + focusArea,
+    fit: 'Your interests and strengths are the starting evidence. This plan is a structured draft, not a prediction or a professional career assessment.',
+    objective: 'Build foundational knowledge, test your interests through practical work and make your next education or career decision using evidence.',
     roadmap: [
-      {
-        phase: 'Year 1',
-        focus: 'Foundation and confidence',
-        actions: [
-          'Build foundational knowledge in your area of interest and notice which topics feel most engaging.',
-          'Create a weekly learning routine with regular practice and a short reflection on what is working.',
-          'Try practical activities related to your interests, such as coding, presentations, business simulations, or creative projects.'
-        ],
-        outcome: 'You will have a clearer view of your interests, strengths, and areas to develop.'
-      },
-      {
-        phase: 'Year 2',
-        focus: 'Specialization and proof',
-        actions: [
-          'Choose one or two themes to deepen through focused practice and project-based learning.',
-          'Document progress through projects, portfolio samples, and concrete milestones.',
-          'Explore possible career paths through workshops, online courses, short placements, or conversations with professionals.'
-        ],
-        outcome: 'You will have evidence to support informed learning and career choices.'
-      },
-      {
-        phase: 'Year 3',
-        focus: 'Decision and execution',
-        actions: [
-          'Choose a next learning or work path based on your strengths, interests, and available opportunities.',
-          'Build a realistic plan for further learning, applications, or work that fits your circumstances and goals.',
-          'Maintain a portfolio of projects, experience, and reflections to support your next steps.'
-        ],
-        outcome: 'You will have a concrete, realistic plan that balances ambition with financial practicality.'
-      }
+      { phase: '01 / Foundation', focus: 'Understand the field', actions: [
+        'Identify the foundational knowledge and qualifications required in this field.',
+        'Choose two reliable introductory resources and study them consistently.',
+        'Speak with at least one learner or professional who understands the day-to-day reality of the field.',
+      ], outcome: 'A clearer picture of the field, its entry requirements and the skills you need to develop.' },
+      { phase: '02 / Practice', focus: 'Test your interest', actions: [
+        'Complete a small project or practical task related to the field.',
+        'Record what you found difficult, what you enjoyed and what improved with practice.',
+        'Compare at least two possible study or work pathways, including their time and financial requirements.',
+      ], outcome: 'Evidence of your interest and a more realistic understanding of the work involved.' },
+      { phase: '03 / Decision', focus: 'Choose the next step', actions: [
+        'Select one pathway based on your interests, strengths, circumstances and available opportunities.',
+        'Write a six-month plan with measurable learning milestones.',
+        'Review the plan with a teacher, mentor or professional before making a major commitment.',
+      ], outcome: 'A focused next-step plan that can be reviewed and adjusted as you gain experience.' },
     ],
     nextSteps: [
-      'Pick three skills or themes where your clarity is strongest and make them a priority.',
-      'Choose one practical skill that connects to your goals and practice it every week.',
-      'Align your study plan with your budget and family support rather than chasing every expensive option.'
+      'Choose one foundational topic to study this week.',
+      'Find one practical task that lets you test your interest.',
+      'Set a date to review your progress and update your plan.',
     ],
-    recommendedPath: [
-      'Study consistency over random hustle',
-      'Understanding before shortcuts',
-      'Career choices based on evidence and fit, not only rankings'
-    ]
+    recommendedPath: ['Understand the field', 'Practise before committing', 'Decide using evidence'],
   };
 };
 
-const createCareerPlan = (profile: ProfileState): CareerPlan => buildFallbackPlan(profile);
-
-const Career = () => {
+const Career: React.FC = () => {
   const [profile, setProfile] = useState<ProfileState>(initialProfile);
   const [plan, setPlan] = useState<CareerPlan | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
 
   const handleChange = (field: keyof ProfileState, value: string) => {
-    setProfile((prev) => ({ ...prev, [field]: value }));
+    setProfile((current) => ({ ...current, [field]: value }));
   };
 
-  const handleSubmit = async () => {
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
     if (!profile.interests.trim() || !profile.goal.trim()) {
-      toast({ title: 'Missing details', description: 'Tell us your interests and goal before generating your roadmap.', variant: 'destructive' });
+      toast({ title: 'More information needed', description: 'Add your interests and goal before creating the roadmap.', variant: 'destructive' });
       return;
     }
-
     setIsLoading(true);
-
     try {
-      const generatedPlan = createCareerPlan(profile);
+      const generatedPlan = buildPlan(profile);
       const { data: { user } } = await supabase.auth.getUser();
       const { error } = await supabase.from('career_planning_requests').insert({
         user_id: user?.id ?? null,
@@ -131,181 +78,112 @@ const Career = () => {
       });
       if (error) throw error;
       setPlan(generatedPlan);
-      toast({ title: 'Your roadmap is ready', description: 'Your planning request has been saved.' });
-    } catch {
-      toast({ title: 'Roadmap unavailable', description: 'Your planning draft could not be prepared. Please try again.', variant: 'destructive' });
+      toast({ title: 'Roadmap saved', description: 'Your planning worksheet has been saved.' });
+    } catch (error) {
+      console.error('Career planning submission failed:', error);
+      toast({ title: 'Could not save your roadmap', description: 'Please try again. Your answers have not been submitted.', variant: 'destructive' });
     } finally {
       setIsLoading(false);
     }
   };
 
+  const fieldClass = 'mt-2 w-full rounded-lg border border-[#DCD9D1] bg-white px-4 py-3 text-sm text-[#171B2A] outline-none transition focus:border-[#7375D8] focus:ring-2 focus:ring-[#7375D8]/15 placeholder:text-[#969AA3]';
+
   return (
-    <div className="min-h-screen flex flex-col bg-[#F5F4F0] text-[#171B2A]">
+    <div className="min-h-screen bg-[#F5F4F0] text-[#171B2A]">
       <Helmet>
         <title>Career and Learning Planning | EduWarn</title>
-        <meta name="description" content="Use a guided reflection worksheet to create a realistic starting plan for your learning and career decisions." />
+        <meta name="description" content="Reflect on your interests and strengths, explore practical pathways and create a starting plan for your next learning or career decision." />
         <link rel="canonical" href="https://www.eduwarnnepal.com/career" />
       </Helmet>
-
       <Navbar />
-
-      <main className="flex-1 bg-[#F5F4F0]">
+      <main>
         <section className="border-b border-[#DCD9D1] bg-[#E9E8F5]">
-          <div className="container mx-auto px-4 py-16 md:py-20">
-            <div className="mx-auto max-w-3xl text-center">
-              <div className="inline-flex items-center gap-2 rounded-full border border-amber-400/40 bg-amber-400/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.22em] text-amber-300">
-                Guided planning worksheet
-              </div>
-              <h1 className="mt-6 text-4xl font-black tracking-tight text-[#171B2A] md:text-6xl">
-                Build your 3-year roadmap with clarity.
-              </h1>
-              <p className="mt-5 text-lg text-[#626977] md:text-xl">
-                Get a practical learning and career path shaped by your interests, strengths, goals, and circumstances.
-              </p>
+          <div className="container mx-auto grid max-w-7xl gap-8 px-5 py-14 sm:px-8 md:grid-cols-[1fr_.7fr] md:items-end md:py-20">
+            <div>
+              <p className="text-[11px] font-bold uppercase tracking-[.2em] text-[#7375D8]">Career and learning planner</p>
+              <h1 className="mt-4 max-w-3xl font-heading text-5xl font-extrabold leading-[.96] tracking-[-.07em] md:text-7xl">Make your next<br/>step a considered one.</h1>
             </div>
+            <p className="max-w-md text-base leading-7 text-[#626977] md:justify-self-end">A guided worksheet to connect your interests, strengths and goals with practical actions. It creates a starting draft you can question, discuss and improve.</p>
           </div>
         </section>
 
-        <section className="container mx-auto px-4 py-12">
-          <div className="grid gap-8 lg:grid-cols-[0.96fr_1.24fr]">
-            <div className="rounded-3xl border border-[#DCD9D1] bg-white p-6 shadow-[0_12px_35px_rgba(23,27,42,.05)]">
-              <div className="mb-6 flex items-center gap-3">
-                <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-amber-400/10 text-amber-300">
-                  <BrainCircuit className="h-5 w-5" />
-                </div>
-                <div>
-                  <h2 className="text-xl font-bold text-white">Your profile</h2>
-                  <p className="text-sm text-[#7A8190]">Answer a few honest questions</p>
-                </div>
-              </div>
+        <section className="container mx-auto grid max-w-7xl gap-8 px-5 py-12 sm:px-8 lg:grid-cols-[.9fr_1.1fr] lg:py-16">
+          <div>
+            <div className="mb-7 max-w-xl">
+              <p className="text-[11px] font-bold uppercase tracking-[.2em] text-[#7375D8]">01 / Your starting point</p>
+              <h2 className="mt-3 font-heading text-3xl font-extrabold tracking-[-.05em] md:text-4xl">Tell us what matters to you.</h2>
+              <p className="mt-3 text-sm leading-6 text-[#707785]">There are no perfect answers. Be specific about what interests you and what you want to change or achieve.</p>
+            </div>
 
-              <div className="space-y-4">
-                <div>
-                  <label className="mb-1 block text-sm font-medium text-[#343A49]">Full name</label>
-                  <input value={profile.fullName} onChange={(e) => handleChange('fullName', e.target.value)} className="w-full rounded-xl border border-white/10 bg-white px-4 py-3 text-white outline-none ring-0 placeholder:text-slate-500 focus:border-amber-400" placeholder="Your name" />
-                </div>
-
-                <div>
-                  <label className="mb-1 block text-sm font-medium text-slate-200">Current area of study or work</label>
-                  <input value={profile.focusArea} onChange={(e) => handleChange('focusArea', e.target.value)} className="w-full rounded-xl border border-white/10 bg-white px-4 py-3 text-white outline-none placeholder:text-slate-500 focus:border-amber-400" placeholder="Example: design, business, technology, or healthcare" />
-                </div>
-
-                <div>
-                  <label className="mb-1 block text-sm font-medium text-slate-200">What genuinely interests you?</label>
-                  <textarea value={profile.interests} onChange={(e) => handleChange('interests', e.target.value)} rows={3} className="w-full rounded-xl border border-white/10 bg-slate-900 px-4 py-3 text-white outline-none placeholder:text-slate-500 focus:border-amber-400" placeholder="Example: coding, design, business, medicine, writing, leadership..." />
-                </div>
-
-                <div>
-                  <label className="mb-1 block text-sm font-medium text-slate-200">Your strongest strengths</label>
-                  <textarea value={profile.strengths} onChange={(e) => handleChange('strengths', e.target.value)} rows={3} className="w-full rounded-xl border border-white/10 bg-slate-900 px-4 py-3 text-white outline-none placeholder:text-slate-500 focus:border-amber-400" placeholder="Example: problem solving, communication, teamwork, creativity..." />
-                </div>
-
-                <div>
-                  <label className="mb-1 block text-sm font-medium text-slate-200">Financial situation</label>
-                  <select value={profile.financialSituation} onChange={(e) => handleChange('financialSituation', e.target.value)} className="w-full rounded-xl border border-white/10 bg-slate-900 px-4 py-3 text-white outline-none focus:border-amber-400">
-                    <option>Balanced</option>
-                    <option>Budget-conscious</option>
-                    <option>Needs strong scholarship support</option>
-                    <option>Family support is available</option>
+            <form onSubmit={handleSubmit} className="rounded-2xl border border-[#E1DED6] bg-white p-5 shadow-[0_12px_35px_rgba(23,27,42,.045)] md:p-7">
+              <div className="space-y-5">
+                <label className="block text-sm font-semibold">Full name <span className="font-normal text-[#969AA3]">(optional)</span>
+                  <input value={profile.fullName} onChange={(e) => handleChange('fullName', e.target.value)} className={fieldClass} maxLength={120} placeholder="Your name"/>
+                </label>
+                <label className="block text-sm font-semibold">Current area of study or work <span className="font-normal text-[#969AA3]">(optional)</span>
+                  <input value={profile.focusArea} onChange={(e) => handleChange('focusArea', e.target.value)} className={fieldClass} maxLength={180} placeholder="For example, science, design, business or technology"/>
+                </label>
+                <label className="block text-sm font-semibold">What genuinely interests you? <span className="text-[#B45D3E]">*</span>
+                  <textarea value={profile.interests} onChange={(e) => handleChange('interests', e.target.value)} className={fieldClass} rows={3} maxLength={3000} required placeholder="Topics, activities or problems you find yourself returning to."/>
+                </label>
+                <label className="block text-sm font-semibold">What do you consider your strengths?
+                  <textarea value={profile.strengths} onChange={(e) => handleChange('strengths', e.target.value)} className={fieldClass} rows={3} maxLength={3000} placeholder="Skills, habits or qualities you have evidence for."/>
+                </label>
+                <label className="block text-sm font-semibold">What are your current financial circumstances?
+                  <select value={profile.financialSituation} onChange={(e) => handleChange('financialSituation', e.target.value)} className={fieldClass}>
+                    <option>Balanced</option><option>Budget-conscious</option><option>Needs strong scholarship support</option><option>Family support is available</option>
                   </select>
-                </div>
-
-                <div>
-                  <label className="mb-1 block text-sm font-medium text-slate-200">What are you trying to achieve?</label>
-                  <textarea value={profile.goal} onChange={(e) => handleChange('goal', e.target.value)} rows={3} className="w-full rounded-xl border border-white/10 bg-slate-900 px-4 py-3 text-white outline-none placeholder:text-slate-500 focus:border-amber-400" placeholder="Example: become financially independent, join a good university, build a practical career, stay close to home..." />
-                </div>
-
-                <p className="rounded-xl border border-white/10 bg-white/5 p-3 text-xs leading-5 text-slate-300">
-                  Your answers and the draft roadmap are stored in EduWarn so the learning team can improve this planning resource. Do not include private or highly sensitive information.
-                </p>
-
-                <Button onClick={handleSubmit} disabled={isLoading} className="w-full bg-amber-400 text-slate-950 hover:bg-amber-300 font-bold py-6">
-                  {isLoading ? (<><Loader2 className="mr-2 h-4 w-4 animate-spin" />Preparing your draft...</>) : ('Generate my roadmap')}
-                </Button>
+                </label>
+                <label className="block text-sm font-semibold">What are you trying to achieve? <span className="text-[#B45D3E]">*</span>
+                  <textarea value={profile.goal} onChange={(e) => handleChange('goal', e.target.value)} className={fieldClass} rows={3} maxLength={3000} required placeholder="Describe the outcome you want, and why it matters."/>
+                </label>
               </div>
-            </div>
+              <p className="mt-5 border-t border-[#E9E6DF] pt-4 text-xs leading-5 text-[#777D88]">Your answers and the resulting draft are stored securely so the EduWarn team can review and improve this planning resource. Avoid entering private information that is not needed for your plan.</p>
+              <Button type="submit" disabled={isLoading} className="mt-5 h-12 w-full rounded-lg bg-[#171B2A] font-semibold text-white hover:bg-[#30364A]">{isLoading ? 'Preparing and saving…' : 'Create my starting plan'}</Button>
+            </form>
+          </div>
 
-            <div className="rounded-3xl border border-white/10 bg-white p-6 shadow-[0_12px_35px_rgba(23,27,42,.05)]">
-              {plan ? (
-                <div className="space-y-6">
-                  <div className="rounded-2xl border border-amber-400/40 bg-amber-400/10 p-4">
-                    <p className="text-xs font-semibold uppercase tracking-[0.18em] text-amber-300">Planning draft</p>
-                    <h3 className="mt-3 text-2xl font-bold text-white">{plan.headline}</h3>
-                  </div>
-
-                  <div className="space-y-4">
-                    <div className="flex items-start gap-3 rounded-2xl border border-white/10 bg-white/5 p-4">
-                      <Target className="mt-0.5 h-5 w-5 text-emerald-300" />
-                      <div>
-                        <p className="font-semibold text-white">Best fit</p>
-                        <p className="mt-1 text-sm text-slate-300">{plan.fit}</p>
-                      </div>
-                    </div>
-
-                    <div className="flex items-start gap-3 rounded-2xl border border-white/10 bg-white/5 p-4">
-                      <BookOpen className="mt-0.5 h-5 w-5 text-sky-300" />
-                      <div>
-                        <p className="font-semibold text-white">Objective</p>
-                        <p className="mt-1 text-sm text-slate-300">{plan.objective}</p>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div>
-                    <h4 className="mb-4 flex items-center gap-2 text-xl font-bold text-white"><TrendingUp className="h-5 w-5 text-amber-300" /> 3-year roadmap</h4>
-                    <div className="space-y-4">
-                      {plan.roadmap.map((item) => (
-                        <div key={item.phase} className="rounded-2xl border border-white/10 bg-[#F5F4F0] p-4">
-                          <div className="mb-2 flex items-center justify-between gap-3">
-                            <span className="rounded-full border border-amber-400/40 bg-amber-400/10 px-2 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-amber-300">{item.phase}</span>
-                            <span className="text-sm text-slate-300">{item.focus}</span>
-                          </div>
-                          <ul className="ml-4 list-disc space-y-1 text-sm text-slate-300">
-                            {item.actions.map((action) => <li key={action}>{action}</li>)}
-                          </ul>
-                          <p className="mt-3 text-sm text-emerald-300">Outcome: {item.outcome}</p>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div>
-                    <h4 className="mb-3 flex items-center gap-2 text-xl font-bold text-white"><Briefcase className="h-5 w-5 text-amber-300" /> Next commitments</h4>
-                    <ul className="space-y-2 text-sm text-slate-300">
-                      {plan.nextSteps.map((step) => (
-                        <li key={step} className="flex items-start gap-2"><span className="mt-2 h-1.5 w-1.5 rounded-full bg-amber-300" />{step}</li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <div className="rounded-2xl border border-emerald-400/30 bg-emerald-400/10 p-4">
-                    <p className="text-sm font-semibold uppercase tracking-[0.18em] text-emerald-300">Recommended direction</p>
-                    <div className="mt-3 flex flex-wrap gap-2">
-                      {plan.recommendedPath.map((path) => (
-                        <span key={path} className="rounded-full border border-emerald-400/30 bg-slate-900 px-3 py-1 text-xs text-emerald-200">{path}</span>
-                      ))}
-                    </div>
-                  </div>
+          <div className="lg:pt-16">
+            {plan ? (
+              <div className="rounded-2xl border border-[#DCD9D1] bg-white p-6 md:p-8">
+                <p className="text-[11px] font-bold uppercase tracking-[.2em] text-[#7375D8]">02 / Your draft</p>
+                <h2 className="mt-3 font-heading text-3xl font-extrabold tracking-[-.05em]">{plan.headline}</h2>
+                <p className="mt-4 text-sm leading-7 text-[#626977]">{plan.fit}</p>
+                <div className="mt-6 border-l-2 border-[#8DCBC0] pl-4"><p className="text-xs font-bold uppercase tracking-wider text-[#626977]">Objective</p><p className="mt-2 text-sm leading-6">{plan.objective}</p></div>
+                <div className="mt-8 space-y-6">
+                  {plan.roadmap.map((item) => (
+                    <section key={item.phase} className="border-t border-[#E9E6DF] pt-5">
+                      <p className="text-[11px] font-bold uppercase tracking-[.16em] text-[#7375D8]">{item.phase}</p>
+                      <h3 className="mt-2 text-lg font-bold">{item.focus}</h3>
+                      <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm leading-6 text-[#626977]">{item.actions.map((action) => <li key={action}>{action}</li>)}</ol>
+                      <p className="mt-3 text-sm leading-6"><span className="font-semibold">Expected outcome:</span> {item.outcome}</p>
+                    </section>
+                  ))}
                 </div>
-              ) : (
-                <div className="flex h-full min-h-[500px] items-center justify-center rounded-3xl border border-dashed border-white/10 bg-slate-950/60 p-6 text-center">
-                  <div className="max-w-md">
-                    <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-amber-400/10 text-amber-300">
-                      <Sparkles className="h-8 w-8" />
-                    </div>
-                    <h3 className="text-2xl font-bold text-white">Your roadmap will appear here</h3>
-                    <p className="mt-3 text-sm text-slate-300">Review the suggested steps, question your assumptions and use them to plan a conversation with someone familiar with the field you are exploring.</p>
-                    <div className="mt-6 inline-flex items-center gap-2 text-sm text-amber-300">
-                      Built for Nepal’s realities <ArrowRight className="h-4 w-4" />
-                    </div>
-                  </div>
+                <div className="mt-7 rounded-xl bg-[#F5F4F0] p-5">
+                  <h3 className="text-sm font-bold">Your next three actions</h3>
+                  <ol className="mt-3 list-decimal space-y-2 pl-5 text-sm leading-6 text-[#626977]">{plan.nextSteps.map((step) => <li key={step}>{step}</li>)}</ol>
                 </div>
-              )}
-            </div>
+                <p className="mt-5 text-xs leading-5 text-[#777D88]">This is a structured starting template based on your answers, not an AI-generated assessment or a guarantee of a particular career outcome.</p>
+              </div>
+            ) : (
+              <div className="flex min-h-[420px] flex-col justify-between rounded-2xl border border-dashed border-[#CFCBD9] bg-[#F0EFF7] p-7 md:p-9">
+                <p className="text-[11px] font-bold uppercase tracking-[.2em] text-[#7375D8]">How to use this planner</p>
+                <div className="my-10 max-w-lg">
+                  <h2 className="font-heading text-4xl font-extrabold leading-[1.02] tracking-[-.06em]">A plan should help you think, not think for you.</h2>
+                  <p className="mt-5 text-sm leading-7 text-[#626977]">Use the questions to make your assumptions visible. The roadmap will give you a sequence of practical steps to test your direction before making larger decisions.</p>
+                </div>
+                <div className="grid gap-3 border-t border-[#D6D3E0] pt-5 sm:grid-cols-3">
+                  <div><p className="text-2xl font-heading font-extrabold">01</p><p className="mt-1 text-xs font-semibold text-[#626977]">Reflect</p></div>
+                  <div><p className="text-2xl font-heading font-extrabold">02</p><p className="mt-1 text-xs font-semibold text-[#626977]">Experiment</p></div>
+                  <div><p className="text-2xl font-heading font-extrabold">03</p><p className="mt-1 text-xs font-semibold text-[#626977]">Choose</p></div>
+                </div>
+              </div>
+            )}
           </div>
         </section>
       </main>
-
       <Footer />
     </div>
   );

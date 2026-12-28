@@ -1,6 +1,5 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight } from 'lucide-react';
 
 const HeroArtwork: React.FC = () => (
   <figure className="relative mx-auto w-full max-w-[620px]" aria-labelledby="hero-art-caption">
@@ -53,7 +52,7 @@ const Hero: React.FC = () => (
         <p className="mb-6 flex items-center gap-3 text-[11px] font-bold uppercase tracking-[.2em] text-[#7375D8]"><span className="h-[2px] w-8 bg-[#7375D8]"/> LEARN <span className="text-[#B4B6C2]">/</span> GROW <span className="text-[#B4B6C2]">/</span> DECIDE</p>
         <h1 className="font-heading text-[clamp(3.25rem,6.3vw,6.25rem)] font-extrabold leading-[.94] tracking-[-.075em] text-[#171B2A]">Understanding<br/><span className="text-[#7375D8]">changes</span><br/>everything.</h1>
         <p className="mt-7 max-w-[430px] text-base leading-7 text-[#666B79] md:text-lg md:leading-8">Discover ideas, understand how the world works, and turn what you learn into what you can do.</p>
-        <Link to="/courses" className="mt-8 inline-flex min-h-14 items-center justify-center gap-3 rounded-xl bg-[#171B2A] px-8 text-sm font-bold text-white shadow-[0_9px_0_rgba(23,27,42,.12)] transition hover:-translate-y-0.5 hover:bg-[#292E43] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#7375D8]">Learn <ArrowUpRight className="h-4 w-4"/></Link>
+        <Link to="/courses" className="mt-8 inline-flex min-h-14 items-center justify-center gap-3 rounded-xl bg-[#171B2A] px-8 text-sm font-bold text-white shadow-[0_9px_0_rgba(23,27,42,.12)] transition hover:-translate-y-0.5 hover:bg-[#292E43] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#7375D8]">Learn</Link>
       </div>
     </div>
   </section>
