@@ -208,7 +208,6 @@ const InstructorDashboard: React.FC = () => {
                 <Button type="submit" disabled={saving}>{saving ? 'Saving…' : 'Save profile changes'}</Button>
               </div>
             </form>
-          </div>
         </div>
       </main>
       <Footer />
