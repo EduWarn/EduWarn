@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowUpRight, Play, Youtube } from 'lucide-react';
+import { Play, Youtube } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 
 const CHANNEL_URL = 'https://www.youtube.com/@EduWarn-Nepal';
@@ -38,7 +38,7 @@ const YouTubeShowcase: React.FC = () => {
             <p className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[.2em] text-[#5865E8]"><Youtube size={15}/> From the EduWarn channel</p>
             <h2 className="mt-3 font-heading text-3xl font-extrabold tracking-[-.055em] text-[#171B2A] md:text-4xl">Watch. Understand. Apply.</h2>
           </div>
-          <a href={CHANNEL_URL} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-sm font-bold text-[#5865E8] hover:text-[#3F4BC2]">Visit YouTube channel <ArrowUpRight size={16}/></a>
+          <a href={CHANNEL_URL} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-sm font-bold text-[#5865E8] hover:text-[#3F4BC2]">Visit YouTube channel</a>
         </div>
         <div className="grid gap-5 md:grid-cols-3">
           {videos.map((video) => (

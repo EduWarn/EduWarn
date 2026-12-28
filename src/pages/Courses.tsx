@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import React, { useEffect, useState } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import SEO from '../components/SEO';
@@ -21,12 +21,17 @@ type CourseItem = {
 };
 
 const Courses: React.FC = () => {
-  const [searchParams] = [new URLSearchParams(window.location.search)];
+  const [searchParams] = useSearchParams();
   const [filter, setFilter] = useState<string>('all');
   const [searchTerm, setSearchTerm] = useState<string>(searchParams.get('search') || '');
   const [showFilters, setShowFilters] = useState<boolean>(false);
+  const [loadError, setLoadError] = useState(false);
 
-  const { data: courses = [], isLoading } = useQuery<CourseItem[]>({
+  useEffect(() => {
+    setSearchTerm(searchParams.get('search') || '');
+  }, [searchParams]);
+
+  const { data: courses = [], isLoading, isError, refetch } = useQuery<CourseItem[]>({
     queryKey: ['all-courses'],
     queryFn: async () => {
       const { data, error } = await supabase
@@ -97,6 +102,10 @@ const Courses: React.FC = () => {
 
                 <div>
                   <h3 className="font-semibold text-lg mb-3">Filter by Subject</h3>
+                  <div className="mb-2 flex items-center">
+                    <input type="radio" id="subject-all" name="subject" checked={filter === 'all'} onChange={() => setFilter('all')} className="mr-2" />
+                    <label htmlFor="subject-all" className="text-sm">All subjects</label>
+                  </div>
                   <div className="space-y-2">
                     {subjects.map((subject: string) => (
                       <div key={subject} className="flex items-center">
@@ -133,10 +142,16 @@ const Courses: React.FC = () => {
                 {isLoading ? 'Loading...' : `${filteredCourses.length} ${filteredCourses.length === 1 ? 'Course' : 'Courses'} Available`}
               </h2>
 
-              {isLoading ? (
+              {isError ? (
+                <div role="alert" className="rounded-2xl border border-border bg-card p-8 text-center">
+                  <h3 className="text-lg font-semibold">Courses could not be loaded</h3>
+                  <p className="mt-2 text-sm text-muted-foreground">Check your connection and try again.</p>
+                  <Button className="mt-4" onClick={() => refetch()}>Try again</Button>
+                </div>
+              ) : isLoading ? (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   {[1, 2, 3, 4].map((i) => (
-                    <div key={i} className="bg-card rounded-2xl overflow-hidden shadow-sm border border-border/60">
+                    <div key={i} className="bg-card rounded-2xl overflow-hidden border border-border/60">
                       <Skeleton className="w-full h-48" />
                       <div className="p-5 space-y-3">
                         <Skeleton className="h-5 w-3/4" />
@@ -167,7 +182,7 @@ const Courses: React.FC = () => {
                     <Link
                       key={course.id}
                       to={'/course/' + course.id}
-                      className="group course-card flex flex-col h-full relative bg-card rounded-2xl overflow-hidden shadow-sm border border-border/60 hover:shadow-lg hover:-translate-y-1 transition-all duration-200"
+                      className="group course-card flex flex-col h-full relative bg-card rounded-2xl overflow-hidden border border-border/60 transition-colors duration-200 hover:border-primary/50"
                     >
                       <div className="relative">
                         <img
@@ -210,9 +225,7 @@ const Courses: React.FC = () => {
                             <p className="text-xs uppercase tracking-[0.2em] text-primary/70">Open course</p>
                             <p className="text-sm text-muted-foreground">Browse lessons instantly</p>
                           </div>
-                          <div className="flex items-center text-sm font-medium text-primary">
-                            Explore 
-                          </div>
+                          <span className="text-sm font-semibold text-primary">Open course</span>
                         </div>
                       </div>
                     </Link>

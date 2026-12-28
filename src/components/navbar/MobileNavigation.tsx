@@ -1,5 +1,5 @@
 import React from 'react';
-import { Button } from '../ui/button';
+import { Link } from 'react-router-dom';
 
 interface MobileNavigationProps {
   isMenuOpen: boolean;
@@ -18,12 +18,12 @@ const links = [
 const MobileNavigation: React.FC<MobileNavigationProps> = ({ isMenuOpen, onNavigate }) => {
   if (!isMenuOpen) return null;
   return (
-    <div className="lg:hidden">
+    <div className="xl:hidden">
       <div className="grid grid-cols-2 gap-1">
         {links.map(({ path, label }) => (
-          <Button key={path} type="button" variant="ghost" onClick={() => onNavigate(path)} className="min-h-11 justify-start rounded-lg px-3 text-left text-sm font-medium text-[#343849] hover:bg-[#F5F4F0]">
+          <Link key={path} to={path} onClick={() => onNavigate(path)} className="flex min-h-11 items-center rounded-lg px-3 text-sm font-medium text-[#343849] transition-colors hover:bg-[#F5F4F0]">
             {label}
-          </Button>
+          </Link>
         ))}
       </div>
     </div>

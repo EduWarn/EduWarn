@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Search, ArrowUpRight } from 'lucide-react';
+import { Search } from 'lucide-react';
 import { useQuery } from '@tanstack/react-query';
 import { fetchLibraryItems, searchLibrary } from '@/lib/library';
 
@@ -33,9 +33,9 @@ const SiteSearch: React.FC<SiteSearchProps> = ({ mobile = false }) => {
           {results.length ? results.map(item => <Link key={item.type+item.id} to={item.href} onClick={() => { setOpen(false); setQuery(''); }} className="flex items-start gap-3 rounded-xl px-3 py-2.5 transition hover:bg-[#F5F4F0]">
             <span className="mt-0.5 rounded-lg bg-[#7375D8]/10 p-2 text-[#7375D8]"><Search className="h-4 w-4"/></span>
             <span className="min-w-0 flex-1"><span className="block truncate text-sm font-semibold text-[#171B2A]">{item.title}</span><span className="mt-0.5 block text-xs text-[#777D8A]">{item.type} · {item.subject}</span></span>
-            <ArrowUpRight className="mt-1 h-4 w-4 shrink-0 text-[#7375D8]"/>
+
           </Link>) : <p className="px-3 py-4 text-sm text-[#777D8A]">No matching learning content found.</p>}
-          <button type="button" onClick={goToSearch} className="mt-1 flex w-full items-center justify-between border-t border-[#ECECF0] px-3 py-3 text-left text-xs font-semibold text-[#7375D8] hover:bg-[#F7F7FA]">View all results <ArrowUpRight className="h-4 w-4"/></button>
+          <button type="button" onClick={goToSearch} className="mt-1 flex w-full items-center justify-between border-t border-[#ECECF0] px-3 py-3 text-left text-xs font-semibold text-[#7375D8] hover:bg-[#F7F7FA]">View all results</button>
         </div>
       </>}
     </div>

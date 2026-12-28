@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, BookOpen } from 'lucide-react';
+import { BookOpen } from 'lucide-react';
 import type { LibraryItem } from '@/lib/library';
 
 const LibraryItemCard: React.FC<{ item: LibraryItem }> = ({ item }) => (
@@ -31,7 +31,7 @@ const LibraryItemCard: React.FC<{ item: LibraryItem }> = ({ item }) => (
       {item.summary && <p className="mt-2 line-clamp-3 text-sm leading-6 text-muted-foreground">{item.summary}</p>}
       <div className="mt-auto flex items-center justify-between pt-5 text-sm font-semibold text-secondary">
         <span>Open resource</span>
-        <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
+
       </div>
     </div>
   </Link>
