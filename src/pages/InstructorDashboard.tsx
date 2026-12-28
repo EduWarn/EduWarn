@@ -48,10 +48,9 @@ const InstructorDashboard: React.FC = () => {
     queryKey: ['my-instructor-profile', user?.id],
     enabled: !!user,
     queryFn: async () => {
-      const { data, error } = await (supabase as any).from('instructors')
-        .select('*').eq('user_id', user!.id).maybeSingle();
+      const { data, error } = await (supabase as any).rpc('get_my_instructor_profile');
       if (error) throw error;
-      return data as InstructorProfileData | null;
+      return ((data ?? [])[0] ?? null) as InstructorProfileData | null;
     },
   });
 
@@ -118,8 +117,8 @@ const InstructorDashboard: React.FC = () => {
     try {
       const query = (supabase as any).from('instructors');
       const response = profile
-        ? await query.update(payload).eq('id', profile.id).select('*').single()
-        : await query.insert({ ...payload, user_id: user.id, status: 'pending', is_featured: false }).select('*').single();
+        ? await query.update(payload).eq('id', profile.id)
+        : await query.insert({ ...payload, user_id: user.id });
       if (response.error) throw response.error;
       toast.success(profile ? 'Instructor profile updated.' : 'Application submitted for review.');
       await queryClient.invalidateQueries({ queryKey: ['my-instructor-profile', user.id] });
