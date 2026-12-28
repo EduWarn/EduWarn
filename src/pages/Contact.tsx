@@ -16,25 +16,20 @@ const Contact = () => {
   const [searchParams] = useSearchParams();
   const initialSubject = searchParams.get('subject') || '';
   const [formData, setFormData] = useState<ContactFormData>({
-    fullName: '', email: '', phone: '', subject: initialSubject, message: '', whatsappOptIn: false
+    fullName: '', email: '', phone: '', subject: initialSubject, message: ''
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const { data: contactContent, isLoading: contentLoading } = useSectionContent('contact_info_content');
   const info = contactContent?.content as {
     address?: string; address_detail?: string; phone?: string; whatsapp?: string;
-    email?: string; support_email?: string; office_hours_weekday?: string;
-    office_hours_weekend?: string; map_embed_url?: string;
+    support_email?: string; office_hours_weekday?: string;
+    office_hours_weekend?: string;
   } | undefined;
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
     setFormData(prev => ({ ...prev, [name]: value }));
-  };
-
-  const handleCheckboxChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const { name, checked } = e.target;
-    setFormData(prev => ({ ...prev, [name]: checked }));
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -83,7 +78,7 @@ const Contact = () => {
                   <div className="space-y-6">{[1,2,3,4].map(i => <Skeleton key={i} className="h-16 w-full bg-white/20" />)}</div>
                 ) : (
                   <div className="space-y-6">
-                    {(CONTACT_EMAIL || info?.email) && (
+                    {(
                       <div className="flex items-start">
                         <Mail size={22} className="mr-4 mt-0.5 flex-shrink-0" />
                         <div><h3 className="font-semibold mb-1">Email</h3><a href={'mailto:' + CONTACT_EMAIL} className="break-all text-white/90 underline-offset-4 hover:underline">{CONTACT_EMAIL}</a></div>
@@ -115,12 +110,6 @@ const Contact = () => {
                       <div className="flex items-start">
                         <Clock size={22} className="mr-4 mt-0.5 flex-shrink-0" />
                         <div><h3 className="font-semibold mb-1">Contact hours</h3>{info?.office_hours_weekday && <p className="text-white/90">{info.office_hours_weekday}</p>}{info?.office_hours_weekend && <p className="text-white/90">{info.office_hours_weekend}</p>}</div>
-                      </div>
-                    )}
-                    {!CONTACT_EMAIL && !info?.support_email && !info?.phone && !info?.whatsapp && !info?.address && !info?.address_detail && (
-                      <div className="rounded-xl border border-white/20 bg-white/5 p-4">
-                        <h3 className="font-semibold">Use the message form</h3>
-                        <p className="mt-2 text-sm leading-6 text-white/75">EduWarn is currently displaying only verified contact details. Send a message using the form and include the best way to reach you.</p>
                       </div>
                     )}
                   </div>
