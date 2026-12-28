@@ -201,7 +201,7 @@ const AdminCourseContent: React.FC = () => {
                       {lesson.content?.trim() && <span>Notes added</span>}
                     </div>
                   </div>
-                  <Button size="icon" variant="ghost" className="h-9 w-9 shrink-0" onClick={() => setLessonForm({ ...lesson, module_id: module.id, youtube_video_id: youtubeVideos.find(video => video.matched_lesson_id === lesson.id)?.video_id || '' })} aria-label={'Edit ' + lesson.title}><Pencil className="h-4 w-4" /></Button>
+                  <Button size="icon" variant="ghost" className="h-9 w-9 shrink-0" onClick={() => { setYoutubeSearch(''); setLessonForm({ ...lesson, module_id: module.id, youtube_video_id: youtubeLoading || youtubeError ? undefined : (youtubeVideos.find(video => video.matched_lesson_id === lesson.id)?.video_id || '') }); }} aria-label={'Edit ' + lesson.title}><Pencil className="h-4 w-4" /></Button>
                   <Button size="icon" variant="ghost" className="h-9 w-9 shrink-0 text-destructive" onClick={() => {
                     if (window.confirm('Delete this lesson?')) deleteLesson.mutate({ id: lesson.id, course_id: courseId });
                   }} aria-label={'Delete ' + lesson.title}><Trash2 className="h-4 w-4" /></Button>
