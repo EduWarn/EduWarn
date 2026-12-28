@@ -97,7 +97,7 @@ const Contact = () => {
                         <div><h3 className="font-semibold mb-1">Email</h3><a href={'mailto:' + CONTACT_EMAIL} className="break-all text-white/90 underline-offset-4 hover:underline">{CONTACT_EMAIL}</a></div>
                       </div>
                     )}
-                    {info?.support_email && info.support_email !== info?.email && (
+                    {info?.support_email && info.support_email !== CONTACT_EMAIL && (
                       <div className="flex items-start">
                         <Mail size={22} className="mr-4 mt-0.5 flex-shrink-0" />
                         <div><h3 className="font-semibold mb-1">Support email</h3><a href={'mailto:' + info.support_email} className="break-all text-white/90 underline-offset-4 hover:underline">{info.support_email}</a></div>
