@@ -56,6 +56,9 @@ create table if not exists public.course_instructors (
 create unique index if not exists one_primary_instructor_per_course
   on public.course_instructors(course_id) where is_primary;
 
+alter table public.course_lesson_content
+  add column if not exists thumbnail_url text;
+
 alter table public.contacts
   add column if not exists status text not null default 'new'
     check (status in ('new', 'reviewing', 'contacted', 'resolved', 'archived')),
@@ -138,11 +141,11 @@ language sql
 stable
 security definer
 set search_path = ''
-as $
+as $function$
   select i.*
     from public.instructors i
    where i.user_id = (select auth.uid());
-$;
+$function$;
 
 revoke all on function public.get_my_instructor_profile() from public, anon;
 grant execute on function public.get_my_instructor_profile() to authenticated;
@@ -154,14 +157,14 @@ language plpgsql
 stable
 security definer
 set search_path = ''
-as $
+as $function$
 begin
   if not private.is_admin((select auth.uid())) then
     raise exception 'Administrator access required' using errcode = '42501';
   end if;
   return query select i.* from public.instructors i order by i.created_at desc;
 end;
-$;
+$function$;
 
 revoke all on function public.admin_list_instructors() from public, anon;
 grant execute on function public.admin_list_instructors() to authenticated;
