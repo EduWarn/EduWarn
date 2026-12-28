@@ -25,7 +25,6 @@ const Courses: React.FC = () => {
   const [filter, setFilter] = useState<string>('all');
   const [searchTerm, setSearchTerm] = useState<string>(searchParams.get('search') || '');
   const [showFilters, setShowFilters] = useState<boolean>(false);
-  const [loadError, setLoadError] = useState(false);
 
   useEffect(() => {
     setSearchTerm(searchParams.get('search') || '');

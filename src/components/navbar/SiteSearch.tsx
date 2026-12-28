@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Search } from 'lucide-react';
+import { PlayCircle, Search } from 'lucide-react';
 import { useQuery } from '@tanstack/react-query';
 import { fetchLibraryItems, searchLibrary } from '@/lib/library';
 
@@ -27,7 +27,7 @@ const SiteSearch: React.FC<SiteSearchProps> = ({ mobile = false }) => {
   const resultContent = (item: (typeof items)[number]) => (
     <>
       <span className="mt-0.5 rounded-lg bg-[#7375D8]/10 p-2 text-[#7375D8]">
-        {item.type === 'Video' ? <span className="block h-4 w-4 rounded-full border-2 border-current" aria-hidden="true" /> : <Search className="h-4 w-4" aria-hidden="true" />}
+        {item.type === 'Video' ? <PlayCircle className="h-4 w-4" aria-hidden="true" /> : <Search className="h-4 w-4" aria-hidden="true" />}
       </span>
       <span className="min-w-0 flex-1">
         <span className="block truncate text-sm font-semibold text-[#171B2A]">{item.title}</span>
