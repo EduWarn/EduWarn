@@ -125,7 +125,7 @@ const CoursePlayer: React.FC<{ courseId: string; courseImageUrl?: string | null 
     queryKey: ['lesson-instructors-public', activeLessonId],
     enabled: !!activeLessonId,
     queryFn: async () => {
-      const { data, error } = await supabase.from('course_lesson_instructors')
+      const { data, error } = await (supabase as any).from('course_lesson_instructors')
         .select('instructor_id,instructors(id,full_name,professional_title,avatar_url)')
         .eq('lesson_id', activeLessonId!);
       if (error) throw error;
