@@ -44,7 +44,7 @@ const InstructorDirectory: React.FC = () => {
 
   return (
     <div className="flex min-h-screen flex-col bg-background">
-      <SEO title="Our Instructors | EduWarn Nepal" description="Meet the verified educators who teach and guide learners at EduWarn Nepal." path="/instructors" keywords="EduWarn instructors Nepal, online teachers Nepal, science mathematics educators, verified instructors"/>
+      <SEO title="Our Instructors | EduWarn Nepal" description="Meet the verified educators who teach and guide learners at EduWarn Nepal." path="/instructors" keywords="EduWarn instructors Nepal, online teachers Nepal, science mathematics educators, verified instructors" jsonLd={{"@context":"https://schema.org","@type":"CollectionPage","name":"EduWarn Nepal Instructors","url":"https://www.eduwarnnepal.com/instructors"}}/>
       <Navbar />
       <main className="flex-1">
         <section className="border-b border-[#E5E2DB] bg-[#F5F4F0] py-14 md:py-20">
