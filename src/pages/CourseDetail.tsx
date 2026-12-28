@@ -119,7 +119,7 @@ const CourseDetail: React.FC = () => {
             <p className="text-xs text-muted-foreground">Video first · Notes below · Curriculum beside it</p>
           </div>
 
-          <CoursePlayer courseId={courseId!} />
+          <CoursePlayer courseId={courseId!} courseImageUrl={course.image_url} />
 
           <section className="mt-10 grid gap-6 lg:grid-cols-[1fr_340px]">
             <div className="space-y-6">
