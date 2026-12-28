@@ -2,8 +2,8 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import {
-  ArrowDownRight, ArrowUpRight, BookOpen, Brain, Check, Compass,
-  GraduationCap, Lightbulb, MessageCircle, Microscope, Target,
+  ArrowDownRight, ArrowUpRight, BookOpen, Brain, Compass,
+  GraduationCap, Lightbulb, Microscope, Target,
 } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
