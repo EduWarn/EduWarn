@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Check, Edit, Loader2, Plus, Search, Trash2, X, BookOpen } from 'lucide-react';
 import { useAdminCourses } from '@/hooks/useAdminCourses';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -40,6 +40,7 @@ const formatList = (value?: string[] | null) => (value || []).join('\\n');
 
 const CourseManager: React.FC = () => {
   const { courses, isLoading, createCourse, updateCourse, deleteCourse } = useAdminCourses();
+  const queryClient = useQueryClient();
   const [searchQuery, setSearchQuery] = useState('');
   const [activeTab, setActiveTab] = useState('list');
   const [saving, setSaving] = useState(false);
@@ -147,6 +148,8 @@ const CourseManager: React.FC = () => {
         const { error: insertError } = await client.from('course_instructors').insert(assignments);
         if (insertError) throw insertError;
       }
+      await queryClient.invalidateQueries({ queryKey: ['course-instructors', saved.id] });
+      await queryClient.invalidateQueries({ queryKey: ['courses-published'] });
 
       toast.success(editingCourse ? 'Course details updated.' : 'Course created.');
       resetForm();
