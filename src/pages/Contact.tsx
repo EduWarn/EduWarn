@@ -51,7 +51,7 @@ const Contact = () => {
     if (!validatePhone(sanitizedData.phone)) { toast.error('Please enter a valid phone number.'); setIsSubmitting(false); return; }
     try {
       await submitContactForm(sanitizedData);
-      setFormData({ fullName: '', email: '', phone: '', subject: initialSubject, message: '', whatsappOptIn: false });
+      setFormData({ fullName: '', email: '', phone: '', subject: initialSubject, message: '' });
     } catch (error) {
       if (import.meta.env.DEV) console.error("Form submission failed:", error);
     } finally { setIsSubmitting(false); }
@@ -78,12 +78,10 @@ const Contact = () => {
                   <div className="space-y-6">{[1,2,3,4].map(i => <Skeleton key={i} className="h-16 w-full bg-white/20" />)}</div>
                 ) : (
                   <div className="space-y-6">
-                    {(
-                      <div className="flex items-start">
+                    <div className="flex items-start">
                         <Mail size={22} className="mr-4 mt-0.5 flex-shrink-0" />
                         <div><h3 className="font-semibold mb-1">Email</h3><a href={'mailto:' + CONTACT_EMAIL} className="break-all text-white/90 underline-offset-4 hover:underline">{CONTACT_EMAIL}</a></div>
-                      </div>
-                    )}
+                    </div>
                     {info?.support_email && info.support_email !== CONTACT_EMAIL && (
                       <div className="flex items-start">
                         <Mail size={22} className="mr-4 mt-0.5 flex-shrink-0" />
