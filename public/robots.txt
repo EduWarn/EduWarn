@@ -1,10 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /admin
-Disallow: /profile
-Disallow: /login
-Disallow: /signup
-Disallow: /unauthorized
 Disallow: /instructor/dashboard
 
 Sitemap: https://www.eduwarnnepal.com/sitemap.xml
