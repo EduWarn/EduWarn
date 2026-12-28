@@ -37,9 +37,7 @@ const InstructorsManager: React.FC = () => {
   const { data: instructors = [], isLoading, isError } = useQuery<Instructor[]>({
     queryKey: ['admin-instructor-applications'],
     queryFn: async () => {
-      const { data, error } = await (supabase as any).from('instructors')
-        .select('*')
-        .order('created_at', { ascending: false });
+      const { data, error } = await (supabase as any).rpc('admin_list_instructors');
       if (error) throw error;
       return (data ?? []) as Instructor[];
     },
