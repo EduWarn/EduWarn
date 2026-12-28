@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { RefreshCw, Youtube, Search, AlertCircle, CheckCircle2, Link2 } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
@@ -71,6 +72,17 @@ const AdminYouTube: React.FC = () => {
     }));
   }, [data]);
 
+  const groupedLessons = useMemo(() => {
+    const groups = new Map<string, Lesson[]>();
+    for (const lesson of data?.lessons ?? []) {
+      const module = data?.modules.find(item => item.id === lesson.module_id);
+      const course = module ? data?.courses.find(item => item.id === module.course_id) : null;
+      const label = [course?.title || 'Course', module?.title || 'Chapter'].join(' / ');
+      groups.set(label, [...(groups.get(label) ?? []), lesson]);
+    }
+    return [...groups.entries()].map(([label, lessons]) => ({ label, lessons }));
+  }, [data]);
+
   const videos = (data?.videos ?? []).filter((video) => {
     const matchesSearch = !search || video.title.toLowerCase().includes(search.toLowerCase());
     const matchesFilter = filter === 'all' || video.mapping_status === filter;
@@ -90,12 +102,15 @@ const AdminYouTube: React.FC = () => {
         <div>
           <p className="text-xs font-bold uppercase tracking-[.18em] text-primary">Content connections</p>
           <h1 className="mt-2 text-3xl font-extrabold tracking-tight">YouTube library</h1>
-          <p className="mt-2 max-w-2xl text-sm text-muted-foreground">Import the complete EduWarn channel archive and connect each video to the right course lesson.</p>
+          <p className="mt-2 max-w-2xl text-sm text-muted-foreground">Import channel videos, then attach each one to the correct course lesson. You can also choose videos directly while creating a lesson.</p>
         </div>
-        <Button onClick={() => sync.mutate()} disabled={sync.isPending} className="shrink-0">
-          <RefreshCw className={`mr-2 h-4 w-4 ${sync.isPending ? 'animate-spin' : ''}`}/>
-          {sync.isPending ? 'Importing channel archive…' : 'Sync all YouTube videos'}
-        </Button>
+        <div className="flex flex-col gap-2 sm:flex-row">
+          <Button asChild variant="outline"><Link to="/admin/courses">Courses & lessons</Link></Button>
+          <Button onClick={() => sync.mutate()} disabled={sync.isPending} className="shrink-0">
+            <RefreshCw className={`mr-2 h-4 w-4 ${sync.isPending ? 'animate-spin' : ''}`}/>
+            {sync.isPending ? 'Importing channel archive…' : 'Sync channel videos'}
+          </Button>
+        </div>
       </header>
 
       <div className="grid gap-3 sm:grid-cols-4">
@@ -113,6 +128,8 @@ const AdminYouTube: React.FC = () => {
           <option value="all">All videos</option><option value="matched">Automatically mapped</option><option value="manual">Manually mapped</option><option value="needs_review">Needs review</option><option value="unmatched">Unmatched</option>
         </select>
       </div>
+
+      {!isLoading && !data?.lessons.length && <div className="flex flex-col gap-3 rounded-xl border border-dashed border-border bg-card p-5 sm:flex-row sm:items-center sm:justify-between"><div><p className="font-semibold">No course lessons yet</p><p className="mt-1 text-sm text-muted-foreground">Create a course, add chapters and lessons, then map videos to the topics they teach.</p></div><Button asChild><Link to="/admin/courses">Create a course</Link></Button></div>}
 
       {isLoading ? <p className="py-12 text-center text-sm text-muted-foreground">Loading YouTube library…</p> : !data?.videos.length ? (
         <div className="rounded-xl border border-dashed border-border bg-card p-10 text-center"><Youtube className="mx-auto h-8 w-8 text-primary"/><h2 className="mt-3 font-semibold">No videos imported yet</h2><p className="mt-1 text-sm text-muted-foreground">Run the first sync to import all public uploads from the official channel.</p></div>
@@ -134,7 +151,7 @@ const AdminYouTube: React.FC = () => {
                   <span className="mb-1 block text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">Course topic</span>
                   <select value={video.matched_lesson_id ?? ''} disabled={mapping.isPending} onChange={(e)=>mapping.mutate({videoId:video.video_id,lessonId:e.target.value})} className="h-10 w-full rounded-lg border border-border bg-background px-2 text-xs">
                     <option value="">Not assigned</option>
-                    {(data?.lessons ?? []).map((lesson) => <option key={lesson.id} value={lesson.id}>{lessonLabels.get(lesson.id) ?? lesson.title}</option>)}
+                    {groupedLessons.map(group => <optgroup key={group.label} label={group.label}>{group.lessons.map(lesson => <option key={lesson.id} value={lesson.id}>{lesson.title}</option>)}</optgroup>)}
                   </select>
                 </label>
               </article>
