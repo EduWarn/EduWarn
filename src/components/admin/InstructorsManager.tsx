@@ -124,7 +124,7 @@ const InstructorsManager: React.FC = () => {
                 {instructor.status === 'approved' && <Button size="sm" variant="outline" onClick={() => review(instructor, 'approved', !instructor.is_featured)}>{instructor.is_featured ? 'Remove featured status' : 'Feature instructor'}</Button>}
                 {instructor.status !== 'rejected' && <Button size="sm" variant="outline" onClick={() => review(instructor, 'rejected', false)}><XCircle className="mr-1.5 h-4 w-4" /> Reject</Button>}
                 {instructor.status === 'approved' && <Button size="sm" variant="outline" onClick={() => review(instructor, 'suspended', false)}>Suspend</Button>}
-                {instructor.status === 'suspended' && <Button size="sm" variant="outline" onClick={() => review(instructor, 'pending', false)}><Clock3 className="mr-1.5 h-4 w-4" /> Return to review</Button>}
+                {(instructor.status === 'suspended' || instructor.status === 'rejected') && <Button size="sm" variant="outline" onClick={() => review(instructor, 'pending', false)}><Clock3 className="mr-1.5 h-4 w-4" /> Return to review</Button>}
                 <Button size="sm" variant="ghost" onClick={() => review(instructor, instructor.status, instructor.is_featured)}>Save note</Button>
               </div>
             </div>
