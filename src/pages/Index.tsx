@@ -7,7 +7,6 @@ import Hero from '@/components/Hero';
 import Footer from '@/components/Footer';
 import SEO from '@/components/SEO';
 import LibraryItemCard from '@/components/LibraryItemCard';
-import YouTubeShowcase from '@/components/YouTubeShowcase';
 import { fetchLibraryItems } from '@/lib/library';
 
 const areas = [
@@ -25,7 +24,7 @@ const Index: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-[#F5F4F0]">
-      <SEO title="EduWarn | Learn. Grow. Decide." description="Understand ideas, build useful skills and put knowledge to work with EduWarn." path="/" />
+      <SEO title="EduWarn Nepal | Free Learning Resources, Courses & Study Materials" description="Learn with free educational courses and curated study resources from EduWarn Nepal. Explore model question sets, solved papers, formula sheets, exam kits and clear learning materials." path="/" keywords="EduWarn Nepal, free education Nepal, online courses Nepal, SEE model questions, study materials, science mathematics resources"/>
       <Navbar />
       <main>
         <Hero />
@@ -102,7 +101,6 @@ const Index: React.FC = () => {
           </div>
         </section>
 
-        <YouTubeShowcase />
 
         <section className="bg-[#E9E8F5] py-16 md:py-20">
           <div className="container mx-auto flex max-w-7xl flex-col justify-between gap-8 px-5 sm:px-8 md:flex-row md:items-center">
