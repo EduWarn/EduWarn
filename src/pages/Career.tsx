@@ -66,7 +66,7 @@ const Career: React.FC = () => {
     try {
       const generatedPlan = buildPlan(profile);
       const { data: { user } } = await supabase.auth.getUser();
-      const { error } = await supabase.from('career_planning_requests').insert({
+      const { error } = await (supabase as any).from('career_planning_requests').insert({
         user_id: user?.id ?? null,
         full_name: profile.fullName.trim() || null,
         contact_email: profile.contactEmail.trim() || null,
