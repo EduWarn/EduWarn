@@ -106,27 +106,32 @@ const PartnershipForm = () => {
     <div className="min-h-screen flex flex-col">
       <Helmet>
         <title>Collaborate with EduWarn | Education Partnerships</title>
-        <meta name="description" content="Explore a practical education partnership with EduWarn. Share your organisation's goals and the learner benefits you hope to create." />
+        <meta name="description" content="Partner with EduWarn Nepal to build accessible learning programmes, contribute educational content and support students and educators." />
+        <link rel="canonical" href="https://www.eduwarnnepal.com/partnership" />
+        <meta name="keywords" content="education partnership Nepal, collaborate with EduWarn, school partnerships, educational content contributors" />
+        <meta property="og:title" content="Partner with EduWarn Nepal" />
+        <meta property="og:description" content="Build accessible learning programmes and meaningful educational collaborations with EduWarn Nepal." />
+        <meta property="og:url" content="https://www.eduwarnnepal.com/partnership" />
       </Helmet>
       <Navbar />
 
       {/* Hero Section */}
-      <div className="bg-[#E9E8F5] text-[#171B2A] py-16 md:py-20">
+      <div className="relative overflow-hidden border-b border-[#E8DFD1] bg-[#FBF6EF] text-[#171B2A] py-16 md:py-20">
         <div className="container mx-auto px-4">
           <div className="flex items-center gap-3 mb-4">
-            <Handshake size={32} />
-            <h1 className="text-3xl md:text-4xl font-bold">Partner With Us</h1>
+            <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#E8A36E]/20 text-[#A66D38]"><Handshake size={25} /></span>
+            <h1 className="font-heading text-4xl font-extrabold tracking-[-.06em] md:text-6xl">Build something<br/>worth sharing.</h1>
           </div>
-          <p className="text-lg max-w-2xl text-[#626977]">
+          <p className="mt-5 text-lg max-w-2xl leading-8 text-[#626977]">
             Expand educational access across Nepal. Collaborate with EduWarn Nepal to create meaningful learning opportunities.
           </p>
         </div>
       </div>
 
       {/* Form Section */}
-      <div className="flex-grow py-12 bg-background">
+      <div className="flex-grow py-12 bg-[#F8F7F3]">
         <div className="container mx-auto px-4 max-w-2xl">
-          <div className="bg-white rounded-2xl border border-[#E3E1DA] p-6 md:p-9">
+          <div className="bg-white rounded-[26px] border-l-4 border-l-[#E8A36E] border-y border-r border-[#E3E1DA] p-6 md:p-9">
             <div className="mb-8">
               <h2 className="text-2xl font-bold text-[#171B2A] mb-2">Let's grow together</h2>
               <p className="text-muted-foreground">Tell us about your organization and how we can partner to expand education in Nepal.</p>
@@ -135,7 +140,7 @@ const PartnershipForm = () => {
             <form onSubmit={handleSubmit} className="space-y-6">
               {/* Organization Information */}
               <div className="border-b pb-6">
-                <h3 className="text-lg font-semibold text-secondary mb-4">Organization Details</h3>
+                <h3 className="text-lg font-semibold text-[#A66D38] mb-4">Organization Details</h3>
                 <div className="space-y-4">
                   <div>
                     <label className="block text-sm font-medium mb-2">Organization Name *</label>
@@ -145,7 +150,7 @@ const PartnershipForm = () => {
                       value={formData.organizationName}
                       onChange={handleInputChange}
                       required
-                      className="w-full px-4 py-2 rounded-lg border border-input focus:outline-none focus:ring-2 focus:ring-secondary"
+                      className="w-full px-4 py-2 rounded-lg border border-input focus:outline-none focus:ring-2 focus:ring-[#E8A36E]"
                       placeholder="Your organization name"
                     />
                   </div>

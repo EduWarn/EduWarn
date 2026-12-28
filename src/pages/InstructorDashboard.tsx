@@ -55,6 +55,42 @@ const InstructorDashboard: React.FC = () => {
     },
   });
 
+  const { data: teachingAssignments } = useQuery({
+    queryKey: ['instructor-teaching-assignments', profile?.id],
+    enabled: !!profile?.id && profile.status === 'approved',
+    queryFn: async () => {
+      const [courseResult, lessonResult] = await Promise.all([
+        (supabase as any).from('course_instructors').select('course_id,is_primary').eq('instructor_id', profile!.id),
+        (supabase as any).from('course_lesson_instructors').select('lesson_id,is_primary').eq('instructor_id', profile!.id),
+      ]);
+      if (courseResult.error) throw courseResult.error;
+      if (lessonResult.error) throw lessonResult.error;
+      const courseIds = [...new Set((courseResult.data ?? []).map((row: any) => row.course_id))];
+      const lessonIds = [...new Set((lessonResult.data ?? []).map((row: any) => row.lesson_id))];
+      const [coursesResult, lessonsResult] = await Promise.all([
+        courseIds.length ? (supabase as any).from('courses').select('id,title,subject,image_url').in('id', courseIds) : Promise.resolve({data:[],error:null}),
+        lessonIds.length ? (supabase as any).from('course_lessons').select('id,title,module_id').in('id', lessonIds) : Promise.resolve({data:[],error:null}),
+      ]);
+      if (coursesResult.error) throw coursesResult.error;
+      if (lessonsResult.error) throw lessonsResult.error;
+      const moduleIds = [...new Set((lessonsResult.data ?? []).map((row: any) => row.module_id))];
+      const modulesResult = moduleIds.length ? await (supabase as any).from('course_modules').select('id,title,course_id').in('id', moduleIds) : {data:[],error:null};
+      if (modulesResult.error) throw modulesResult.error;
+      const linkedCourseIds = [...new Set((modulesResult.data ?? []).map((row: any) => row.course_id))];
+      const linkedCoursesResult = linkedCourseIds.length ? await (supabase as any).from('courses').select('id,title').in('id', linkedCourseIds) : {data:[],error:null};
+      if (linkedCoursesResult.error) throw linkedCoursesResult.error;
+      const courseNames = new Map<string, string>((linkedCoursesResult.data ?? []).map((row: any) => [row.id, row.title] as [string, string]));
+      const moduleMap = new Map<string, { id: string; title: string; course_id: string }>((modulesResult.data ?? []).map((row: any) => [row.id, row] as [string, { id: string; title: string; course_id: string }]));
+      return {
+        courses: coursesResult.data ?? [],
+        lessons: (lessonsResult.data ?? []).map((lesson: any) => {
+          const module = moduleMap.get(lesson.module_id);
+          return {...lesson,module_title:module?.title ?? 'Course module',course_title:module ? courseNames.get(module.course_id) ?? 'Course' : 'Course'};
+        }),
+      };
+    },
+  });
+
   const initial = useMemo<FormState>(() => ({
     full_name: user?.user_metadata?.full_name || user?.email?.split('@')[0] || '',
     professional_title: '',
@@ -149,7 +185,7 @@ const InstructorDashboard: React.FC = () => {
   if (!user || isError || !profile || profile.status !== 'approved') return <Navigate to="/profile" replace />;
   return (
     <div className="flex min-h-screen flex-col bg-background">
-      <SEO title="Instructor workspace | EduWarn Nepal" description="Manage the teaching profile assigned to your EduWarn account." path="/instructor/dashboard" />
+      <SEO title="Instructor workspace | EduWarn Nepal" description="Manage the teaching profile assigned to your EduWarn account." path="/instructor/dashboard" noindex />
       <Navbar />
       <main className="container mx-auto w-full max-w-5xl flex-1 px-4 py-10 md:py-14">
         <div className="mb-8">
@@ -157,6 +193,20 @@ const InstructorDashboard: React.FC = () => {
           <h1 className="mt-2 text-3xl font-bold text-foreground">Your teaching profile</h1>
           <p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground">Maintain the public teaching profile assigned to your account by the EduWarn team.</p>
         </div>
+        <section className="mb-7 grid gap-5 md:grid-cols-2">
+          <div className="rounded-2xl border border-[#DCE7E2] bg-[#F1F7F4] p-5">
+            <p className="text-[10px] font-bold uppercase tracking-[.16em] text-[#397C70]">Course responsibilities</p>
+            <p className="mt-2 font-heading text-3xl font-extrabold text-[#171B2A]">{teachingAssignments?.courses.length ?? 0}</p>
+            <p className="mt-1 text-sm text-[#66736F]">Courses assigned to you</p>
+            <div className="mt-4 space-y-2">{(teachingAssignments?.courses ?? []).map((course: any)=><Link key={course.id} to={'/course/'+course.id} className="flex items-center justify-between gap-3 border-t border-[#DCE7E2] py-2 text-sm font-semibold text-[#171B2A] hover:text-[#397C70]"><span className="min-w-0 truncate">{course.title}</span><span className="shrink-0 text-[10px] text-[#397C70]">View course →</span></Link>)}{teachingAssignments && teachingAssignments.courses.length===0&&<p className="border-t border-[#DCE7E2] pt-3 text-xs text-[#66736F]">No course-level assignments yet.</p>}</div>
+          </div>
+          <div className="rounded-2xl border border-[#E8DFD1] bg-[#FBF6EF] p-5">
+            <p className="text-[10px] font-bold uppercase tracking-[.16em] text-[#A66D38]">Lesson responsibilities</p>
+            <p className="mt-2 font-heading text-3xl font-extrabold text-[#171B2A]">{teachingAssignments?.lessons.length ?? 0}</p>
+            <p className="mt-1 text-sm text-[#827363]">Individual lessons assigned to you</p>
+            <div className="mt-4 max-h-44 space-y-2 overflow-y-auto">{(teachingAssignments?.lessons ?? []).map((lesson: any)=><div key={lesson.id} className="border-t border-[#E8DFD1] py-2"><p className="truncate text-sm font-semibold text-[#171B2A]">{lesson.title}</p><p className="mt-0.5 text-[11px] text-[#827363]">{lesson.course_title} · {lesson.module_title}</p></div>)}{teachingAssignments && teachingAssignments.lessons.length===0&&<p className="border-t border-[#E8DFD1] pt-3 text-xs text-[#827363]">No lesson-level assignments yet.</p>}</div>
+          </div>
+        </section>
         <div className="space-y-6">
           <div className="flex flex-col justify-between gap-4 rounded-2xl border border-border bg-card p-5 sm:flex-row sm:items-center">
             <div>

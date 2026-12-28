@@ -11,6 +11,8 @@ import { sanitizeInput, validateEmail, validatePhone, rateLimit } from '@/utils/
 import { useSectionContent } from '@/hooks/useSectionContent';
 import { Skeleton } from '@/components/ui/skeleton';
 
+const CONTACT_EMAIL = 'team.eduwarn@gmail.com';
+
 const Contact = () => {
   const [searchParams] = useSearchParams();
   const initialSubject = searchParams.get('subject') || '';
@@ -64,11 +66,15 @@ const Contact = () => {
   return (
     <div className="min-h-screen flex flex-col">
       <Helmet>
-        <title>Contact EduWarn | Questions and collaboration</title>
-        <meta name="description" content="Contact EduWarn with questions about learning resources, educational collaboration or the work of the initiative." />
+        <title>Contact EduWarn Nepal | Team & Support</title>
+        <meta name="description" content="Contact the EduWarn Nepal team about courses, learning resources, corrections, partnerships and technical support." />
+        <link rel="canonical" href="https://www.eduwarnnepal.com/contact" />
+        <meta property="og:title" content="Contact EduWarn Nepal" />
+        <meta property="og:description" content="Reach the EduWarn team for learning support and collaboration." />
+        <meta property="og:url" content="https://www.eduwarnnepal.com/contact" />
       </Helmet>
       <Navbar />
-      <div className="bg-primary text-white py-12">
+      <div className="bg-[#171B2A] text-white py-14 md:py-16">
         <div className="container mx-auto px-4">
           <h1 className="text-3xl md:text-4xl font-bold mb-4">Contact EduWarn</h1>
           <p className="text-lg max-w-2xl">Send a message about learning resources, corrections, contributions or institutional collaboration.</p>
@@ -79,19 +85,19 @@ const Contact = () => {
         <div className="container mx-auto px-4">
           <div className="bg-card rounded-xl shadow-lg overflow-hidden border">
             <div className="grid grid-cols-1 md:grid-cols-2">
-              <div className="p-8 md:p-12 bg-primary text-white">
-                <h2 className="text-2xl font-bold mb-6">Contact Information</h2>
+              <div className="relative overflow-hidden p-8 md:p-12 bg-[#171B2A] text-white"><div className="pointer-events-none absolute -right-12 -top-12 h-44 w-44 rounded-full border-[24px] border-[#8DCBC0]/15"/>
+                <p className="mb-2 text-[10px] font-bold uppercase tracking-[.2em] text-[#8DCBC0]">A direct line to the team</p><h2 className="text-2xl font-bold mb-6">Contact information</h2>
                 {contentLoading ? (
                   <div className="space-y-6">{[1,2,3,4].map(i => <Skeleton key={i} className="h-16 w-full bg-white/20" />)}</div>
                 ) : (
                   <div className="space-y-6">
-                    {info?.email && (
+                    {(CONTACT_EMAIL || info?.email) && (
                       <div className="flex items-start">
                         <Mail size={22} className="mr-4 mt-0.5 flex-shrink-0" />
-                        <div><h3 className="font-semibold mb-1">Email</h3><a href={'mailto:' + info.email} className="break-all text-white/90 underline-offset-4 hover:underline">{info.email}</a></div>
+                        <div><h3 className="font-semibold mb-1">Email</h3><a href={'mailto:' + CONTACT_EMAIL} className="break-all text-white/90 underline-offset-4 hover:underline">{CONTACT_EMAIL}</a></div>
                       </div>
                     )}
-                    {info?.support_email && info.support_email !== info?.email && (
+                    {info?.support_email && info.support_email !== CONTACT_EMAIL && (
                       <div className="flex items-start">
                         <Mail size={22} className="mr-4 mt-0.5 flex-shrink-0" />
                         <div><h3 className="font-semibold mb-1">Support email</h3><a href={'mailto:' + info.support_email} className="break-all text-white/90 underline-offset-4 hover:underline">{info.support_email}</a></div>
@@ -119,7 +125,7 @@ const Contact = () => {
                         <div><h3 className="font-semibold mb-1">Contact hours</h3>{info?.office_hours_weekday && <p className="text-white/90">{info.office_hours_weekday}</p>}{info?.office_hours_weekend && <p className="text-white/90">{info.office_hours_weekend}</p>}</div>
                       </div>
                     )}
-                    {!info?.email && !info?.support_email && !info?.phone && !info?.whatsapp && !info?.address && !info?.address_detail && (
+                    {!CONTACT_EMAIL && !info?.support_email && !info?.phone && !info?.whatsapp && !info?.address && !info?.address_detail && (
                       <div className="rounded-xl border border-white/20 bg-white/5 p-4">
                         <h3 className="font-semibold">Use the message form</h3>
                         <p className="mt-2 text-sm leading-6 text-white/75">EduWarn is currently displaying only verified contact details. Send a message using the form and include the best way to reach you.</p>

@@ -95,7 +95,11 @@ const Career: React.FC = () => {
     <div className="min-h-screen bg-[#F5F4F0] text-[#171B2A]">
       <Helmet>
         <title>Career and Learning Planning | EduWarn</title>
-        <meta name="description" content="Reflect on your interests and strengths, explore practical pathways and create a starting plan for your next learning or career decision." />
+        <meta name="description" content="Use the EduWarn career and learning planner to reflect on your interests, strengths, goals and practical next steps." />
+        <meta name="keywords" content="career planning Nepal, learning pathway planner, career guidance, education decisions, EduWarn Nepal" />
+        <meta property="og:title" content="Career and Learning Planner | EduWarn Nepal" />
+        <meta property="og:description" content="Turn your interests and strengths into a practical learning and career action plan." />
+        <meta property="og:url" content="https://www.eduwarnnepal.com/career" />
         <link rel="canonical" href="https://www.eduwarnnepal.com/career" />
       </Helmet>
       <Navbar />

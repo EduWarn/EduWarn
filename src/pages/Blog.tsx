@@ -17,7 +17,7 @@ const Blog = () => {
   const [selectedCategory, setSelectedCategory] = useState('');
   const navigate = useNavigate();
 
-  const { data: blogPosts = [], isLoading } = useQuery({
+  const { data: blogPosts = [], isLoading, isError, refetch } = useQuery({
     queryKey: ['blog-posts'],
     queryFn: async () => {
       const { data, error } = await supabase
@@ -54,9 +54,11 @@ const Blog = () => {
   return (
     <div className="min-h-screen flex flex-col">
       <SEO
-        title="Articles and Insights | EduWarn"
+        title="Educational Articles & Insights | EduWarn Nepal"
         description="Read educational articles and insights from EduWarn, with a focus on clear understanding, useful knowledge and lifelong learning."
         path="/blog"
+        keywords="EduWarn Nepal articles, education insights, learning strategies, science explanations, study advice"
+        jsonLd={{"@context":"https://schema.org","@type":"Blog","name":"EduWarn Nepal Articles","description":"Educational perspectives, explanations and ideas from EduWarn Nepal.","url":"https://www.eduwarnnepal.com/blog"}}
       />
       <Navbar />
       
@@ -92,6 +94,8 @@ const Blog = () => {
                     </div>
                   ))}
                 </div>
+              ) : isError ? (
+                <div className="rounded-2xl border border-[#E5E2DB] bg-white p-8 text-center"><h3 className="font-semibold text-[#171B2A]">Articles could not be loaded</h3><p className="mt-2 text-sm text-muted-foreground">Please check your connection and try again.</p><Button className="mt-4" onClick={() => void refetch()}>Try again</Button></div>
               ) : filteredPosts.length > 0 ? (
                 <div className="space-y-8">
                   {filteredPosts.map(post => (
@@ -137,7 +141,7 @@ const Blog = () => {
                 </div>
               ) : (
                 <div className="bg-card rounded-xl shadow-md p-8 text-center">
-                  <p className="text-muted-foreground mb-4">No articles found matching your search criteria.</p>
+                  <p className="text-muted-foreground mb-4">{blogPosts.length === 0 ? 'No articles have been published yet. The EduWarn team is preparing the first collection.' : 'No articles match your search or selected tag.'}</p>
                   <Button variant="default" onClick={() => { setSearchTerm(''); setSelectedCategory(''); }}>
                     Reset Filters
                   </Button>

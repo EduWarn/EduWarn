@@ -40,6 +40,7 @@ const AdminUsers = lazy(() => import('./pages/AdminUsers'));
 const AdminPrograms = lazy(() => import('./pages/AdminPrograms'));
 const AdminCourseContent = lazy(() => import('./pages/AdminCourseContent'));
 const AdminInstructors = lazy(() => import('./pages/AdminInstructors'));
+const AdminResources = lazy(() => import('./pages/AdminResources'));
 const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'));
 const TermsOfService = lazy(() => import('./pages/TermsOfService'));
 const CookiePolicy = lazy(() => import('./pages/CookiePolicy'));
@@ -73,6 +74,7 @@ const App: React.FC = () => (
                   <Route path="/search" element={<Navigate to="/library" replace />} />
                   <Route path="/about" element={<About />} />
                   <Route path="/blog" element={<Blog />} />
+                  <Route path="/articles" element={<Blog />} />
                   <Route path="/blog/:slug" element={<BlogPost />} />
                   <Route path="/career" element={<Career />} />
                   <Route path="/profile" element={<Profile />} />
@@ -100,6 +102,7 @@ const App: React.FC = () => (
                   <Route path="/admin/instructors" element={<AdminLayout allowedRoles={['super_admin']}><AdminInstructors /></AdminLayout>} />
                   <Route path="/admin/youtube" element={<AdminLayout allowedRoles={['super_admin', 'content_editor']}><AdminYouTube /></AdminLayout>} />
                   <Route path="/admin/blog" element={<AdminLayout allowedRoles={['super_admin', 'content_editor']}><AdminBlog /></AdminLayout>} />
+                  <Route path="/admin/resources" element={<AdminLayout allowedRoles={['super_admin', 'content_editor']}><AdminResources /></AdminLayout>} />
                   <Route path="/admin/contacts" element={<AdminLayout allowedRoles={['super_admin']}><AdminContacts /></AdminLayout>} />
                   <Route path="/admin/submissions" element={<AdminLayout allowedRoles={['super_admin']}><AdminSubmissions /></AdminLayout>} />
                   <Route path="/admin/insights" element={<AdminLayout allowedRoles={['super_admin', 'analytics_viewer']}><AdminInsights /></AdminLayout>} />

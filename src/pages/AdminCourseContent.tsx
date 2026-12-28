@@ -14,6 +14,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '
 import { Skeleton } from '@/components/ui/skeleton';
 import { ArrowLeft, BookOpen, Clock3, Image as ImageIcon, Pencil, PlayCircle, Plus, Trash2, Video, ListPlus, Youtube, X, CheckCircle2 } from 'lucide-react';
 import CourseInstructorAssignment from '@/components/admin/CourseInstructorAssignment';
+import LessonInstructorAssignment from '@/components/admin/LessonInstructorAssignment';
 import { toast } from 'sonner';
 
 type ModuleForm = { id?: string; title: string; description: string };
@@ -203,6 +204,7 @@ const AdminCourseContent: React.FC = () => {
                       {lesson.content?.trim() && <span>Notes added</span>}
                     </div>
                   </div>
+                  <LessonInstructorAssignment lessonId={lesson.id} lessonTitle={lesson.title} compact />
                   <Button size="icon" variant="ghost" className="h-9 w-9 shrink-0" onClick={() => { setYoutubeSearch(''); setLessonForm({ ...lesson, module_id: module.id, youtube_video_id: youtubeLoading || youtubeError ? undefined : (youtubeVideos.find(video => video.matched_lesson_id === lesson.id)?.video_id || '') }); }} aria-label={'Edit ' + lesson.title}><Pencil className="h-4 w-4" /></Button>
                   <Button size="icon" variant="ghost" className="h-9 w-9 shrink-0 text-destructive" onClick={() => {
                     if (window.confirm('Delete this lesson?')) deleteLesson.mutate({ id: lesson.id, course_id: courseId });
