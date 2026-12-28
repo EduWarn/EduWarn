@@ -47,7 +47,7 @@ type CoursePlayerData = {
   videosByLesson: Record<string, MatchedVideo[]>;
 };
 
-const CoursePlayer: React.FC<{ courseId: string }> = ({ courseId }) => {
+const CoursePlayer: React.FC<{ courseId: string; courseImageUrl?: string | null }> = ({ courseId, courseImageUrl }) => {
   const [activeLessonId, setActiveLessonId] = useState<string | null>(null);
   const [selectedVideoId, setSelectedVideoId] = useState<string | null>(null);
   const [mobileCurriculumOpen, setMobileCurriculumOpen] = useState(false);
@@ -172,7 +172,8 @@ const CoursePlayer: React.FC<{ courseId: string }> = ({ courseId }) => {
     const lessonContent = data?.contents[lesson.id];
     const matched = data?.videosByLesson[lesson.id]?.[0];
     return lessonContent?.thumbnail_url || matched?.thumbnail_url ||
-      getYouTubeThumbnail(lessonContent?.video_url || matched?.video_url || '');
+      getYouTubeThumbnail(lessonContent?.video_url || matched?.video_url || '') ||
+      courseImageUrl || null;
   };
 
   const curriculumList = (
