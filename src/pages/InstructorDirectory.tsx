@@ -1,7 +1,7 @@
-import React from 'react';
+import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
-import { BookOpen, GraduationCap } from 'lucide-react';
+import { BookOpen, GraduationCap, Search } from 'lucide-react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import SEO from '@/components/SEO';
@@ -22,6 +22,8 @@ type Instructor = {
 };
 
 const InstructorDirectory: React.FC = () => {
+  const [search,setSearch] = useState('');
+  const [subject,setSubject] = useState('all');
   const { data: instructors = [], isLoading, isError } = useQuery<Instructor[]>({
     queryKey: ['public-instructors'],
     queryFn: async () => {
@@ -37,7 +39,7 @@ const InstructorDirectory: React.FC = () => {
 
   return (
     <div className="flex min-h-screen flex-col bg-background">
-      <SEO title="Our Instructors | EduWarn Nepal" description="Meet the verified educators who teach and guide learners at EduWarn Nepal." path="/instructors" />
+      <SEO title="Our Instructors | EduWarn Nepal" description="Meet the verified educators who teach and guide learners at EduWarn Nepal." path="/instructors" keywords="EduWarn instructors Nepal, online teachers Nepal, science mathematics educators, verified instructors"/>
       <Navbar />
       <main className="flex-1">
         <section className="border-b border-[#E5E2DB] bg-[#F5F4F0] py-14 md:py-20">
@@ -45,11 +47,12 @@ const InstructorDirectory: React.FC = () => {
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#7375D8]">Our educators</p>
             <h1 className="mt-4 max-w-3xl font-heading text-4xl font-extrabold tracking-[-.06em] text-[#171B2A] md:text-6xl">Learn with people who care about understanding.</h1>
             <div className="mt-5 flex flex-col gap-4 sm:flex-row sm:items-center">
-              <p className="max-w-2xl text-base leading-7 text-[#697080]">Explore instructor backgrounds, teaching areas and experience before choosing a course.</p>
+              <p className="max-w-2xl text-base leading-7 text-[#697080]">Explore educator backgrounds, teaching areas and experience before choosing a course.</p>
             </div>
           </div>
         </section>
         <section className="container mx-auto max-w-7xl px-4 py-12 sm:px-8">
+          <div className="mb-7 flex flex-col gap-3 border-b border-[#E5E2DB] pb-5 sm:flex-row sm:items-center sm:justify-between"><div><p className="text-xs text-muted-foreground">{isLoading ? "Loading educators" : visible.length+" educators"}</p><h2 className="mt-1 text-xl font-semibold text-[#171B2A]">Meet the teaching team</h2></div><div className="flex flex-col gap-2 sm:flex-row"><label className="flex h-11 items-center gap-2 rounded-lg border border-border bg-card px-3"><Search className="h-4 w-4 text-muted-foreground"/><span className="sr-only">Search instructors</span><input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Name, subject or expertise" className="w-full bg-transparent text-sm outline-none sm:w-56"/></label><select value={subject} onChange={e=>setSubject(e.target.value)} className="h-11 rounded-lg border border-border bg-card px-3 text-sm"><option value="all">All subjects</option>{subjects.map(value=><option key={value} value={value}>{value}</option>)}</select></div></div>
           {isLoading ? (
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{[1,2,3].map(n => <Skeleton key={n} className="h-80 rounded-2xl" />)}</div>
           ) : isError ? (
@@ -62,7 +65,7 @@ const InstructorDirectory: React.FC = () => {
             </div>
           ) : (
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {instructors.map(instructor => (
+              {visible.map(instructor => (
                 <Link key={instructor.id} to={'/instructor/' + instructor.id} className="group overflow-hidden rounded-2xl border border-border bg-card transition-colors hover:border-[#7375D8]">
                   <div className="flex items-center gap-4 p-5">
                     {instructor.avatar_url ? <img src={instructor.avatar_url} alt={instructor.full_name} loading="lazy" className="h-20 w-20 shrink-0 rounded-2xl object-cover" /> : <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl bg-[#F0EFFA] text-[#7375D8]"><GraduationCap className="h-8 w-8" /></div>}
