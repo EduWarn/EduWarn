@@ -44,7 +44,7 @@ const Navbar: React.FC = () => {
           <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#171B2A] font-heading text-[12px] font-extrabold tracking-[-.08em] text-white">EW</span>
           <span className="font-heading text-[23px] font-extrabold tracking-[-.055em] text-[#171B2A]">EduWarn</span>
         </Link>
-        <DesktopNavigation onNavigate={handleNavigation}/>
+        <DesktopNavigation/>
         <div className="hidden items-center gap-3 xl:flex">
           <SiteSearch/>
           <AuthButtons user={user} onNavigate={handleNavigation} onLogout={handleLogout}/>
@@ -56,7 +56,7 @@ const Navbar: React.FC = () => {
       {isMenuOpen && (
         <div id="mobile-navigation" className="border-t border-[#E9E9EC] bg-white px-4 pb-5 pt-3 xl:hidden">
           <div className="mb-3"><SiteSearch mobile/></div>
-          <MobileNavigation isMenuOpen={isMenuOpen} onNavigate={handleNavigation}/>
+          <MobileNavigation isMenuOpen={isMenuOpen} onNavigate={() => setIsMenuOpen(false)}/>
           <div className="mt-3 border-t border-[#E9E9EC] pt-4">
             <AuthButtons user={user} onNavigate={handleNavigation} onLogout={handleLogout} mobile/>
           </div>
