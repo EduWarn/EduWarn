@@ -59,7 +59,7 @@ const Index: React.FC = () => {
               })}
             </div>
             <div className="mt-7">
-              <Link to="/courses" className="inline-flex items-center gap-2 text-sm font-bold text-[#7375D8] hover:text-[#3F4BC2]">Explore learning paths <ArrowUpRight size={16}/></Link>
+              <Link to="/courses" className="inline-flex items-center gap-2 text-sm font-bold text-[#7375D8] hover:text-[#3F4BC2]">Explore learning paths </Link>
             </div>
           </div>
         </section>
@@ -87,7 +87,7 @@ const Index: React.FC = () => {
                 <p className="text-[11px] font-bold uppercase tracking-[.2em] text-[#7375D8]">Selected resources</p>
                 <h2 className="mt-3 font-heading text-4xl font-extrabold tracking-[-.06em] text-[#171B2A] md:text-5xl">A good place to begin.</h2>
               </div>
-              <Link to="/library" className="inline-flex items-center gap-2 text-sm font-bold text-[#7375D8] hover:text-[#3F4BC2]">Open the library <ArrowUpRight size={16}/></Link>
+              <Link to="/library" className="inline-flex items-center gap-2 text-sm font-bold text-[#7375D8] hover:text-[#3F4BC2]">Open the library </Link>
             </div>
             {isLoading ? (
               <div className="mt-9 grid gap-5 md:grid-cols-3">{[1,2,3].map(n => <div key={n} className="h-64 animate-pulse rounded-xl bg-[#F0EFEA]"/>)}</div>
@@ -96,7 +96,7 @@ const Index: React.FC = () => {
             ) : (
               <div className="mt-8 border-y border-[#E5E2DB] py-10">
                 <div className="flex items-center gap-4 text-[#7375D8]"><Microscope size={28}/><p className="text-sm text-[#707785]">New learning resources are being prepared. Browse the library to see what is available.</p></div>
-                <Link to="/library" className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-[#7375D8]">Browse the library <ArrowUpRight size={16}/></Link>
+                <Link to="/library" className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-[#7375D8]">Browse the library </Link>
               </div>
             )}
           </div>
@@ -111,7 +111,7 @@ const Index: React.FC = () => {
               <h2 className="mt-3 font-heading text-3xl font-extrabold leading-tight tracking-[-.05em] text-[#171B2A] md:text-4xl">Good education is a shared effort.</h2>
               <p className="mt-3 max-w-xl text-sm leading-6 text-[#707785]">Educators, creators and institutions can help build learning resources that are accurate, useful and accessible.</p>
             </div>
-            <Link to="/partnership" className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-xl bg-[#7375D8] px-6 text-sm font-bold text-white transition hover:bg-[#4652CF]">Work with EduWarn <ArrowUpRight size={16}/></Link>
+            <Link to="/partnership" className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-xl bg-[#7375D8] px-6 text-sm font-bold text-white transition hover:bg-[#4652CF]">Work with EduWarn </Link>
           </div>
         </section>
       </main>
