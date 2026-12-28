@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, Navigate } from 'react-router-dom';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { BadgeCheck, Clock3, GraduationCap, ShieldCheck } from 'lucide-react';
 import Navbar from '@/components/Navbar';
@@ -44,9 +44,10 @@ const joinList = (items: string[] | null | undefined) => (items || []).join(', '
 const InstructorDashboard: React.FC = () => {
   const { user, loading: authLoading } = useAuth();
   const queryClient = useQueryClient();
-  const { data: profile, isLoading } = useQuery<InstructorProfileData | null>({
+  const { data: profile, isLoading, isError } = useQuery<InstructorProfileData | null>({
     queryKey: ['my-instructor-profile', user?.id],
     enabled: !!user,
+    retry: false,
     queryFn: async () => {
       const { data, error } = await (supabase as any).rpc('get_my_instructor_profile');
       if (error) throw error;
@@ -105,7 +106,7 @@ const InstructorDashboard: React.FC = () => {
 
   const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
-    if (!user) return;
+    if (!user || !profile) return;
     if (form.full_name.trim().length < 2 || form.bio.trim().length < 50) {
       toast.error('Enter your full name and a biography of at least 50 characters.');
       return;
@@ -131,14 +132,11 @@ const InstructorDashboard: React.FC = () => {
     };
     try {
       const query = (supabase as any).from('instructors');
-      const response = profile
-        ? await query.update(payload).eq('id', profile.id)
-        : await query.insert({ ...payload, user_id: user.id });
+      const response = await query.update(payload).eq('id', profile.id).eq('user_id', user.id);
       if (response.error) throw response.error;
-      toast.success(profile ? 'Instructor profile updated.' : 'Application submitted for review.');
+      toast.success('Instructor profile updated.');
       await queryClient.invalidateQueries({ queryKey: ['my-instructor-profile', user.id] });
       await queryClient.invalidateQueries({ queryKey: ['admin-instructor-applications'] });
-      if (!profile) setForm(current => current);
     } catch (error) {
       toast.error(error instanceof Error ? error.message : 'Could not save your instructor profile.');
     } finally {
@@ -147,6 +145,8 @@ const InstructorDashboard: React.FC = () => {
   };
 
   const status = profile?.status;
+
+  if (!authLoading && !user) return <Navigate to="/profile" replace />;
   return (
     <div className="flex min-h-screen flex-col bg-background">
       <SEO title="Instructor workspace | EduWarn Nepal" description="Create and manage your EduWarn instructor profile." path="/instructor/dashboard" />
@@ -158,12 +158,13 @@ const InstructorDashboard: React.FC = () => {
           <p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground">Build a complete public profile. EduWarn reviews new instructor applications before the verified instructor badge and public profile are activated.</p>
         </div>
         {authLoading || isLoading ? <div className="rounded-2xl border border-border p-8 text-sm text-muted-foreground">Loading your account…</div>
-        : !user ? (
-          <div className="rounded-2xl border border-border bg-card p-8 text-center">
-            <GraduationCap className="mx-auto h-10 w-10 text-secondary" />
-            <h2 className="mt-4 text-xl font-semibold">Sign in to apply as an instructor</h2>
-            <p className="mt-2 text-sm text-muted-foreground">Instructor profiles are linked to an EduWarn account. Create an account or sign in before submitting your application.</p>
-            <div className="mt-6 flex justify-center gap-3"><Button asChild><Link to="/login?redirect=%2Finstructor%2Fdashboard">Login</Link></Button><Button asChild variant="outline"><Link to="/signup?redirect=%2Finstructor%2Fdashboard">Create account</Link></Button></div>
+        : isError ? (
+          <div className="rounded-2xl border border-border p-8 text-sm text-muted-foreground">Instructor access could not be verified. Refresh the page or contact EduWarn support. No application form has been opened.</div>
+        ) : !profile ? (
+          <div className="rounded-2xl border border-border p-8 text-center">
+            <h2 className="text-xl font-semibold">Instructor access is not enabled for this account</h2>
+            <p className="mt-2 text-sm text-muted-foreground">This workspace is available only to instructors added by the EduWarn team.</p>
+            <Button asChild variant="outline" className="mt-5"><Link to="/profile">Return to account</Link></Button>
           </div>
         ) : (
           <div className="space-y-6">
@@ -215,8 +216,8 @@ const InstructorDashboard: React.FC = () => {
                 </div>
               </section>
               <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-6">
-                <p className="max-w-xl text-xs leading-5 text-muted-foreground">Submitting this form does not automatically grant instructor status. An administrator reviews and approves each profile.</p>
-                <Button type="submit" disabled={saving}>{saving ? 'Saving…' : profile ? 'Save profile changes' : 'Submit instructor application'}</Button>
+                <p className="max-w-xl text-xs leading-5 text-muted-foreground">Changes to your profile are saved to your existing instructor record.</p>
+                <Button type="submit" disabled={saving}>{saving ? 'Saving…' : 'Save profile changes'}</Button>
               </div>
             </form>
           </div>
