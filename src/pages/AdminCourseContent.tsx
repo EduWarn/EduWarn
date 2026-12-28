@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import {
   useCourseContent, useSaveModule, useDeleteModule, useSaveLesson, useDeleteLesson, CourseLesson,
@@ -12,9 +12,13 @@ import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '@/components/ui/dialog';
 import { Skeleton } from '@/components/ui/skeleton';
-import { ArrowLeft, BookOpen, Clock3, Image as ImageIcon, Pencil, PlayCircle, Plus, Trash2, Video } from 'lucide-react';
+import { ArrowLeft, BookOpen, Clock3, Image as ImageIcon, Pencil, PlayCircle, Plus, Trash2, Video, ListPlus, Youtube, X } from 'lucide-react';
+import { toast } from 'sonner';
 
 type ModuleForm = { id?: string; title: string; description: string };
+type LessonEditor = Partial<CourseLesson> & { module_id: string; youtube_video_id?: string };
+type BulkLessonForm = { module_id: string; titles: string };
+type YouTubeLibraryVideo = { video_id: string; title: string; thumbnail_url: string | null; video_url: string; published_at: string | null; matched_lesson_id: string | null; mapping_status: string };
 
 const AdminCourseContent: React.FC = () => {
   const { courseId } = useParams<{ courseId: string }>();
@@ -28,13 +32,34 @@ const AdminCourseContent: React.FC = () => {
     enabled: !!courseId,
   });
   const { data: modules, isLoading } = useCourseContent(courseId);
+  const queryClient = useQueryClient();
+  const { data: youtubeVideos = [], isLoading: youtubeLoading, isError: youtubeError } = useQuery<YouTubeLibraryVideo[]>({
+    queryKey: ['course-editor-youtube-library'],
+    queryFn: async () => {
+      const { data, error } = await supabase.from('eduwarn_youtube_videos')
+        .select('video_id,title,thumbnail_url,video_url,published_at,matched_lesson_id,mapping_status')
+        .eq('is_public', true)
+        .order('published_at', { ascending: false });
+      if (error) throw error;
+      return (data ?? []) as YouTubeLibraryVideo[];
+    },
+  });
   const saveModule = useSaveModule();
   const deleteModule = useDeleteModule();
   const saveLesson = useSaveLesson();
   const deleteLesson = useDeleteLesson();
 
   const [moduleForm, setModuleForm] = useState<ModuleForm | null>(null);
-  const [lessonForm, setLessonForm] = useState<(Partial<CourseLesson> & { module_id: string }) | null>(null);
+  const [lessonForm, setLessonForm] = useState<LessonEditor | null>(null);
+  const [bulkLessonForm, setBulkLessonForm] = useState<BulkLessonForm | null>(null);
+  const [bulkSaving, setBulkSaving] = useState(false);
+  const [youtubeSearch, setYoutubeSearch] = useState('');
+
+  const filteredYoutubeVideos = useMemo(() => {
+    const term = youtubeSearch.trim().toLowerCase();
+    if (!term) return youtubeVideos.slice(0, 6);
+    return youtubeVideos.filter(video => video.title.toLowerCase().includes(term)).slice(0, 10);
+  }, [youtubeVideos, youtubeSearch]);
 
   const updateLessonVideo = (value: string) => {
     if (!lessonForm) return;
@@ -46,7 +71,48 @@ const AdminCourseContent: React.FC = () => {
       ...lessonForm,
       video_url: value,
       thumbnail_url: shouldReplace ? (nextAuto || '') : currentThumbnail,
+      youtube_video_id: '',
     });
+  };
+
+  const chooseYoutubeVideo = (video: YouTubeLibraryVideo) => {
+    if (!lessonForm) return;
+    setLessonForm({
+      ...lessonForm,
+      video_url: video.video_url,
+      thumbnail_url: video.thumbnail_url || getYouTubeThumbnail(video.video_url) || '',
+      youtube_video_id: video.video_id,
+    });
+  };
+
+  const handleBulkLessonSave = async () => {
+    if (!bulkLessonForm || !courseId) return;
+    const titles = bulkLessonForm.titles.split(/\\r?\\n/).map(title => title.trim()).filter(Boolean);
+    if (!titles.length) {
+      toast.error('Enter at least one lesson title.');
+      return;
+    }
+    if (titles.length > 100) {
+      toast.error('Add no more than 100 lessons at a time.');
+      return;
+    }
+    const module = modules?.find(item => item.id === bulkLessonForm.module_id);
+    setBulkSaving(true);
+    try {
+      const { error } = await supabase.from('course_lessons').insert(titles.map((title, index) => ({
+        module_id: bulkLessonForm.module_id,
+        title,
+        sort_order: (module?.lessons.length ?? 0) + index,
+      })));
+      if (error) throw error;
+      await queryClient.invalidateQueries({ queryKey: ['course-content', courseId] });
+      toast.success(`${titles.length} lesson${titles.length === 1 ? '' : 's'} added.`);
+      setBulkLessonForm(null);
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : 'Could not add these lessons.');
+    } finally {
+      setBulkSaving(false);
+    }
   };
 
   if (!courseId) return null;
@@ -105,7 +171,7 @@ const AdminCourseContent: React.FC = () => {
                       {lesson.content?.trim() && <span>Notes added</span>}
                     </div>
                   </div>
-                  <Button size="icon" variant="ghost" className="h-9 w-9 shrink-0" onClick={() => setLessonForm({ ...lesson, module_id: module.id })} aria-label={'Edit ' + lesson.title}><Pencil className="h-4 w-4" /></Button>
+                  <Button size="icon" variant="ghost" className="h-9 w-9 shrink-0" onClick={() => setLessonForm({ ...lesson, module_id: module.id, youtube_video_id: youtubeVideos.find(video => video.matched_lesson_id === lesson.id)?.video_id || '' })} aria-label={'Edit ' + lesson.title}><Pencil className="h-4 w-4" /></Button>
                   <Button size="icon" variant="ghost" className="h-9 w-9 shrink-0 text-destructive" onClick={() => {
                     if (window.confirm('Delete this lesson?')) deleteLesson.mutate({ id: lesson.id, course_id: courseId });
                   }} aria-label={'Delete ' + lesson.title}><Trash2 className="h-4 w-4" /></Button>
@@ -113,7 +179,10 @@ const AdminCourseContent: React.FC = () => {
               );
             })}
             {module.lessons.length === 0 && <div className="rounded-xl border border-dashed border-border px-4 py-7 text-center text-xs text-muted-foreground">No lessons in this chapter yet.</div>}
-            <Button size="sm" variant="outline" className="w-full sm:w-auto" onClick={() => setLessonForm({ module_id: module.id, title: '', video_url: '', thumbnail_url: '', content: '', attachment_url: '', duration_minutes: null, sort_order: module.lessons.length })}><Plus className="mr-1.5 h-4 w-4" /> Add lesson</Button>
+            <div className="flex flex-col gap-2 sm:flex-row">
+              <Button size="sm" variant="outline" className="w-full sm:w-auto" onClick={() => setLessonForm({ module_id: module.id, title: '', video_url: '', thumbnail_url: '', content: '', attachment_url: '', duration_minutes: null, sort_order: module.lessons.length, youtube_video_id: '' })}><Plus className="mr-1.5 h-4 w-4" /> Add lesson</Button>
+              <Button size="sm" variant="ghost" className="w-full sm:w-auto" onClick={() => setBulkLessonForm({ module_id: module.id, titles: '' })}><ListPlus className="mr-1.5 h-4 w-4" /> Add multiple lessons</Button>
+            </div>
           </CardContent>
         </Card>
       ))}
@@ -134,6 +203,23 @@ const AdminCourseContent: React.FC = () => {
         </DialogContent>
       </Dialog>
 
+      <Dialog open={!!bulkLessonForm} onOpenChange={open => { if (!open) setBulkLessonForm(null); }}>
+        <DialogContent className="max-w-xl">
+          <DialogHeader><DialogTitle>Add several lessons at once</DialogTitle></DialogHeader>
+          {bulkLessonForm && (
+            <div className="space-y-3">
+              <p className="text-sm text-muted-foreground">Paste or type lesson titles. Put each lesson on a separate line. The order here becomes the order learners see.</p>
+              <Textarea autoResize rows={9} value={bulkLessonForm.titles} onChange={e => setBulkLessonForm({ ...bulkLessonForm, titles: e.target.value })} placeholder={'Introduction to the topic\nKey concepts\nWorked examples\nPractice questions'} />
+              <p className="text-xs text-muted-foreground">{bulkLessonForm.titles.split(/\\r?\\n/).map(v => v.trim()).filter(Boolean).length} lesson titles detected · maximum 100 per batch</p>
+            </div>
+          )}
+          <DialogFooter>
+            <Button variant="outline" onClick={() => setBulkLessonForm(null)}>Cancel</Button>
+            <Button onClick={handleBulkLessonSave} disabled={bulkSaving || !bulkLessonForm?.titles.trim()}>{bulkSaving ? 'Adding lessons…' : 'Add lessons'}</Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
       <Dialog open={!!lessonForm} onOpenChange={open => { if (!open) setLessonForm(null); }}>
         <DialogContent className="max-h-[90vh] max-w-2xl overflow-y-auto">
           <DialogHeader><DialogTitle>{lessonForm?.id ? 'Edit lesson' : 'Add lesson'}</DialogTitle></DialogHeader>
@@ -142,6 +228,34 @@ const AdminCourseContent: React.FC = () => {
               <div className="grid gap-4 sm:grid-cols-[1fr_150px]">
                 <div><Label>Lesson title *</Label><Input value={lessonForm.title || ''} onChange={e => setLessonForm({ ...lessonForm, title: e.target.value })} placeholder="e.g. Understanding acceleration" /></div>
                 <div><Label>Duration (minutes)</Label><Input type="number" min="0" max="1000" value={lessonForm.duration_minutes ?? ''} onChange={e => setLessonForm({ ...lessonForm, duration_minutes: e.target.value ? Number(e.target.value) : null })} /></div>
+              </div>
+              <div className="rounded-xl border border-border bg-subtle/40 p-3">
+                <div className="flex items-center gap-2 text-sm font-semibold"><Youtube className="h-4 w-4 text-red-600" /> Choose from EduWarn YouTube library</div>
+                <p className="mt-1 text-xs leading-5 text-muted-foreground">Select an imported channel video. Its link and thumbnail will be added automatically and the video will be attached to this lesson.</p>
+                {lessonForm.youtube_video_id && (
+                  <div className="mt-3 flex items-center justify-between gap-3 rounded-lg border border-border bg-card p-2">
+                    <span className="min-w-0 truncate text-xs font-medium">{youtubeVideos.find(video => video.video_id === lessonForm.youtube_video_id)?.title || 'Selected YouTube video'}</span>
+                    <Button type="button" size="sm" variant="ghost" onClick={() => setLessonForm({ ...lessonForm, youtube_video_id: '' })}><X className="mr-1 h-3.5 w-3.5" /> Clear</Button>
+                  </div>
+                )}
+                <Input className="mt-3 bg-background" value={youtubeSearch} onChange={e => setYoutubeSearch(e.target.value)} placeholder="Search channel videos by title…" />
+                <div className="mt-2 max-h-56 space-y-1 overflow-y-auto">
+                  {youtubeLoading ? <p className="p-3 text-xs text-muted-foreground">Loading channel videos…</p>
+                  : youtubeError ? <p className="p-3 text-xs text-muted-foreground">The YouTube library could not be loaded. You can still paste a video URL below.</p>
+                  : !youtubeVideos.length ? <div className="p-3 text-xs text-muted-foreground">No imported videos yet. <Link className="font-semibold text-primary underline" to="/admin/youtube">Open the YouTube library and sync your channel</Link>.</div>
+                  : !filteredYoutubeVideos.length ? <p className="p-3 text-xs text-muted-foreground">No videos match this search.</p>
+                  : filteredYoutubeVideos.map(video => (
+                    <button key={video.video_id} type="button" onClick={() => chooseYoutubeVideo(video)} className={'flex w-full items-center gap-3 rounded-lg p-2 text-left transition hover:bg-background ' + (lessonForm.youtube_video_id === video.video_id ? 'bg-background ring-1 ring-primary' : '')}>
+                      <img src={video.thumbnail_url || getYouTubeThumbnail(video.video_url) || ''} alt="" loading="lazy" className="h-12 w-20 shrink-0 rounded-md bg-muted object-cover" />
+                      <span className="min-w-0 flex-1">
+                        <span className="block line-clamp-2 text-xs font-medium">{video.title}</span>
+                        <span className="mt-1 block text-[10px] text-muted-foreground">{video.mapping_status === 'manual' || video.mapping_status === 'matched' ? 'Already mapped · can be reassigned' : 'Available to assign'}</span>
+                      </span>
+                      {lessonForm.youtube_video_id === video.video_id && <CheckCircle2Icon />}
+                    </button>
+                  ))}
+                </div>
+                {!youtubeSearch && youtubeVideos.length > 6 && <p className="mt-1 text-[10px] text-muted-foreground">Showing the 6 newest videos. Search to find another topic.</p>}
               </div>
               <div><Label>Video URL (YouTube, Vimeo or direct MP4)</Label><Input placeholder="https://youtube.com/watch?v=..." value={lessonForm.video_url || ''} onChange={e => updateLessonVideo(e.target.value)} /></div>
               <div className="grid gap-4 sm:grid-cols-[1fr_160px]">
@@ -156,7 +270,7 @@ const AdminCourseContent: React.FC = () => {
           )}
           <DialogFooter className="mt-2"><Button variant="outline" onClick={() => setLessonForm(null)}>Cancel</Button><Button disabled={!lessonForm?.title?.trim() || saveLesson.isPending} onClick={() => {
             if (!lessonForm) return;
-            saveLesson.mutate({ ...lessonForm, course_id: courseId, title: lessonForm.title!.trim(), module_id: lessonForm.module_id! }, { onSuccess: () => setLessonForm(null) });
+            saveLesson.mutate({ ...lessonForm, course_id: courseId, title: lessonForm.title!.trim(), module_id: lessonForm.module_id! }, { onSuccess: () => { setLessonForm(null); setYoutubeSearch(''); } });
           }}>Save lesson</Button></DialogFooter>
         </DialogContent>
       </Dialog>
