@@ -1,0 +1,216 @@
+import React, { useEffect, useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { BadgeCheck, Clock3, GraduationCap, ShieldCheck } from 'lucide-react';
+import Navbar from '@/components/Navbar';
+import Footer from '@/components/Footer';
+import SEO from '@/components/SEO';
+import ImageUploader from '@/components/ImageUploader';
+import InstructorBadge from '@/components/InstructorBadge';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
+import { useAuth } from '@/contexts/AuthContext';
+import { supabase } from '@/integrations/supabase/client';
+import { toast } from 'sonner';
+
+type InstructorProfileData = {
+  id: string;
+  user_id: string;
+  full_name: string;
+  professional_title: string | null;
+  headline: string | null;
+  bio: string;
+  avatar_url: string | null;
+  qualifications: string[];
+  subjects: string[];
+  specializations: string[];
+  experience_years: number | null;
+  teaching_languages: string[];
+  public_email: string | null;
+  public_phone: string | null;
+  website_url: string | null;
+  linkedin_url: string | null;
+  youtube_url: string | null;
+  status: 'pending' | 'approved' | 'rejected' | 'suspended';
+  admin_notes: string | null;
+};
+
+type FormState = Omit<InstructorProfileData, 'id' | 'user_id' | 'status' | 'admin_notes'>;
+
+const splitList = (value: string) => value.split(/[\n,]/).map(item => item.trim()).filter(Boolean);
+const joinList = (items: string[] | null | undefined) => (items || []).join(', ');
+
+const InstructorDashboard: React.FC = () => {
+  const { user, loading: authLoading } = useAuth();
+  const queryClient = useQueryClient();
+  const { data: profile, isLoading } = useQuery<InstructorProfileData | null>({
+    queryKey: ['my-instructor-profile', user?.id],
+    enabled: !!user,
+    queryFn: async () => {
+      const { data, error } = await (supabase as any).from('instructors')
+        .select('*').eq('user_id', user!.id).maybeSingle();
+      if (error) throw error;
+      return data as InstructorProfileData | null;
+    },
+  });
+
+  const initial = useMemo<FormState>(() => ({
+    full_name: user?.user_metadata?.full_name || user?.email?.split('@')[0] || '',
+    professional_title: '',
+    headline: '',
+    bio: '',
+    avatar_url: null,
+    qualifications: [],
+    subjects: [],
+    specializations: [],
+    experience_years: null,
+    teaching_languages: [],
+    public_email: '',
+    public_phone: '',
+    website_url: '',
+    linkedin_url: '',
+    youtube_url: '',
+  }), [user]);
+
+  const [form, setForm] = useState<FormState>(initial);
+  const [saving, setSaving] = useState(false);
+
+  useEffect(() => {
+    if (!profile) {
+      setForm(initial);
+      return;
+    }
+    const { id, user_id, status, admin_notes, ...editable } = profile;
+    setForm(editable);
+  }, [profile, initial]);
+
+  const setField = <K extends keyof FormState>(key: K, value: FormState[K]) => {
+    setForm(current => ({ ...current, [key]: value }));
+  };
+
+  const handleSubmit = async (event: React.FormEvent) => {
+    event.preventDefault();
+    if (!user) return;
+    if (form.full_name.trim().length < 2 || form.bio.trim().length < 50) {
+      toast.error('Enter your full name and a biography of at least 50 characters.');
+      return;
+    }
+    setSaving(true);
+    const payload = {
+      ...form,
+      full_name: form.full_name.trim(),
+      professional_title: form.professional_title || null,
+      headline: form.headline || null,
+      bio: form.bio.trim(),
+      experience_years: form.experience_years === null ? null : Number(form.experience_years),
+      qualifications: form.qualifications,
+      subjects: form.subjects,
+      specializations: form.specializations,
+      teaching_languages: form.teaching_languages,
+      public_email: form.public_email || null,
+      public_phone: form.public_phone || null,
+      website_url: form.website_url || null,
+      linkedin_url: form.linkedin_url || null,
+      youtube_url: form.youtube_url || null,
+      updated_at: new Date().toISOString(),
+    };
+    try {
+      const query = (supabase as any).from('instructors');
+      const response = profile
+        ? await query.update(payload).eq('id', profile.id).select('*').single()
+        : await query.insert({ ...payload, user_id: user.id, status: 'pending', is_featured: false }).select('*').single();
+      if (response.error) throw response.error;
+      toast.success(profile ? 'Instructor profile updated.' : 'Application submitted for review.');
+      await queryClient.invalidateQueries({ queryKey: ['my-instructor-profile', user.id] });
+      await queryClient.invalidateQueries({ queryKey: ['admin-instructor-applications'] });
+      if (!profile) setForm(current => current);
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : 'Could not save your instructor profile.');
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const status = profile?.status;
+  return (
+    <div className="flex min-h-screen flex-col bg-background">
+      <SEO title="Instructor workspace | EduWarn Nepal" description="Create and manage your EduWarn instructor profile." path="/instructor/dashboard" />
+      <Navbar />
+      <main className="container mx-auto w-full max-w-5xl flex-1 px-4 py-10 md:py-14">
+        <div className="mb-8">
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-secondary">Instructor workspace</p>
+          <h1 className="mt-2 text-3xl font-bold text-foreground">Your teaching profile</h1>
+          <p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground">Build a complete public profile. EduWarn reviews new instructor applications before the verified instructor badge and public profile are activated.</p>
+        </div>
+        {authLoading || isLoading ? <div className="rounded-2xl border border-border p-8 text-sm text-muted-foreground">Loading your account…</div>
+        : !user ? (
+          <div className="rounded-2xl border border-border bg-card p-8 text-center">
+            <GraduationCap className="mx-auto h-10 w-10 text-secondary" />
+            <h2 className="mt-4 text-xl font-semibold">Sign in to apply as an instructor</h2>
+            <p className="mt-2 text-sm text-muted-foreground">Instructor profiles are linked to an EduWarn account. Create an account or sign in before submitting your application.</p>
+            <div className="mt-6 flex justify-center gap-3"><Button asChild><Link to="/login?redirect=%2Finstructor%2Fdashboard">Login</Link></Button><Button asChild variant="outline"><Link to="/signup?redirect=%2Finstructor%2Fdashboard">Create account</Link></Button></div>
+          </div>
+        ) : (
+          <div className="space-y-6">
+            {profile && (
+              <div className="flex flex-col justify-between gap-4 rounded-2xl border border-border bg-card p-5 sm:flex-row sm:items-center">
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Application status</p>
+                  <div className="mt-2 flex items-center gap-2">
+                    {status === 'approved' ? <><ShieldCheck className="h-5 w-5 text-emerald-600" /><span className="font-semibold text-emerald-700">Approved instructor</span><InstructorBadge /></>
+                    : status === 'pending' ? <><Clock3 className="h-5 w-5 text-amber-600" /><span className="font-semibold">Awaiting review</span></>
+                    : <><BadgeCheck className="h-5 w-5 text-muted-foreground" /><span className="font-semibold">{status === 'rejected' ? 'Changes or further review required' : 'Instructor access suspended'}</span></>}
+                  </div>
+                  {profile.admin_notes && <p className="mt-2 text-sm text-muted-foreground">Admin note: {profile.admin_notes}</p>}
+                </div>
+                {status === 'approved' && <Button asChild variant="outline"><Link to={'/instructor/' + profile.id}>View public profile</Link></Button>}
+              </div>
+            )}
+            <form onSubmit={handleSubmit} className="space-y-7 rounded-2xl border border-border bg-card p-5 md:p-8">
+              <section>
+                <h2 className="text-lg font-semibold">Profile identity</h2>
+                <p className="mt-1 text-sm text-muted-foreground">These details help learners understand who will guide them.</p>
+                <div className="mt-5 grid gap-5 md:grid-cols-2">
+                  <label className="space-y-2 text-sm font-medium">Full name <Input value={form.full_name} onChange={e => setField('full_name', e.target.value)} required maxLength={120} /></label>
+                  <label className="space-y-2 text-sm font-medium">Professional title <Input value={form.professional_title || ''} onChange={e => setField('professional_title', e.target.value)} placeholder="e.g. Science Educator" /></label>
+                  <label className="space-y-2 text-sm font-medium md:col-span-2">Teaching headline <Input value={form.headline || ''} onChange={e => setField('headline', e.target.value)} placeholder="A concise line about your teaching approach" maxLength={180} /></label>
+                </div>
+                <div className="mt-5 space-y-2 text-sm font-medium"><span>Profile photo</span><ImageUploader type="tutor" currentImage={form.avatar_url} onImageUploaded={url => setField('avatar_url', url || null)} /></div>
+              </section>
+              <section className="border-t border-border pt-6">
+                <h2 className="text-lg font-semibold">Professional background</h2>
+                <div className="mt-5 grid gap-5 md:grid-cols-2">
+                  <label className="space-y-2 text-sm font-medium md:col-span-2">Biography <Textarea rows={6} value={form.bio} onChange={e => setField('bio', e.target.value)} placeholder="Explain your teaching experience, subject knowledge, approach and what learners can expect." required /></label>
+                  <label className="space-y-2 text-sm font-medium">Years of experience <Input type="number" min="0" max="70" value={form.experience_years ?? ''} onChange={e => setField('experience_years', e.target.value === '' ? null : Number(e.target.value))} /></label>
+                  <label className="space-y-2 text-sm font-medium">Qualifications <Textarea rows={3} value={joinList(form.qualifications)} onChange={e => setField('qualifications', splitList(e.target.value))} placeholder="One per line or comma-separated" /></label>
+                  <label className="space-y-2 text-sm font-medium">Subjects taught <Textarea rows={3} value={joinList(form.subjects)} onChange={e => setField('subjects', splitList(e.target.value))} placeholder="Science, Mathematics, Computer…" /></label>
+                  <label className="space-y-2 text-sm font-medium">Specialisations <Textarea rows={3} value={joinList(form.specializations)} onChange={e => setField('specializations', splitList(e.target.value))} placeholder="Physics, SEE preparation, conceptual teaching…" /></label>
+                  <label className="space-y-2 text-sm font-medium">Teaching languages <Input value={joinList(form.teaching_languages)} onChange={e => setField('teaching_languages', splitList(e.target.value))} placeholder="Nepali, English" /></label>
+                </div>
+              </section>
+              <section className="border-t border-border pt-6">
+                <h2 className="text-lg font-semibold">Public contact and links</h2>
+                <p className="mt-1 text-sm text-muted-foreground">Only provide contact details you are comfortable displaying publicly.</p>
+                <div className="mt-5 grid gap-5 md:grid-cols-2">
+                  <label className="space-y-2 text-sm font-medium">Public email <Input type="email" value={form.public_email || ''} onChange={e => setField('public_email', e.target.value)} /></label>
+                  <label className="space-y-2 text-sm font-medium">Public phone <Input value={form.public_phone || ''} onChange={e => setField('public_phone', e.target.value)} /></label>
+                  <label className="space-y-2 text-sm font-medium">Website <Input type="url" value={form.website_url || ''} onChange={e => setField('website_url', e.target.value)} /></label>
+                  <label className="space-y-2 text-sm font-medium">LinkedIn <Input type="url" value={form.linkedin_url || ''} onChange={e => setField('linkedin_url', e.target.value)} /></label>
+                  <label className="space-y-2 text-sm font-medium">YouTube <Input type="url" value={form.youtube_url || ''} onChange={e => setField('youtube_url', e.target.value)} /></label>
+                </div>
+              </section>
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-6">
+                <p className="max-w-xl text-xs leading-5 text-muted-foreground">Submitting this form does not automatically grant instructor status. An administrator reviews and approves each profile.</p>
+                <Button type="submit" disabled={saving}>{saving ? 'Saving…' : profile ? 'Save profile changes' : 'Submit instructor application'}</Button>
+              </div>
+            </form>
+          </div>
+        )}
+      </main>
+      <Footer />
+    </div>
+  );
+};
+
+export default InstructorDashboard;
