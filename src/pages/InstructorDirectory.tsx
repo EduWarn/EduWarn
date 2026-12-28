@@ -44,7 +44,10 @@ const InstructorDirectory: React.FC = () => {
           <div className="container mx-auto max-w-7xl px-4 sm:px-8">
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#7375D8]">Our educators</p>
             <h1 className="mt-4 max-w-3xl font-heading text-4xl font-extrabold tracking-[-.06em] text-[#171B2A] md:text-6xl">Learn with people who care about understanding.</h1>
-            <p className="mt-5 max-w-2xl text-base leading-7 text-[#697080]">Explore instructor backgrounds, teaching areas and experience before choosing a course.</p>
+            <div className="mt-5 flex flex-col gap-4 sm:flex-row sm:items-center">
+              <p className="max-w-2xl text-base leading-7 text-[#697080]">Explore instructor backgrounds, teaching areas and experience before choosing a course.</p>
+              <Link to="/instructor/dashboard" className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-full bg-[#171B2A] px-5 text-sm font-semibold text-white transition hover:bg-[#30364A]">Become an instructor</Link>
+            </div>
           </div>
         </section>
         <section className="container mx-auto max-w-7xl px-4 py-12 sm:px-8">
