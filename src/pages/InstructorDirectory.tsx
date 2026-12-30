@@ -75,8 +75,8 @@ const InstructorDirectory: React.FC = () => {
                   <div className="flex items-center gap-4 p-5">
                     {instructor.avatar_url ? <img src={instructor.avatar_url} alt={instructor.full_name} loading="lazy" className="h-20 w-20 shrink-0 rounded-2xl object-cover" /> : <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl bg-[#F0EFFA] text-[#7375D8]"><GraduationCap className="h-8 w-8" /></div>}
                     <div className="min-w-0">
-                      <h2 className="truncate text-lg font-semibold text-[#171B2A] group-hover:underline">{instructor.full_name}</h2>
-                      <p className="mt-1 line-clamp-2 text-sm text-muted-foreground">{instructor.professional_title || 'EduWarn Instructor'}</p>
+                      <h2 className="ew-reveal-tooltip truncate text-lg font-semibold text-[#171B2A] group-hover:underline" data-reveal={instructor.full_name} title={instructor.full_name}>{instructor.full_name}</h2>
+                      <p className="ew-reveal-tooltip mt-1 line-clamp-2 text-sm text-muted-foreground" data-reveal={instructor.professional_title || 'EduWarn Instructor'} title={instructor.professional_title || 'EduWarn Instructor'}>{instructor.professional_title || 'EduWarn Instructor'}</p>
                       <div className="mt-2"><InstructorBadge /></div>
                     </div>
                   </div>
