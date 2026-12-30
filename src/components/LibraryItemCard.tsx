@@ -1,5 +1,5 @@
 import React from 'react';
-import { FileText, ExternalLink } from 'lucide-react';
+import { FileText, Download } from 'lucide-react';
 import type { LibraryItem } from '@/lib/library';
 
 const LibraryItemCard: React.FC<{ item: LibraryItem }> = ({ item }) => {
@@ -28,7 +28,7 @@ const LibraryItemCard: React.FC<{ item: LibraryItem }> = ({ item }) => {
         <h3 className="ew-reveal-tooltip text-lg font-semibold leading-snug text-foreground group-hover:text-secondary" data-reveal={item.title} title={item.title}>{item.title}</h3>
         {item.summary && <p className="ew-reveal-tooltip mt-2 line-clamp-3 text-sm leading-6 text-muted-foreground" data-reveal={item.summary} title={item.summary}>{item.summary}</p>}
         <div className="mt-auto flex items-center justify-between pt-5 text-sm font-semibold text-secondary">
-          <span>Open resource</span><ExternalLink className="h-4 w-4" aria-hidden="true"/>
+          <span>Download resource</span><Download className="h-4 w-4" aria-hidden="true"/>
         </div>
       </div>
     </>
@@ -36,7 +36,7 @@ const LibraryItemCard: React.FC<{ item: LibraryItem }> = ({ item }) => {
 
   const className = "group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card transition-colors hover:border-secondary/50";
 
-  return <a href={item.href} target="_blank" rel="noreferrer" className={className}>{content}</a>;
+  return <a href={item.href} target="_blank" rel="noreferrer" download className={className} aria-label={"Download " + item.title}>{content}</a>;
 };
 
 export default LibraryItemCard;
