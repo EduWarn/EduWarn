@@ -100,7 +100,7 @@ const CourseDetail: React.FC = () => {
             {course.subject && <><span className="text-[#B8B4AA]">/</span><span>{course.subject}</span></>}
             {course.level && <><span className="text-[#B8B4AA]">/</span><span>{course.level}</span></>}
           </div>
-          <h1 className="mt-2 max-w-4xl font-heading text-3xl font-extrabold leading-[1.04] tracking-[-.055em] text-[#171B2A] md:text-5xl">{course.title}</h1>
+          <h1 title={course.title} className="mt-2 max-w-4xl font-heading text-3xl font-extrabold leading-[1.04] tracking-[-.055em] text-[#171B2A] md:text-5xl">{course.title}</h1>
           <p className="mt-3 max-w-3xl text-sm leading-6 text-[#697080] md:text-base">{description}</p>
           <div className="mt-5 flex flex-wrap gap-2 text-xs">
             {course.duration_label && <span className="inline-flex items-center gap-1.5 rounded-full border border-[#DDD9D0] bg-white px-3 py-1.5 text-[#626A79]"><Clock3 className="h-3.5 w-3.5"/>{course.duration_label}</span>}

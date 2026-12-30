@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { ArrowUpRight } from 'lucide-react';
 
 const HeroArtwork: React.FC = () => (
   <figure className="relative mx-auto w-full max-w-[620px]" aria-labelledby="hero-art-caption">
@@ -43,16 +44,31 @@ const HeroArtwork: React.FC = () => (
 );
 
 const Hero: React.FC = () => (
-  <section className="relative overflow-hidden bg-[#F5F4F0] text-[#171B2A]">
+  <section className="relative isolate overflow-hidden bg-[#F5F4F0] text-[#171B2A]">
     <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-36 h-[430px] w-[430px] rounded-full border border-[#7375D8]/10"/>
     <div aria-hidden="true" className="pointer-events-none absolute -left-36 bottom-[-250px] h-[430px] w-[430px] rounded-full border border-[#8DCBC0]/30"/>
     <div className="container relative mx-auto grid max-w-7xl items-center gap-8 px-5 pb-12 pt-8 sm:px-8 md:pb-16 md:pt-12 lg:min-h-[690px] lg:grid-cols-[1.08fr_.92fr] lg:gap-10 lg:py-12">
-      <div className="order-2 relative lg:order-1"><HeroArtwork/></div>
+      <div className="order-2 relative lg:order-1">
+        <div className="relative">
+          <HeroArtwork/>
+          <div className="absolute -left-1 top-[15%] hidden rounded-2xl border border-white/80 bg-white/90 px-4 py-3 shadow-[0_12px_36px_rgba(23,27,42,.10)] backdrop-blur sm:block lg:-left-5">
+            <p className="text-[9px] font-bold uppercase tracking-[.16em] text-[#7375D8]">Start with why</p>
+            <p className="mt-1 text-xs font-semibold text-[#252A3D]">Curiosity → clarity</p>
+          </div>
+          <div className="absolute -bottom-1 right-0 hidden rounded-full border border-[#DCD9D1] bg-[#F5F4F0] px-4 py-2 text-[10px] font-bold uppercase tracking-[.14em] text-[#596071] shadow-sm sm:block">
+            Knowledge in action
+          </div>
+        </div>
+      </div>
       <div className="order-1 relative z-10 mx-auto w-full max-w-[590px] lg:order-2 lg:mx-0">
         <p className="mb-6 flex items-center gap-3 text-[11px] font-bold uppercase tracking-[.2em] text-[#7375D8]"><span className="h-[2px] w-8 bg-[#7375D8]"/> LEARN <span className="text-[#B4B6C2]">/</span> GROW <span className="text-[#B4B6C2]">/</span> DECIDE</p>
         <h1 className="font-heading text-[clamp(3.25rem,6.3vw,6.25rem)] font-extrabold leading-[.94] tracking-[-.075em] text-[#171B2A]">Understanding<br/><span className="text-[#7375D8]">changes</span><br/>everything.</h1>
-        <p className="mt-7 max-w-[430px] text-base leading-7 text-[#666B79] md:text-lg md:leading-8">Discover ideas, understand how the world works, and turn what you learn into what you can do.</p>
-        <Link to="/courses" className="mt-8 inline-flex min-h-14 items-center justify-center gap-3 rounded-xl bg-[#171B2A] px-8 text-sm font-bold text-white shadow-[0_9px_0_rgba(23,27,42,.12)] transition hover:-translate-y-0.5 hover:bg-[#292E43] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#7375D8]">Learn</Link>
+        <p className="mt-7 max-w-[430px] text-base leading-7 text-[#596071] md:text-lg md:leading-8">Discover ideas, understand how the world works, and turn what you learn into what you can do.</p>
+        <div className="mt-8 flex flex-wrap items-center gap-3">
+          <Link to="/courses" className="inline-flex min-h-14 items-center justify-center gap-3 rounded-xl bg-[#171B2A] px-7 text-sm font-bold text-white shadow-[0_9px_0_rgba(23,27,42,.12)] transition hover:-translate-y-0.5 hover:bg-[#292E43] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#7375D8]">Explore courses <ArrowUpRight className="h-4 w-4"/></Link>
+          <Link to="/library" className="inline-flex min-h-14 items-center justify-center rounded-xl border border-[#D5D2C9] px-6 text-sm font-bold text-[#30364A] transition hover:border-[#7375D8] hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#7375D8]">Browse resources</Link>
+        </div>
+        <p className="mt-5 text-[11px] font-medium tracking-wide text-[#7A7F89]">Learn the reason. Understand the method. Apply the knowledge.</p>
       </div>
     </div>
   </section>
