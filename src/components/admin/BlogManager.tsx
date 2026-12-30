@@ -26,7 +26,7 @@ const initialFormState: BlogFormData = {
 
 const BlogManager = () => {
   const { user } = useAuth();
-  const { blogs, isLoading, createBlog, updateBlog, deleteBlog } = useAdminBlogs();
+  const { blogs, isLoading, isCreating, isUpdating, createBlog, updateBlog, deleteBlog } = useAdminBlogs();
   const [editingBlog, setEditingBlog] = useState<BlogPost | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
   const [formData, setFormData] = useState<BlogFormData>(initialFormState);
@@ -191,9 +191,9 @@ const BlogManager = () => {
             </div>
 
             <div className="flex space-x-2 pt-4">
-              <Button type="submit" disabled={isLoading}>
-                {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-                {editingBlog ? 'Update Post' : 'Create Post'}
+              <Button type="submit" disabled={isCreating || isUpdating}>
+                {(isCreating || isUpdating) && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                {isCreating ? 'Publishing…' : isUpdating ? 'Saving…' : editingBlog ? 'Update Post' : formData.published ? 'Publish Article' : 'Save Draft'}
               </Button>
               {editingBlog && (
                 <Button type="button" variant="outline" onClick={resetForm}>Cancel</Button>
