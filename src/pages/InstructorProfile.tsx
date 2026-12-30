@@ -86,36 +86,43 @@ const InstructorProfile: React.FC = () => {
         : !instructor ? <div className="rounded-xl border border-border p-8 text-center"><h1 className="text-xl font-semibold">Instructor not found</h1><p className="mt-2 text-sm text-muted-foreground">This profile may not be public or may have been removed.</p><Button asChild className="mt-5"><Link to="/instructors">Browse instructors</Link></Button></div>
         : (
           <div className="space-y-6">
-            <section className="grid gap-7 rounded-3xl border border-border bg-card p-6 md:grid-cols-[240px_1fr] md:p-9">
-              <div className="mx-auto w-full max-w-[240px]">
-                {instructor.avatar_url ? <img src={instructor.avatar_url} alt={instructor.full_name} className="aspect-square w-full rounded-2xl object-cover" /> : <div className="flex aspect-square items-center justify-center rounded-2xl bg-subtle text-secondary"><GraduationCap className="h-16 w-16" /></div>}
-              </div>
-              <div className="flex flex-col justify-center">
-                <InstructorBadge />
-                <h1 className="mt-4 text-3xl font-bold tracking-tight text-foreground md:text-4xl">{instructor.full_name}</h1>
-                <p className="mt-2 text-lg font-medium text-secondary">{instructor.professional_title || 'EduWarn Instructor'}</p>
-                {instructor.headline && <p className="mt-4 max-w-3xl text-base leading-7 text-foreground">{instructor.headline}</p>}
-                <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted-foreground">
-                  {instructor.experience_years !== null && <span className="inline-flex items-center gap-2"><BriefcaseBusiness className="h-4 w-4" /> {instructor.experience_years} years of experience</span>}
-                  {instructor.teaching_languages?.length > 0 && <span className="inline-flex items-center gap-2"><Globe className="h-4 w-4" /> {instructor.teaching_languages.join(', ')}</span>}
+            <section className="relative isolate overflow-hidden rounded-[2rem] bg-[#171B2A] text-white shadow-[0_24px_70px_rgba(23,27,42,.14)]">
+              <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-28 h-80 w-80 rounded-full border-[48px] border-[#7375D8]/20"/>
+              <div aria-hidden="true" className="pointer-events-none absolute -bottom-40 left-[30%] h-72 w-72 rounded-full border border-[#8DCBC0]/20"/>
+              <div className="relative grid gap-8 p-6 sm:p-8 md:grid-cols-[280px_1fr] md:items-center md:gap-10 md:p-10">
+                <div className="mx-auto w-full max-w-[280px]">
+                  <div className="overflow-hidden rounded-[1.6rem] border border-white/15 bg-white/10 p-2 shadow-2xl">
+                    {instructor.avatar_url ? <img src={instructor.avatar_url} alt={instructor.full_name} className="aspect-[4/5] w-full rounded-[1.1rem] object-cover" /> : <div className="flex aspect-[4/5] items-center justify-center rounded-[1.1rem] bg-white/10 text-[#8DCBC0]"><GraduationCap className="h-20 w-20" /></div>}
+                  </div>
+                  <p className="mt-3 text-center text-[10px] font-bold uppercase tracking-[.2em] text-white/55">Verified EduWarn educator</p>
                 </div>
-                <div className="mt-6 flex flex-wrap gap-3">
-                  {instructor.public_email && <a href={'mailto:' + instructor.public_email} className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-primary px-4 text-sm font-semibold text-white"><Mail className="h-4 w-4" /> Contact instructor</a>}
-                  {instructor.public_phone && <a href={'tel:' + instructor.public_phone} className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-border px-4 text-sm font-semibold text-foreground">Call instructor</a>}
-                  {instructor.website_url && <a href={instructor.website_url} target="_blank" rel="noreferrer" className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-border px-4 text-sm font-semibold text-foreground">Website</a>}
-                  {instructor.linkedin_url && <a href={instructor.linkedin_url} target="_blank" rel="noreferrer" className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-border px-4 text-sm font-semibold text-foreground">LinkedIn</a>}
-                  {instructor.youtube_url && <a href={instructor.youtube_url} target="_blank" rel="noreferrer" className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-border px-4 text-sm font-semibold text-foreground"><Youtube className="h-4 w-4" /> YouTube</a>}
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-center gap-3"><InstructorBadge /><span className="text-[10px] font-bold uppercase tracking-[.2em] text-[#8DCBC0]">Teaching profile</span></div>
+                  <h1 className="mt-5 break-words font-heading text-4xl font-extrabold leading-[.98] tracking-[-.06em] text-white md:text-6xl">{instructor.full_name}</h1>
+                  <p className="mt-3 text-lg font-semibold text-[#C9C8F2]">{instructor.professional_title || 'EduWarn Instructor'}</p>
+                  {instructor.headline && <p className="mt-5 max-w-2xl text-base leading-7 text-white/80">{instructor.headline}</p>}
+                  <div className="mt-6 flex flex-wrap gap-2">
+                    {instructor.experience_years !== null && <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-2 text-xs text-white/80"><BriefcaseBusiness className="h-4 w-4 text-[#8DCBC0]" /> {instructor.experience_years} years experience</span>}
+                    {instructor.teaching_languages?.length > 0 && <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-2 text-xs text-white/80"><Globe className="h-4 w-4 text-[#8DCBC0]" /> {instructor.teaching_languages.join(', ')}</span>}
+                  </div>
+                  <div className="mt-7 flex flex-wrap gap-3">
+                    {instructor.public_email && <a href={'mailto:' + instructor.public_email} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#8DCBC0] px-4 text-sm font-bold text-[#171B2A] transition hover:bg-[#A8DCCF]"><Mail className="h-4 w-4" /> Contact instructor</a>}
+                    {instructor.public_phone && <a href={'tel:' + instructor.public_phone} className="inline-flex min-h-11 items-center rounded-xl border border-white/20 px-4 text-sm font-semibold text-white transition hover:bg-white/10">Call</a>}
+                    {instructor.website_url && <a href={instructor.website_url} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center rounded-xl border border-white/20 px-4 text-sm font-semibold text-white transition hover:bg-white/10">Website</a>}
+                    {instructor.linkedin_url && <a href={instructor.linkedin_url} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center rounded-xl border border-white/20 px-4 text-sm font-semibold text-white transition hover:bg-white/10">LinkedIn</a>}
+                    {instructor.youtube_url && <a href={instructor.youtube_url} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-white/20 px-4 text-sm font-semibold text-white transition hover:bg-white/10"><Youtube className="h-4 w-4" /> YouTube</a>}
+                  </div>
                 </div>
               </div>
             </section>
             {teaching.length > 0 && <section className="rounded-2xl border border-[#DCE7E2] bg-[#F1F7F4] p-6"><div className="flex flex-wrap items-end justify-between gap-3"><div><p className="text-[10px] font-bold uppercase tracking-[.18em] text-[#397C70]">Teaching at EduWarn</p><h2 className="mt-2 text-xl font-bold text-[#171B2A]">Courses and learning paths</h2></div><span className="text-xs text-[#66736F]">{teaching.length} assigned course{teaching.length===1?'':'s'}</span></div><div className="mt-4 grid gap-3 sm:grid-cols-2">{teaching.map(course=><Link key={course.id} to={'/course/'+course.id} className="rounded-xl border border-[#DCE7E2] bg-white p-4 transition-colors hover:border-[#397C70]"><p className="font-semibold text-[#171B2A]">{course.title}</p><p className="mt-1 text-xs text-[#66736F]">{course.subject || 'EduWarn course'}</p><span className="mt-3 inline-block text-xs font-bold text-[#397C70]">Explore course →</span></Link>)}</div></section>}
             <section className="grid gap-6 md:grid-cols-[1.2fr_.8fr]">
-              <article className="rounded-2xl border border-border bg-card p-6">
+              <article className="rounded-2xl border border-[#E2DFD7] bg-white p-6 shadow-[0_12px_36px_rgba(23,27,42,.05)] md:p-8">
                 <h2 className="text-xl font-semibold text-foreground">About the instructor</h2>
                 <p className="mt-4 whitespace-pre-wrap text-sm leading-7 text-muted-foreground">{instructor.bio || 'No biography has been added yet.'}</p>
               </article>
               <div className="space-y-6">
-                <section className="rounded-2xl border border-border bg-card p-6">
+                <section className="rounded-2xl border border-[#E2DFD7] bg-white p-6 shadow-[0_12px_36px_rgba(23,27,42,.05)]">
                   <h2 className="flex items-center gap-2 text-lg font-semibold"><GraduationCap className="h-5 w-5 text-secondary" /> Qualifications</h2>
                   {instructor.qualifications?.length ? <ul className="mt-4 space-y-2 text-sm text-muted-foreground">{instructor.qualifications.map(item => <li key={item}>{item}</li>)}</ul> : <p className="mt-3 text-sm text-muted-foreground">Not listed.</p>}
                 </section>

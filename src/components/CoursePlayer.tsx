@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import React, { useEffect, useMemo, useState } from 'react';
 import DOMPurify from 'dompurify';
 import { useQuery } from '@tanstack/react-query';
@@ -341,10 +342,10 @@ const CoursePlayer: React.FC<{ courseId: string; courseImageUrl?: string | null 
           <div className="flex flex-wrap items-center gap-2 border-t border-white/10 px-3 py-2.5 sm:px-4">
             <span className="mr-1 text-[10px] font-semibold uppercase tracking-wider text-white/55">Lesson instructor</span>
             {lessonInstructors.filter(item=>item.instructors).map(item=>(
-              <a key={item.instructor_id} href={'/instructor/' + item.instructors!.id} className="inline-flex items-center gap-2 rounded-full bg-white/10 py-1 pl-1 pr-3 text-xs text-white transition hover:bg-white/20">
+              <Link key={item.instructor_id} to={'/instructor/' + item.instructors!.id} className="inline-flex items-center gap-2 rounded-full bg-white/10 py-1 pl-1 pr-3 text-xs text-white transition hover:bg-white/20">
                 {item.instructors!.avatar_url ? <img src={item.instructors!.avatar_url} alt="" className="h-6 w-6 rounded-full object-cover"/> : <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white/15"><BookOpen className="h-3 w-3"/></span>}
                 <span>{item.instructors!.full_name}</span>
-              </a>
+              </Link>
             ))}
           </div>
         )}

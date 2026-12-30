@@ -168,8 +168,9 @@ const InstructorDashboard: React.FC = () => {
     };
     try {
       const query = (supabase as any).from('instructors');
-      const response = await query.update(payload).eq('id', profile.id).eq('user_id', user.id);
+      const response = await query.update(payload).eq('id', profile.id).eq('user_id', user.id).select('id').maybeSingle();
       if (response.error) throw response.error;
+      if (!response.data?.id) throw new Error('No instructor profile was updated. Sign in with the account assigned to this instructor profile, then try again.');
       toast.success('Instructor profile updated.');
       await queryClient.invalidateQueries({ queryKey: ['my-instructor-profile', user.id] });
       await queryClient.invalidateQueries({ queryKey: ['admin-instructor-applications'] });
