@@ -214,11 +214,11 @@ const Courses: React.FC = () => {
                       </div>
 
                       <div className="p-5 flex flex-col flex-grow">
-                        <h3 className="text-lg font-semibold text-primary mb-2 group-hover:underline">
+                        <h3 className="ew-reveal-tooltip text-lg font-semibold text-primary mb-2 group-hover:underline" data-reveal={course.title || "Course"} title={course.title || "Course"}>
                           {course.title}
                         </h3>
 
-                        <p className="text-muted-foreground text-sm mb-4 line-clamp-2">{course.description}</p>
+                        <p className="ew-reveal-tooltip text-muted-foreground text-sm mb-4 line-clamp-2" data-reveal={course.description || ""} title={course.description || ""}>{course.description}</p>
 
                         {course.instructors && course.instructors.length > 0 && (
                           <div className="mb-4 flex items-center gap-2.5">
@@ -230,7 +230,7 @@ const Courses: React.FC = () => {
                               ))}
                             </div>
                             <div className="min-w-0">
-                              <p className="text-xs font-semibold text-foreground">{course.instructors.map(person => person.full_name).join(', ')}</p>
+                              <p className="ew-reveal-tooltip text-xs font-semibold text-foreground" data-reveal={course.instructors.map(person => person.full_name).join(', ')} title={course.instructors.map(person => person.full_name).join(', ')}>{course.instructors.map(person => person.full_name).join(', ')}</p>
                               <p className="text-[11px] text-muted-foreground">Verified course instructors</p>
                             </div>
                           </div>
