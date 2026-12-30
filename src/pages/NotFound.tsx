@@ -14,7 +14,7 @@ const NotFound = () => {
 
   return (
     <div className="flex min-h-screen flex-col bg-[#F5F4F0] text-[#171B2A]">
-      <SEO title="Page not found | EduWarn Nepal" description="The page you requested could not be found. Continue exploring EduWarn courses, resources and articles." noindex />
+      <SEO title="Page not found | EduWarn Nepal" description="The page you requested could not be found. Continue exploring EduWarn courses, resources and articles." path="/404" noindex />
       <Navbar />
       <main className="relative isolate flex flex-1 items-center overflow-hidden px-5 py-20">
         <div aria-hidden="true" className="pointer-events-none absolute -right-32 top-1/2 h-[34rem] w-[34rem] -translate-y-1/2 rounded-full border-[5rem] border-[#7375D8]/10"/>
