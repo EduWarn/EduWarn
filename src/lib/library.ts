@@ -35,7 +35,12 @@ export async function fetchLibraryItems(): Promise<LibraryItem[]> {
     .order('featured', { ascending: false })
     .order('created_at', { ascending: false });
   if (error) throw error;
-  return (data ?? []).map((item: any) => ({
+  return (data ?? []).map((item: any) => {
+    const fileUrl = new URL(String(item.file_url ?? ''));
+    if (fileUrl.pathname.includes('/storage/v1/object/public/resources/')) {
+      fileUrl.searchParams.set('download', String(item.title ?? 'resource'));
+    }
+    return ({
     id: String(item.id),
     title: String(item.title),
     summary: String(item.summary ?? ''),
@@ -45,11 +50,12 @@ export async function fetchLibraryItems(): Promise<LibraryItem[]> {
     gradeLevel: String(item.grade_level ?? ''),
     imageUrl: typeof item.thumbnail_url === 'string' ? item.thumbnail_url : null,
     publishedAt: typeof item.created_at === 'string' ? item.created_at : null,
-    href: String(item.file_url ?? ''),
+    href: fileUrl.toString(),
     tags: Array.isArray(item.tags) ? item.tags.map(String) : [],
     featured: Boolean(item.featured),
     external: true,
-  })).filter((item: LibraryItem) => item.href.startsWith('https://') || item.href.startsWith('http://'));
+  });
+  }).filter((item: LibraryItem) => item.href.startsWith('https://') || item.href.startsWith('http://'));
 }
 
 export function searchLibrary(items: LibraryItem[], query: string): LibraryItem[] {
