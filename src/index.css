@@ -78,3 +78,44 @@
 .ew-float-slow { animation: ew-float 9s ease-in-out -2s infinite; }
 .ew-orbit { animation: ew-orbit 28s linear infinite; }
 @media (prefers-reduced-motion: reduce) { .ew-float,.ew-float-slow,.ew-orbit { animation:none !important; } }
+
+
+/* Full-text reveal for important clipped labels. Works with pointer and keyboard focus. */
+.ew-reveal-tooltip {
+  position: relative;
+  min-width: 0;
+}
+.ew-reveal-tooltip[data-reveal]::after {
+  content: attr(data-reveal);
+  position: absolute;
+  z-index: 80;
+  left: 0;
+  top: calc(100% + .45rem);
+  width: max-content;
+  max-width: min(22rem, 78vw);
+  padding: .55rem .7rem;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: .65rem;
+  background: #171B2A;
+  color: #fff;
+  box-shadow: 0 12px 30px rgba(23,27,42,.22);
+  font-size: .75rem;
+  font-weight: 500;
+  line-height: 1.45;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-3px);
+  transition: opacity .14s ease, transform .14s ease, visibility .14s ease;
+}
+.ew-reveal-tooltip:hover::after,
+.ew-reveal-tooltip:focus-visible::after {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ew-reveal-tooltip[data-reveal]::after { transition: none; }
+}
