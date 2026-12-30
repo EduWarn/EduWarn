@@ -23,10 +23,10 @@ const LibraryItemCard: React.FC<{ item: LibraryItem }> = ({ item }) => {
       <div className="flex flex-1 flex-col p-5">
         <div className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-secondary">
           <span>{item.type}</span>
-          {item.subject && <><span aria-hidden="true">·</span><span className="truncate">{item.subject}</span></>}{item.gradeLevel && <><span aria-hidden="true">·</span><span>{item.gradeLevel}</span></>}
+          {item.subject && <><span aria-hidden="true">·</span><span className="ew-reveal-tooltip truncate" data-reveal={item.subject} title={item.subject}>{item.subject}</span></>}{item.gradeLevel && <><span aria-hidden="true">·</span><span>{item.gradeLevel}</span></>}
         </div>
-        <h3 className="text-lg font-semibold leading-snug text-foreground group-hover:text-secondary">{item.title}</h3>
-        {item.summary && <p className="mt-2 line-clamp-3 text-sm leading-6 text-muted-foreground">{item.summary}</p>}
+        <h3 className="ew-reveal-tooltip text-lg font-semibold leading-snug text-foreground group-hover:text-secondary" data-reveal={item.title} title={item.title}>{item.title}</h3>
+        {item.summary && <p className="ew-reveal-tooltip mt-2 line-clamp-3 text-sm leading-6 text-muted-foreground" data-reveal={item.summary} title={item.summary}>{item.summary}</p>}
         <div className="mt-auto flex items-center justify-between pt-5 text-sm font-semibold text-secondary">
           <span>Open resource</span><ExternalLink className="h-4 w-4" aria-hidden="true"/>
         </div>
