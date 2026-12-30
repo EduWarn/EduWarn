@@ -70,12 +70,14 @@ const App: React.FC = () => (
                 <Routes>
                   <Route path="/" element={<Index />} />
                   <Route path="/library" element={<Library />} />
+                  <Route path="/resources" element={<Navigate to="/library" replace />} />
                   <Route path="/explore" element={<Navigate to="/courses" replace />} />
                   <Route path="/search" element={<Navigate to="/library" replace />} />
                   <Route path="/about" element={<About />} />
                   <Route path="/blog" element={<Blog />} />
                   <Route path="/articles" element={<Blog />} />
                   <Route path="/articles/:slug" element={<BlogPost />} />
+                  <Route path="/article/:slug" element={<BlogPost />} />
                   <Route path="/blog/:slug" element={<BlogPost />} />
                   <Route path="/career" element={<Career />} />
                   <Route path="/profile" element={<Profile />} />
@@ -83,6 +85,7 @@ const App: React.FC = () => (
                   <Route path="/programs" element={<Programs />} />
                   <Route path="/course/:courseId" element={<CourseDetail />} />
                   <Route path="/instructors" element={<InstructorDirectory />} />
+                  <Route path="/instructors/:instructorId" element={<InstructorProfile />} />
                   <Route path="/instructor/dashboard" element={<InstructorDashboard />} />
                   <Route path="/instructor/apply" element={<Navigate to="/profile" replace />} />
                   <Route path="/instructor/:instructorId" element={<InstructorProfile />} />
