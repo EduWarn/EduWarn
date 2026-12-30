@@ -191,7 +191,7 @@ const CoursePlayer: React.FC<{ courseId: string; courseImageUrl?: string | null 
   const curriculumList = (
     <div className="space-y-2">
       {modules.map((module, moduleIndex) => (
-        <details key={module.id} open={moduleIndex === 0} className="group overflow-hidden rounded-xl border border-border bg-card">
+        <details key={module.id} open={moduleIndex === 0} className="group rounded-xl border border-border bg-card">
           <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-3 py-3 hover:bg-subtle [&::-webkit-details-marker]:hidden">
             <span className="flex min-w-0 items-center gap-2.5">
               <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#F0EFFA] text-[11px] font-bold text-[#7375D8]">{String(moduleIndex + 1).padStart(2, '0')}</span>
@@ -411,7 +411,7 @@ const CoursePlayer: React.FC<{ courseId: string; courseImageUrl?: string | null 
       </section>
 
       <aside className="hidden min-w-0 lg:block">
-        <div className="sticky top-24 overflow-hidden rounded-2xl border border-[#E2DFD7] bg-white p-3 shadow-[0_12px_36px_rgba(23,27,42,.06)]">
+        <div className="sticky top-24 rounded-2xl border border-[#E2DFD7] bg-white p-3 shadow-[0_12px_36px_rgba(23,27,42,.06)]">
           <div className="flex items-center justify-between gap-2 px-2 py-3">
             <div className="flex min-w-0 items-center gap-2.5">
               <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#EAE9F7] text-[#7375D8]"><BookOpen className="h-5 w-5" /></span>
