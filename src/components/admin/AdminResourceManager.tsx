@@ -20,6 +20,7 @@ const AdminResourceManager: React.FC = () => {
   const [editing,setEditing] = useState<string|null>(null);
   const [loading,setLoading] = useState(true);
   const [saving,setSaving] = useState(false);
+  const [uploading,setUploading] = useState(false);
   const [filter,setFilter] = useState('all');
 
   const load = async () => {
@@ -32,6 +33,24 @@ const AdminResourceManager: React.FC = () => {
   useEffect(()=>{ void load(); },[]);
 
   const set = (key: keyof Draft,value: string|boolean|string[]) => setDraft(current=>({...current,[key]:value}));
+  const uploadResourceFile = async (file: File) => {
+    if (!user) { toast.error('Sign in with an administrator account to upload resources.'); return; }
+    const allowed = ['application/pdf','image/jpeg','image/png','image/webp','image/gif','application/msword','application/vnd.openxmlformats-officedocument.wordprocessingml.document','application/vnd.ms-powerpoint','application/vnd.openxmlformats-officedocument.presentationml.presentation','application/vnd.ms-excel','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet','text/plain'];
+    if (!allowed.includes(file.type)) { toast.error('Use a PDF, image, Word, PowerPoint, Excel or text file.'); return; }
+    if (file.size > 50 * 1024 * 1024) { toast.error('The file must be 50 MB or smaller.'); return; }
+    setUploading(true);
+    try {
+      const safeName = file.name.normalize('NFKD').replace(/[^a-zA-Z0-9._-]+/g,'-').replace(/^-+|-+$/g,'');
+      const path = 'published/' + user.id + '/' + crypto.randomUUID() + '-' + (safeName || 'resource');
+      const { error } = await supabase.storage.from('resources').upload(path,file,{cacheControl:'3600',upsert:false,contentType:file.type});
+      if (error) throw error;
+      const { data } = supabase.storage.from('resources').getPublicUrl(path);
+      setDraft(current=>({...current,file_url:data.publicUrl}));
+      toast.success('File uploaded. Save the resource to publish or keep it as a draft.');
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : 'File upload failed.');
+    } finally { setUploading(false); }
+  };
   const edit = (item:Resource) => {
     setEditing(item.id);
     setDraft({title:item.title,slug:item.slug,summary:item.summary,resource_type:item.resource_type,subject:item.subject,grade_level:item.grade_level,file_url:item.file_url,thumbnail_url:item.thumbnail_url||'',tags:item.tags||[],published:item.published,featured:item.featured});
@@ -71,12 +90,18 @@ const AdminResourceManager: React.FC = () => {
           <label className="space-y-1.5 text-sm font-medium">Subject<Input value={draft.subject} onChange={e=>set('subject',e.target.value)} placeholder="Science, Mathematics…"/></label>
           <label className="space-y-1.5 text-sm font-medium">Grade / level<Input value={draft.grade_level} onChange={e=>set('grade_level',e.target.value)} placeholder="Grade 10 / SEE / B.Ed."/></label>
           <label className="space-y-1.5 text-sm font-medium">File or external resource URL<Input type="url" value={draft.file_url} onChange={e=>set('file_url',e.target.value)} required placeholder="https://…"/></label>
+          <div className="space-y-2 rounded-xl border border-dashed border-border bg-subtle/40 p-4 md:col-span-2">
+            <label className="block text-sm font-semibold">Or upload a file directly</label>
+            <input type="file" accept=".pdf,.jpg,.jpeg,.png,.webp,.gif,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.txt" disabled={uploading} onChange={e=>{const file=e.target.files?.[0];if(file)void uploadResourceFile(file);e.currentTarget.value='';}} className="block w-full text-sm file:mr-3 file:rounded-lg file:border-0 file:bg-[#171B2A] file:px-4 file:py-2 file:text-xs file:font-semibold file:text-white"/>
+            <p className="text-xs text-muted-foreground">{uploading?'Uploading file…':'PDF, images, Word, PowerPoint, Excel or text · maximum 50 MB. Uploaded files are stored in EduWarn and can be downloaded publicly after publication.'}</p>
+            {draft.file_url&&<a href={draft.file_url} target="_blank" rel="noreferrer" className="block break-all text-xs font-semibold text-secondary underline">Current file attached — preview</a>}
+          </div>
           <label className="space-y-1.5 text-sm font-medium md:col-span-2">Thumbnail URL (optional)<Input type="url" value={draft.thumbnail_url||''} onChange={e=>set('thumbnail_url',e.target.value)} placeholder="https://…"/></label>
         </div>
         <label className="block space-y-1.5 text-sm font-medium">What is inside?<Textarea rows={3} value={draft.summary} onChange={e=>set('summary',e.target.value)} placeholder="A short, specific description of this resource."/></label>
         <label className="block space-y-1.5 text-sm font-medium">Tags, separated by commas<Input value={draft.tags.join(', ')} onChange={e=>set('tags',e.target.value.split(',').map(t=>t.trim()).filter(Boolean))}/></label>
         <div className="flex flex-wrap gap-5 text-sm"><label className="flex items-center gap-2"><input type="checkbox" checked={draft.published} onChange={e=>set('published',e.target.checked)}/> Publish publicly</label><label className="flex items-center gap-2"><input type="checkbox" checked={draft.featured} onChange={e=>set('featured',e.target.checked)}/> Feature on homepage</label></div>
-        <div className="flex flex-wrap gap-2"><Button type="submit" disabled={saving}>{saving?'Saving…':editing?'Save changes':'Add resource'}</Button>{editing&&<Button type="button" variant="outline" onClick={reset}>Cancel</Button>}</div>
+        <div className="flex flex-wrap gap-2"><Button type="submit" disabled={saving||uploading}>{uploading?'Uploading…':saving?'Saving…':editing?'Save changes':'Add resource'}</Button>{editing&&<Button type="button" variant="outline" onClick={reset}>Cancel</Button>}</div>
       </form>
     </CardContent></Card>
     <div className="flex flex-wrap items-center justify-between gap-3"><h2 className="text-xl font-semibold">Published and draft resources <span className="text-sm font-normal text-muted-foreground">({items.length})</span></h2><select value={filter} onChange={e=>setFilter(e.target.value)} className="h-10 rounded-md border border-input bg-background px-3 text-sm"><option value="all">All types</option>{Object.entries(labels).map(([key,label])=><option key={key} value={key}>{label}</option>)}</select></div>
