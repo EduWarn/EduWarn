@@ -192,11 +192,11 @@ const CoursePlayer: React.FC<{ courseId: string; courseImageUrl?: string | null 
     <div className="space-y-2">
       {modules.map((module, moduleIndex) => (
         <details key={module.id} open={moduleIndex === 0} className="group rounded-xl border border-border bg-card">
-          <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-3 py-3 hover:bg-subtle [&::-webkit-details-marker]:hidden">
+          <summary title={module.title} className="flex cursor-pointer list-none items-center justify-between gap-3 px-3 py-3 hover:bg-subtle [&::-webkit-details-marker]:hidden">
             <span className="flex min-w-0 items-center gap-2.5">
               <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#F0EFFA] text-[11px] font-bold text-[#7375D8]">{String(moduleIndex + 1).padStart(2, '0')}</span>
               <span className="min-w-0">
-                <span className="ew-reveal-tooltip block truncate text-sm font-semibold text-foreground" data-reveal={module.title} title={module.title} tabIndex={0}>{module.title}</span>
+                <span className="ew-reveal-tooltip block truncate text-sm font-semibold text-foreground" data-reveal={module.title} title={module.title}>{module.title}</span>
                 <span className="mt-0.5 block text-[11px] text-muted-foreground">{module.lessons.length} lesson{module.lessons.length === 1 ? '' : 's'}</span>
               </span>
             </span>
@@ -212,6 +212,7 @@ const CoursePlayer: React.FC<{ courseId: string; courseImageUrl?: string | null 
                   key={lesson.id}
                   type="button"
                   onClick={() => selectLesson(lesson.id)}
+                  title={lesson.title}
                   aria-current={isActive ? 'step' : undefined}
                   className={'flex w-full min-w-0 items-center gap-2.5 rounded-lg p-2 text-left transition-colors ' +
                     (isActive ? 'bg-[#F0EFFA] ring-1 ring-inset ring-[#7375D8]/35' : 'hover:bg-subtle')}
@@ -222,7 +223,7 @@ const CoursePlayer: React.FC<{ courseId: string; courseImageUrl?: string | null 
                     {isActive && <span className="absolute inset-0 flex items-center justify-center bg-black/25"><PlayCircle className="h-5 w-5 text-white" /></span>}
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className={'ew-reveal-tooltip line-clamp-2 block text-xs font-semibold leading-4 ' + (isActive ? 'text-[#5658BC]' : 'text-foreground')} data-reveal={lesson.title} title={lesson.title} tabIndex={0}>{lesson.title}</span>
+                    <span className={'ew-reveal-tooltip line-clamp-2 block text-xs font-semibold leading-4 ' + (isActive ? 'text-[#5658BC]' : 'text-foreground')} data-reveal={lesson.title} title={lesson.title}>{lesson.title}</span>
                     <span className="mt-1 block text-[10px] text-muted-foreground">{data?.contents[lesson.id]?.video_url || data?.videosByLesson[lesson.id]?.length ? 'Video available' : 'Lesson material'}</span>
                   </span>
                 </button>
@@ -277,6 +278,7 @@ const CoursePlayer: React.FC<{ courseId: string; courseImageUrl?: string | null 
           <button
             type="button"
             onClick={() => setMobileCurriculumOpen(open => !open)}
+            title={activeLesson?.title || 'Choose a lesson'}
             aria-expanded={mobileCurriculumOpen}
             className="flex min-h-14 w-full items-center justify-between gap-3 rounded-xl border border-border bg-card px-3 py-2 text-left shadow-sm"
           >
@@ -387,12 +389,12 @@ const CoursePlayer: React.FC<{ courseId: string; courseImageUrl?: string | null 
             </div>
             <div className="flex gap-2 overflow-x-auto pb-1">
               {matchedVideos.map(video => (
-                <button key={video.video_id} type="button" onClick={() => setSelectedVideoId(video.video_id)} className={'w-40 shrink-0 overflow-hidden rounded-lg border text-left transition-colors ' + (selectedMappedVideo?.video_id === video.video_id ? 'border-[#7375D8] bg-[#F0EFFA]' : 'border-border hover:border-secondary')}>
+                <button key={video.video_id} type="button" onClick={() => setSelectedVideoId(video.video_id)} title={video.title} className={'w-40 shrink-0 overflow-hidden rounded-lg border text-left transition-colors ' + (selectedMappedVideo?.video_id === video.video_id ? 'border-[#7375D8] bg-[#F0EFFA]' : 'border-border hover:border-secondary')}>
                   <span className="relative block aspect-video bg-[#202436]">
                     {video.thumbnail_url && <img src={video.thumbnail_url} alt="" loading="lazy" className="h-full w-full object-cover" />}
                     <PlayCircle className="absolute left-2 bottom-2 h-5 w-5 text-white drop-shadow" />
                   </span>
-                  <span className="ew-reveal-tooltip line-clamp-2 block px-2 py-2 text-[11px] font-semibold leading-4 text-foreground" data-reveal={video.title} title={video.title} tabIndex={0}>{video.title}</span>
+                  <span className="ew-reveal-tooltip line-clamp-2 block px-2 py-2 text-[11px] font-semibold leading-4 text-foreground" data-reveal={video.title} title={video.title}>{video.title}</span>
                 </button>
               ))}
             </div>
